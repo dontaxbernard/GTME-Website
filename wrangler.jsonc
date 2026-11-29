@@ -1,5 +1,9 @@
 {
   "name": "gtme-website",
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist" },
+  "routes": [
+    { "pattern": "dontabernard.com", "custom_domain": true },
+    { "pattern": "www.dontabernard.com", "custom_domain": true }
+  ]
 }

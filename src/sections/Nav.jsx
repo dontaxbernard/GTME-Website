@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 
+import { CONTACT } from '../data/demo-data.js'
 export default function Nav() {
   const [tone, setTone] = useState('top')
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || null)
@@ -37,7 +38,7 @@ export default function Nav() {
             {isDark ? <circle cx="12" cy="12" r="5" /> : <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />}
           </svg>
         </button>
-        <a className="nav__cta" href="mailto:[EMAIL]">Get in touch</a>
+        <a className="nav__cta" href={CONTACT.email ? `mailto:${CONTACT.email}` : '#about'}>Get in touch</a>
       </div>
     </header>
   )

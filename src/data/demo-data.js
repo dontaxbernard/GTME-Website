@@ -287,3 +287,11 @@ export const BUSINESS = {
   exit: { soWhat: 'When a company stops using it, its data stays with that company and nothing is kept.', atCompany: 'Ending the work would take one command and leave a receipt the company can check.', scope: ENGINE_SCOPE },
 }
 export const HONEST_LINE = '0 real sends · 0 real A/B tests · 1 read-only run against a real sending tool (28 November 2026)'
+
+// Contact details: fill these in. Anything left empty is hidden on the page.
+export const CONTACT = {
+  email: '',
+  linkedin: '',
+  github: '',
+  bio: '',
+}

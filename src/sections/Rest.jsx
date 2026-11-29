@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BENCHMARK, GLOSSARY, HONEST_LINE, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -176,13 +176,13 @@ export function About() {
           <h2>Donta Bernard</h2>
           <p className="lead" style={{ marginBottom: 0 }}>
             I’m a GTM engineer. I built the GTM Engine and GTM Stack to show how outbound should be run: validated in simulation before it touches a real prospect.
-            <br />[BIO: two lines Donta will write]
+            {CONTACT.bio && <><br />{CONTACT.bio}</>}
           </p>
         </div>
         <div className="btns" style={{ justifyContent: 'flex-start' }}>
-          <a className="btn btn--ink" href="mailto:[EMAIL]">Email</a>
-          <a className="btn btn--line" href="[LINKEDIN_URL]">LinkedIn</a>
-          <a className="btn btn--line" href="[GITHUB_URL]">GitHub</a>
+          {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email</a>}
+          {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
+          {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
         </div>
       </div>
     </Section>
@@ -200,7 +200,7 @@ export function Footer() {
         </dl>
         <div className="footer__bottom">
           <span>Copyright (c) 2026 Wade Compliance Solutions LLC. All rights reserved.</span>
-          <span>Contact: <a href="mailto:[EMAIL]">[contact email]</a> · All demos use simulated data.</span>
+          <span>{CONTACT.email && <>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · </>}All demos use simulated data.</span>
         </div>
       </div>
     </footer>
