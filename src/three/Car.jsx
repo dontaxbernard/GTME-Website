@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import { loft, wing, tyre, carbonTexture } from './geometry.js'
 
@@ -15,9 +16,13 @@ function useMaterials() {
       shellWire: new THREE.MeshBasicMaterial({ color: '#3859f9', wireframe: true, transparent: true, opacity: 0, depthWrite: false }),
       chrome: new THREE.MeshStandardMaterial({ color: '#e6e6e6', metalness: 1, roughness: 0.14 }),
       steel: new THREE.MeshStandardMaterial({ color: '#9a9a9a', metalness: 1, roughness: 0.32 }),
-      header: new THREE.MeshStandardMaterial({ color: '#d9c3ae', metalness: 1, roughness: 0.18, emissive: '#ff5a1f', emissiveIntensity: 0.18 }),
-      block: new THREE.MeshStandardMaterial({ color: '#3a3a3c', metalness: 0.7, roughness: 0.42 }),
-      cream: new THREE.MeshStandardMaterial({ color: '#ece8df', metalness: 0, roughness: 0.55 }),
+      header: new THREE.MeshStandardMaterial({ color: '#d9d5cf', metalness: 1, roughness: 0.2, emissive: '#ff5a1f', emissiveIntensity: 0.07 }),
+      headerHot: new THREE.MeshStandardMaterial({ color: '#bf9a7e', metalness: 1, roughness: 0.24, emissive: '#ff4d12', emissiveIntensity: 0.16 }),
+      hose: new THREE.MeshPhysicalMaterial({ color: '#0e0e0f', roughness: 0.32, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.3 }),
+      wire: new THREE.MeshStandardMaterial({ color: '#1a1a1a', roughness: 0.55, metalness: 0.2 }),
+      castAl: new THREE.MeshStandardMaterial({ color: '#8d8d90', metalness: 0.9, roughness: 0.38 }),
+      block: new THREE.MeshStandardMaterial({ color: '#46464a', metalness: 0.75, roughness: 0.36 }),
+      cream: new THREE.MeshPhysicalMaterial({ color: '#e9e3d6', metalness: 0, roughness: 0.62, sheen: 0.4, sheenRoughness: 0.6 }),
       tyre: new THREE.MeshStandardMaterial({ color: '#121212', roughness: 0.88, metalness: 0 }),
       rim: new THREE.MeshStandardMaterial({ color: '#1e1e20', metalness: 0.8, roughness: 0.35 }),
       dark: new THREE.MeshStandardMaterial({ color: '#0a0a0a', roughness: 0.9 }),
@@ -45,7 +50,7 @@ function Part({ id, active, children }) {
   }, [])
   useFrame(({ clock }) => {
     const on = active === id
-    const k = on ? 0.55 + 0.25 * Math.sin(clock.elapsedTime * 3) : 0
+    const k = on ? 0.2 + 0.1 * Math.sin(clock.elapsedTime * 3) : 0
     mats.current.forEach(({ m, e, ei }) => {
       if (!m.emissive) return
       if (on) {
@@ -119,7 +124,7 @@ export default function Car({ active, coverRef, lowPower }) {
             [x - 0.12 - i * 0.04, 0.32, side * 0.34],
             [-1.46, 0.34, side * 0.2],
             [-1.6, 0.42, side * 0.07],
-          ], 0.026, 40),
+          ], 0.03, 48),
         )
       })
     })
@@ -135,7 +140,34 @@ export default function Car({ active, coverRef, lowPower }) {
     }
     const frontPlate = plate([[-0.26, 0], [0.24, 0], [0.26, 0.06], [0.1, 0.2], [-0.2, 0.22], [-0.27, 0.12]])
     const rearPlate = plate([[-0.3, 0], [0.18, 0.02], [0.3, 0.5], [0.22, 0.56], [-0.26, 0.5], [-0.32, 0.2]])
-    return { frontPlate, rearPlate, tub, cover, podL: pod(1), podR: pod(-1), gearbox, frontWing, frontFlap, rearMain, rearFlap, tyreF, tyreR, halo, haloPost, headers, intakeTrunk, tail }
+    // Soft, pillowy fuel cell
+    const fuelCell = loft([
+      { x: -0.22, w: 0.19, h: 0.36, y: 0.2, n: 4.5 },
+      { x: -0.25, w: 0.245, h: 0.45, y: 0.155, n: 6 },
+      { x: -0.59, w: 0.245, h: 0.45, y: 0.155, n: 6 },
+      { x: -0.62, w: 0.19, h: 0.36, y: 0.2, n: 4.5 },
+    ], { segments: 40, steps: 6 })
+    // Intake plenum riding in the vee
+    const plenum = loft([
+      { x: -0.74, w: 0.05, h: 0.06, y: 0.63, n: 2.4 },
+      { x: -0.8, w: 0.085, h: 0.11, y: 0.6, n: 3 },
+      { x: -1.36, w: 0.085, h: 0.11, y: 0.6, n: 3 },
+      { x: -1.42, w: 0.05, h: 0.06, y: 0.625, n: 2.4 },
+    ], { segments: 28, steps: 6 })
+    // Wiring harness and coolant hoses for density
+    const harness = []
+    ;[1, -1].forEach((sd) => {
+      harness.push(pipe([[-0.62, 0.5, sd * 0.2], [-0.78, 0.62, sd * 0.24], [-1.0, 0.66, sd * 0.25], [-1.25, 0.64, sd * 0.25], [-1.42, 0.55, sd * 0.2]], 0.009, 40))
+      harness.push(pipe([[-0.64, 0.46, sd * 0.16], [-0.85, 0.58, sd * 0.19], [-1.1, 0.6, sd * 0.2], [-1.38, 0.5, sd * 0.17]], 0.007, 40))
+    })
+    const hoses = []
+    ;[1, -1].forEach((sd) => {
+      hoses.push(pipe([[-0.26, 0.36, sd * 0.42], [-0.5, 0.48, sd * 0.36], [-0.7, 0.44, sd * 0.27], [-0.8, 0.32, sd * 0.2]], 0.022, 32))
+      hoses.push(pipe([[-0.3, 0.2, sd * 0.44], [-0.55, 0.16, sd * 0.36], [-0.78, 0.2, sd * 0.22]], 0.018, 24))
+    })
+    // Exhaust collectors: three primaries merge into one per bank
+    const collectors = [1, -1].map((sd) => pipe([[-1.4, 0.34, sd * 0.24], [-1.5, 0.36, sd * 0.17], [-1.58, 0.42, sd * 0.08]], 0.042, 20))
+    return { fuelCell, plenum, harness, hoses, collectors, frontPlate, rearPlate, tub, cover, podL: pod(1), podR: pod(-1), gearbox, frontWing, frontFlap, rearMain, rearFlap, tyreF, tyreR, halo, haloPost, headers, intakeTrunk, tail }
   }, [])
 
   const wheels = [
@@ -218,16 +250,11 @@ export default function Car({ active, coverRef, lowPower }) {
           <circleGeometry args={[0.1, 24]} />
         </mesh>
         <mesh geometry={g.intakeTrunk} material={M.steel} />
-        <mesh position={[-1.08, 0.66, 0]} material={M.steel}>
-          <boxGeometry args={[0.6, 0.09, 0.15]} />
-        </mesh>
       </Part>
 
       {/* Fuel system: the cream fuel cell behind the driver */}
       <Part id="fuel" active={active}>
-        <mesh position={[-0.42, 0.38, 0]} material={M.cream} castShadow>
-          <boxGeometry args={[0.38, 0.46, 0.5]} />
-        </mesh>
+        <mesh geometry={g.fuelCell} material={M.cream} castShadow receiveShadow />
         <mesh position={[-0.42, 0.62, 0.17]} rotation={[0, 0, 0]} material={M.chrome}>
           <cylinderGeometry args={[0.035, 0.035, 0.04, 16]} />
         </mesh>
@@ -235,9 +262,7 @@ export default function Car({ active, coverRef, lowPower }) {
 
       {/* ECU and the guard module sit on top of the fuel cell */}
       <Part id="ecu" active={active}>
-        <mesh position={[-0.42, 0.635, -0.06]} material={M.block}>
-          <boxGeometry args={[0.24, 0.05, 0.18]} />
-        </mesh>
+        <RoundedBox args={[0.24, 0.05, 0.18]} radius={0.012} smoothness={3} position={[-0.42, 0.635, -0.06]} material={M.block} />
         {[0, 1, 2, 3, 4].map((i) => (
           <mesh key={i} position={[-0.52 + i * 0.05, 0.668, -0.06]} material={M.steel}>
             <boxGeometry args={[0.012, 0.018, 0.16]} />
@@ -245,9 +270,7 @@ export default function Car({ active, coverRef, lowPower }) {
         ))}
       </Part>
       <Part id="rev" active={active}>
-        <mesh position={[-0.42, 0.64, 0.12]} material={M.block}>
-          <boxGeometry args={[0.13, 0.06, 0.08]} />
-        </mesh>
+        <RoundedBox args={[0.13, 0.06, 0.08]} radius={0.012} smoothness={3} position={[-0.42, 0.64, 0.12]} material={M.block} />
         <mesh position={[-0.42, 0.675, 0.12]} material={M.accentTag}>
           <boxGeometry args={[0.07, 0.01, 0.04]} />
         </mesh>
@@ -255,9 +278,7 @@ export default function Car({ active, coverRef, lowPower }) {
 
       {/* Energy recovery: battery under the fuel cell and the motor-generator on the block */}
       <Part id="ers" active={active}>
-        <mesh position={[-0.55, 0.11, 0]} material={M.block}>
-          <boxGeometry args={[0.6, 0.08, 0.52]} />
-        </mesh>
+        <RoundedBox args={[0.6, 0.08, 0.52]} radius={0.02} smoothness={3} position={[-0.55, 0.11, 0]} material={M.block} />
         <mesh position={[-0.98, 0.25, 0.28]} rotation={[0, 0, Math.PI / 2]} material={M.chrome}>
           <cylinderGeometry args={[0.07, 0.07, 0.16, 24]} />
         </mesh>
@@ -268,17 +289,19 @@ export default function Car({ active, coverRef, lowPower }) {
 
       {/* The V6 block itself */}
       <group>
-        <mesh position={[-1.08, 0.3, 0]} material={M.block} castShadow>
-          <boxGeometry args={[0.72, 0.2, 0.34]} />
-        </mesh>
+        <RoundedBox args={[0.72, 0.2, 0.34]} radius={0.04} smoothness={4} position={[-1.08, 0.3, 0]} material={M.castAl} castShadow />
+        {/* sump and timing cover */}
+        <RoundedBox args={[0.6, 0.06, 0.26]} radius={0.025} smoothness={3} position={[-1.08, 0.18, 0]} material={M.block} />
+        <RoundedBox args={[0.06, 0.3, 0.3]} radius={0.025} smoothness={3} position={[-0.72, 0.36, 0]} material={M.castAl} />
         {[1, -1].map((s) => (
           <group key={s} position={[-1.08, 0.46, s * 0.13]} rotation={[s * 0.55, 0, 0]}>
-            <mesh material={M.block} castShadow>
-              <boxGeometry args={[0.7, 0.28, 0.14]} />
-            </mesh>
-            <mesh position={[0, 0.16, 0]} material={M.chrome}>
-              <boxGeometry args={[0.72, 0.05, 0.16]} />
-            </mesh>
+            <RoundedBox args={[0.7, 0.28, 0.14]} radius={0.03} smoothness={4} material={M.block} castShadow />
+            <RoundedBox args={[0.72, 0.05, 0.16]} radius={0.02} smoothness={3} position={[0, 0.16, 0]} material={M.castAl} />
+            {Array.from({ length: 11 }).map((_, i) => (
+              <mesh key={i} position={[-0.3 + i * 0.06, 0.188, 0]} material={M.block}>
+                <boxGeometry args={[0.01, 0.008, 0.14]} />
+              </mesh>
+            ))}
             {/* Ignition: coil packs on the cam cover */}
             <Part id="ignition" active={active}>
               {[0.22, 0, -0.22].map((x) => (
@@ -291,10 +314,39 @@ export default function Car({ active, coverRef, lowPower }) {
         ))}
       </group>
 
+      {/* Intake plenum and runners */}
+      <group>
+        <mesh geometry={g.plenum} material={M.carbon} castShadow />
+        {[-0.88, -1.08, -1.28].map((x) => [1, -1].map((sd) => (
+          <mesh key={`${x}${sd}`} position={[x, 0.585, sd * 0.07]} rotation={[sd * 0.5, 0, 0]} material={M.chrome}>
+            <cylinderGeometry args={[0.03, 0.022, 0.09, 16, 1, true]} />
+          </mesh>
+        )))}
+      </group>
+
+      {/* Harness, hoses and oil tank */}
+      <group>
+        {g.harness.map((h, i) => <mesh key={`w${i}`} geometry={h} material={M.wire} />)}
+        {g.hoses.map((h, i) => <mesh key={`h${i}`} geometry={h} material={M.hose} castShadow />)}
+        <group position={[-0.7, 0.43, -0.3]}>
+          <mesh material={M.cream}>
+            <cylinderGeometry args={[0.05, 0.05, 0.16, 24]} />
+          </mesh>
+          {[-0.07, 0.07].map((y) => (
+            <mesh key={y} position={[0, y, 0]} material={M.chrome}>
+              <cylinderGeometry args={[0.053, 0.053, 0.02, 24]} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+
       {/* Headers, polished, with a warm glow */}
       <group>
         {g.headers.map((h, i) => (
-          <mesh key={i} geometry={h} material={M.header} castShadow />
+          <mesh key={i} geometry={h} material={i % 3 === 1 ? M.headerHot : M.header} castShadow />
+        ))}
+        {g.collectors.map((h, i) => (
+          <mesh key={`c${i}`} geometry={h} material={M.headerHot} castShadow />
         ))}
         <mesh geometry={g.tail} material={M.header} />
         <mesh position={[-2.3, 0.56, 0]} rotation={[0, Math.PI / 2, 0]} material={M.glow}>
@@ -311,7 +363,10 @@ export default function Car({ active, coverRef, lowPower }) {
           <mesh position={[0.08, 0, 0]} rotation={[0, 0, Math.PI / 2]} material={M.steel}>
             <cylinderGeometry args={[0.045, 0.045, 0.12, 20]} />
           </mesh>
-          <mesh position={[0.16, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={M.header}>
+          <mesh position={[-0.05, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={M.chrome}>
+            <cylinderGeometry args={[0.05, 0.03, 0.08, 20, 1, true]} />
+          </mesh>
+          <mesh position={[0.16, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={M.headerHot}>
             <torusGeometry args={[0.07, 0.035, 14, 36]} />
           </mesh>
         </group>

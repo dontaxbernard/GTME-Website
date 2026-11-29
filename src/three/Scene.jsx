@@ -145,7 +145,7 @@ function Rig({ progressRef, coverRef, airRef, snap }) {
           o.material.depthWrite = L < 0.5
           o.visible = L < 0.98 || o.userData.shell !== true ? true : true
         }
-        if (o.userData.wire) o.material.opacity = L * 0.16
+        if (o.userData.wire) o.material.opacity = L * 0.07
       })
     }
     // Airflow fades a little inside the engine, then out at the end.
