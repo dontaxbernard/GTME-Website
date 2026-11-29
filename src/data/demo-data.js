@@ -295,3 +295,22 @@ export const CONTACT = {
   github: '',
   bio: '',
 }
+
+// Self-attested compliance. Sources: gtm-platform outbound-compliance guide and
+// compliance lint, GTM Stack email docs. Self-attested, not audited or certified.
+export const ATTESTATION = {
+  by: 'Wade Compliance Solutions LLC',
+  date: '29 November 2026',
+  rows: [
+    { req: 'Honest sender and subject lines', laws: 'CAN-SPAM, CASL', how: 'Fake “RE:” and “FWD:” prefixes, impersonation and false urgency are banned tactics. A plan that uses one is rejected.', status: 'Built in' },
+    { req: 'Visible opt-out and postal address in every message', laws: 'CAN-SPAM, CASL, PECR', how: 'Draft and live sending refuse to run without an opt-out address and a postal address. Every message ends with both.', status: 'Built in' },
+    { req: 'Suppression lists honored', laws: 'CAN-SPAM, CASL, GDPR', how: 'Every sequence must confirm an opt-out, a physical address and suppression lists before it can be used. Nothing is sent to an address on the list.', status: 'Built in' },
+    { req: 'Opt-outs processed within 10 business days', laws: 'CAN-SPAM, CASL', how: 'Replies and bounces are not read automatically yet, so a person checks the opt-out inbox and adds addresses to the list.', status: 'Partly' },
+    { req: 'One-click unsubscribe header', laws: 'Bulk-sender rules', how: 'Added when the company sets an unsubscribe page. One supported mail provider sends the footer only.', status: 'Partly' },
+    { req: 'No purchased consumer lists', laws: 'GDPR, PECR, CASL', how: 'A banned tactic. Plans that target one are rejected.', status: 'Built in' },
+    { req: 'Collect and keep only what is needed', laws: 'GDPR', how: 'No prospect-level data in the engine. Real email addresses and phone numbers are blocked. GTM Stack stores contact emails only as SHA-256 hashes and keeps only headcount and funding stage from enrichment.', status: 'Built in' },
+    { req: 'Delete a company’s data on exit', laws: 'GDPR', how: 'One offboarding command deletes the company’s key and local data, withdraws its lessons and prints a receipt.', status: 'Built in' },
+    { req: 'Open and link tracking off by default', laws: 'GDPR, PECR', how: 'Shared playbooks require tracking to be off.', status: 'Built in' },
+    { req: 'Legal basis for contacting each market', laws: 'GDPR, PECR, CASL', how: 'Legitimate interest or consent is confirmed with each company’s own legal owner and recorded before a new market or list source. The engine does not decide it.', status: 'Company’s job' },
+  ],
+}

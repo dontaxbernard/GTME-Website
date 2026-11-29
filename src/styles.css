@@ -437,3 +437,18 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 @media (max-height: 860px) and (min-width: 761px) {
   .hero-copy__right p:not(.hero-sub) { display: none; }
 }
+.attest td:first-child { font-weight: 500; min-width: 180px; }
+.attest td:nth-child(2) { white-space: nowrap; }
+.attest__status { display: inline-block; white-space: nowrap; font-size: 12.5px; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-strong); }
+.attest__status--built { background: var(--text); color: var(--bg); border-color: var(--text); }
+.attest__status--part { background: transparent; color: var(--text); }
+.attest__status--company { background: transparent; color: var(--text-2); border-style: dashed; }
+.scope-label { white-space: normal; }
+@media (max-width: 760px) {
+  .attest thead { display: none; }
+  .attest, .attest tbody, .attest tr, .attest td { display: block; width: 100%; }
+  .attest tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .attest td { border: 0; padding: 3px 0; min-width: 0; }
+  .attest td:nth-child(2) { white-space: normal; }
+  .attest td:last-child { padding-top: 8px; }
+}

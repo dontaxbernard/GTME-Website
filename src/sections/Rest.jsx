@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -204,5 +204,41 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  )
+}
+
+export function Compliance() {
+  return (
+    <Section id="compliance">
+      <Eyebrow part="Monocoque">Self-attested compliance</Eyebrow>
+      <h2>Which outreach rules the system enforces, and which it doesn’t.</h2>
+      <div className="sowhat">
+        <p className="sowhat__line">A company can see which outreach rules are enforced by the system and which still need a person.</p>
+        <div className="sowhat__labels">
+          <span className="scope-label">Self-attested by {ATTESTATION.by}, {ATTESTATION.date}</span>
+          <span className="scope-label">Not audited or certified</span>
+        </div>
+      </div>
+      <p className="lead">Each row is a requirement from US, EU, UK or Canadian outreach rules, how the system handles it, and whether that is fully built, partly built or left to the company.</p>
+      <div className="table-scroll">
+        <table className="tbl attest">
+          <thead><tr><th>Requirement</th><th>Rules</th><th>How it’s handled</th><th>Status</th></tr></thead>
+          <tbody>
+            {ATTESTATION.rows.map((r) => (
+              <tr key={r.req}>
+                <td>{r.req}</td>
+                <td className="small muted">{r.laws}</td>
+                <td>{r.how}</td>
+                <td><span className={`attest__status attest__status--${r.status === 'Built in' ? 'built' : r.status === 'Partly' ? 'part' : 'company'}`}>{r.status}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="small muted" style={{ marginTop: 14 }}>
+        This is a self-attestation of engineering controls, not a legal certification, an audit or legal advice. Each company confirms its own legal basis with its own counsel.
+      </p>
+      <p className="at-company"><b>At a real company:</b> legal and RevOps would see in one table what is enforced by the system and what stays on their checklist.</p>
+    </Section>
   )
 }
