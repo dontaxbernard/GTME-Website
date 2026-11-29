@@ -1,0 +1,167 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { HERO_STATS, PARTS, STATUS } from '../data/demo-data.js'
+import { INTRO_STOPS, STOPS } from '../three/stops.js'
+import StillCar from './StillCar.jsx'
+
+const Scene = lazy(() => import('../three/Scene.jsx'))
+
+const SEG_VH = 75 // scroll length per stop
+
+function hasWebGL() {
+  try {
+    const c = document.createElement('canvas')
+    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')))
+  } catch {
+    return false
+  }
+}
+
+export default function Stage() {
+  const ref = useRef(null)
+  const progressRef = useRef(0)
+  const fadeRef = useRef(null)
+  const [stop, setStop] = useState(0)
+  const [near, setNear] = useState(true)
+  const [mode, setMode] = useState('pending') // pending | 3d | still
+  const [lowPower, setLowPower] = useState(false)
+  const [still, setStill] = useState(false)
+
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const small = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
+    const saveData = navigator.connection && navigator.connection.saveData
+    setStill(reduced)
+    setLowPower(small)
+    setMode(hasWebGL() && !saveData ? '3d' : 'still')
+  }, [])
+
+  useEffect(() => {
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const el = ref.current
+        if (!el) return
+        const r = el.getBoundingClientRect()
+        const total = el.offsetHeight - window.innerHeight
+        const t = Math.min(1, Math.max(0, -r.top / Math.max(1, total)))
+        const p = t * (STOPS.length - 1)
+        progressRef.current = p
+        const s = Math.round(p)
+        setStop(s)
+        setNear(Math.abs(p - s) < 0.32)
+        if (fadeRef.current) fadeRef.current.style.opacity = String(Math.max(0, Math.min(1, (p - (STOPS.length - 1.6)) / 0.6)))
+      })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
+  const partIndex = stop - INTRO_STOPS
+  const part = partIndex >= 0 && partIndex < PARTS.length ? PARTS[partIndex] : null
+  const active = part && near ? part.id : null
+
+  const goToStop = (i) => {
+    const el = ref.current
+    const total = el.offsetHeight - window.innerHeight
+    const y = el.offsetTop + (i / (STOPS.length - 1)) * total
+    window.scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' })
+  }
+
+  return (
+    <section
+      ref={ref}
+      id="top"
+      className="stage"
+      style={{ height: `calc(100svh + ${(STOPS.length - 1) * SEG_VH}svh)` }}
+      aria-label="The engine: scroll to move through each part"
+    >
+      <div className="stage__sticky">
+        <div className="stage__canvas" aria-hidden="true">
+          {mode === '3d' ? (
+            <Suspense fallback={<StillCar />}>
+              <Scene progressRef={progressRef} active={active} lowPower={lowPower} still={still} />
+            </Suspense>
+          ) : mode === 'still' ? (
+            <StillCar />
+          ) : null}
+        </div>
+        <div className="stage__vignette" />
+
+        <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0 }} aria-hidden="true">
+          Scroll to open the engine
+        </div>
+
+        <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
+          <div>
+            <span className="badge">{STATUS.badge}</span>
+            <h1>Outbound, run like an experiment.</h1>
+          </div>
+          <div className="hero-copy__right">
+            <p className="hero-sub">Find out what actually works before you scale it, and keep the lesson when people leave.</p>
+            <p>
+              The GTM Engine turns outbound into a disciplined testing program. Every campaign change is planned as an experiment
+              before it launches, measured with the same statistics every time, and written down as a lesson so the team stops
+              repeating what doesn’t work. Each company’s data stays with that company.
+            </p>
+            <div className="chips">
+              {HERO_STATS.map((s) => (
+                <span className="chip" key={s.label} title={s.title}>
+                  <b>{s.value.toLocaleString('en-US')}{s.suffix || ''}</b> {s.label}
+                </span>
+              ))}
+            </div>
+            <div className="btns">
+              <a className="btn btn--light" href="#simulator">Run a test</a>
+              <a className="btn btn--ghost" href="#guard">See the guard</a>
+            </div>
+          </div>
+        </div>
+
+        {/* Intro captions for stops 1 and 2 */}
+        <div className={`part-card ${(stop === 1 || stop === 2) && near ? 'is-on' : ''}`} aria-live="polite">
+          {stop === 1 && (
+            <>
+              <span className="part-card__n">00 · The car</span>
+              <h3>Two systems, one power unit</h3>
+              <p>GTM Stack is the data around the engine. The GTM Engine is the experiment core inside it. Keep scrolling to open it up.</p>
+            </>
+          )}
+          {stop === 2 && (
+            <>
+              <span className="part-card__n">00 · Cover off</span>
+              <h3>11 parts, each one working</h3>
+              <p>Every part below maps to a piece of the system, and each one opens a demo you can run on simulated data.</p>
+            </>
+          )}
+        </div>
+
+        {part && (
+          <div className={`part-card ${near ? 'is-on' : ''}`} aria-live="polite">
+            <span className="part-card__n">{String(partIndex + 1).padStart(2, '0')} / {PARTS.length}</span>
+            <h3>{part.name}</h3>
+            <span className="part-card__sys">{part.system}</span>
+            <p>{part.job}</p>
+            <div className="part-card__fact">{part.fact}</div>
+            <a className="btn btn--light btn--sm" href={`#${part.section}`}>Open the demo ↓</a>
+          </div>
+        )}
+
+        <nav className={`part-rail ${stop >= 2 && stop < STOPS.length - 1 ? 'is-on' : ''}`} aria-label="Engine parts">
+          {PARTS.map((p, i) => (
+            <button key={p.id} className={partIndex === i ? 'is-active' : ''} onClick={() => goToStop(i + INTRO_STOPS)}>
+              <span>{p.name}</span>
+              <span />
+            </button>
+          ))}
+        </nav>
+        <div ref={fadeRef} className="stage__fade" />
+      </div>
+    </section>
+  )
+}

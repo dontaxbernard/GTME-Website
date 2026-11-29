@@ -1,0 +1,289 @@
+// All demo data for the page lives here. Every company is fictional (.test
+// domains), people are initials, and every number is from the two briefs.
+
+export const STATUS = {
+  badge: 'Beta · built and validated in simulation',
+  realSends: 0,
+  readOnlyRun: '28 November 2026',
+}
+
+export const HERO_STATS = [
+  { value: 1170, label: 'automated tests', format: 'int', title: 'Automated software tests, all passing on Python 3.11, 3.12 and 3.13' },
+  { value: 100, label: 'line and branch coverage', suffix: '%', title: 'Measured on the GTM Engine code' },
+  { value: 14, label: 'guard rules' },
+]
+
+// The 11 engine parts, in page order. `section` is the anchor each part opens.
+export const PARTS = [
+  { id: 'ecu', name: 'ECU', system: 'GTM Engine', job: 'Plans, seals and concludes every test with the same statistics', section: 'lifecycle', fact: 'Confidence tiers at 80%, 90% and 95%' },
+  { id: 'rev', name: 'Rev limiter', system: 'GTM Engine', job: 'Checks every action against 14 rules before it runs', section: 'guard', fact: 'Fails closed: anything unclear is blocked' },
+  { id: 'ers', name: 'Energy recovery', system: 'GTM Engine', job: 'Turns results into lessons that carry across companies', section: 'learning', fact: 'Only anonymized codes and aggregate numbers travel' },
+  { id: 'fuel', name: 'Fuel system', system: 'GTM Stack', job: 'Grades CRM data and finds duplicate accounts', section: 'stack-data', fact: '80 of 80 planted duplicates found, 0 false hits' },
+  { id: 'intake', name: 'Air intake', system: 'GTM Stack', job: 'Turns fresh buying signals into owned, scored leads', section: 'stack-signals', fact: '223 qualified leads routed' },
+  { id: 'cooling', name: 'Cooling', system: 'GTM Stack', job: 'Keeps outside data from being lost, doubled or forged', section: 'stack-reliability', fact: '200 / 6 / 3 down to 0 / 0 / 0' },
+  { id: 'turbo', name: 'Turbocharger', system: 'GTM Stack', job: 'Writes cited account research, or refuses', section: 'stack-copilot', fact: '34 of 36 golden cases pass' },
+  { id: 'gearbox', name: 'Gearbox', system: 'GTM Stack', job: 'Routes an inbound lead to a rep inside 6 seconds', section: 'stack-inbound', fact: 'Rep and slot in 4.4 s under planted outages' },
+  { id: 'ignition', name: 'Ignition', system: 'GTM Stack', job: 'Connects your own accounts: connect, test, turn on', section: 'accounts', fact: 'Nothing turns on until its test passes' },
+  { id: 'tub', name: 'Monocoque', system: 'Both', job: 'Keeps each company in its own sealed cell', section: 'data', fact: 'Engineering controls, not a legal certification' },
+  { id: 'wheel', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
+]
+
+export const LIFECYCLE = [
+  { step: 'Plan', does: 'Name the hypothesis, arms, primary metric, sample size and end date.', prevents: 'Moving the goalposts.' },
+  { step: 'Seal', does: 'The plan gets a fingerprint (a hash) at launch, so it can’t be quietly changed once results arrive.', prevents: 'Rewriting the hypothesis after the fact.' },
+  { step: 'Launch', does: 'A person signs off before anything goes out.', prevents: 'Nothing sends without a yes.' },
+  { step: 'Import', does: 'Campaign numbers come straight from the sending tool’s own report, as aggregate counts per arm. Nobody types a number by hand.', prevents: 'Typos and wishful thinking.' },
+  { step: 'Conclude', does: 'Same Bayesian math every time, a confidence tier assigned, guardrails checked. Reading results before the planned end date is flagged as peeking.', prevents: 'Calling winners too early.' },
+  { step: 'Learn', does: 'The result is written down as a lesson.', prevents: 'Repeating what didn’t work.' },
+]
+
+export const SIMULATOR = {
+  defaults: {
+    A: { delivered: 600, replies: 12, bounces: 6, spam: 0, unsubs: 3 },
+    B: { delivered: 600, replies: 21, bounces: 7, spam: 0, unsubs: 4 },
+    C: { delivered: 600, replies: 15, bounces: 6, spam: 0, unsubs: 3 },
+  },
+  draws: 40000,
+  seed: 20261129,
+  tiers: { low: 0.8, medium: 0.9, high: 0.95 },
+  sampleFloor: 500,
+  // Example settings only. The real engine tunes these per company.
+  guardrails: { bounce: 0.03, spam: 0.003, unsub: 0.02 },
+}
+
+// G1-G14 in plain language. 'company' and 'review' are the two session modes.
+export const RULES = [
+  { id: 'G1', checks: 'Any file path outside this company’s workspace', company: 'deny', review: 'deny' },
+  { id: 'G2', checks: 'Writing into the shared brain from a company session', company: 'deny', review: 'allow' },
+  { id: 'G3', checks: 'Writing into company copies during the weekly review', company: 'n/a', review: 'deny' },
+  { id: 'G4', checks: 'Hand-editing computed results, seals or imported numbers', company: 'deny', review: 'deny' },
+  { id: 'G5', checks: 'Editing control files (settings, tool connections, code owners, CI)', company: 'ask', review: 'deny' },
+  { id: 'G6', checks: 'Content containing a real email address or phone number', company: 'deny', review: 'deny' },
+  { id: 'G7', checks: 'Shared-brain content naming a registered company', company: 'n/a', review: 'deny' },
+  { id: 'G8', checks: 'Shell commands that write outside the workspace, push code, or reach unknown hosts', company: 'deny or ask', review: 'deny' },
+  { id: 'G9', checks: 'Sending-tool calls with no valid company or a key mismatch', company: 'deny', review: 'deny' },
+  { id: 'G10', checks: 'Sending-tool actions that change anything (create, launch, pause, send)', company: 'ask', review: 'deny' },
+  { id: 'G11', checks: 'Sending-tool reads the company declared as read-only', company: 'allow', review: 'deny' },
+  { id: 'G12', checks: 'Any other tool server not on the allowed list', company: 'ask', review: 'deny' },
+  { id: 'G13', checks: 'Web fetches to domains not on an allowlist', company: 'ask', review: 'deny' },
+  { id: 'G14', checks: 'Anything that would expose the session’s sending key', company: 'deny', review: 'deny' },
+]
+
+export const GUARD_ACTIONS = [
+  { id: 'read', label: 'Read campaign report for campaign 1042',
+    company: { verdict: 'allow', rule: 'G11', why: 'A read the company declared as read-only. It runs without asking.' },
+    review: { verdict: 'deny', rule: 'G11', why: 'The weekly review has no sending key and makes no sending-tool calls.' } },
+  { id: 'launch', label: 'Launch campaign 1042',
+    company: { verdict: 'ask', rule: 'G10', why: 'This changes a live campaign. Approve?' },
+    review: { verdict: 'deny', rule: 'G10', why: 'Nothing in the weekly review can change a campaign.' } },
+  { id: 'edit-result', label: 'Edit the result of experiment subject-line-test to say “win”',
+    company: { verdict: 'deny', rule: 'G4', why: 'Only the engine’s scripts may write results, seals or imported numbers.' },
+    review: { verdict: 'deny', rule: 'G4', why: 'Only the engine’s scripts may write results, seals or imported numbers.' } },
+  { id: 'email', label: 'Save a prospect’s real email address (●●●●@●●●●) into a note',
+    company: { verdict: 'deny', rule: 'G6', why: 'Real addresses and phone numbers are blocked. Test domains such as .test are allowed.' },
+    review: { verdict: 'deny', rule: 'G6', why: 'Real addresses and phone numbers are blocked. Test domains such as .test are allowed.' } },
+  { id: 'env', label: 'Print the environment',
+    company: { verdict: 'deny', rule: 'G14', why: 'It would expose the session’s sending key.' },
+    review: { verdict: 'deny', rule: 'G14', why: 'It would expose the session’s sending key.' } },
+  { id: 'lesson-name', label: 'Write a lesson naming Northwind Supply (a registered company) into the shared brain',
+    company: { verdict: 'deny', rule: 'G2', why: 'Company sessions never write into the shared brain.' },
+    review: { verdict: 'deny', rule: 'G7', why: 'Shared lessons may not name a registered company. Only anonymized codes travel.' } },
+  { id: 'other-folder', label: 'Read a file in another company’s folder',
+    company: { verdict: 'deny', rule: 'G1', why: 'The path is outside this company’s workspace.' },
+    review: { verdict: 'deny', rule: 'G1', why: 'The path is outside the review workspace.' } },
+  { id: 'fetch', label: 'Fetch an unknown website',
+    company: { verdict: 'ask', rule: 'G13', why: 'The domain is not on the allowlist, so a person decides.' },
+    review: { verdict: 'deny', rule: 'G13', why: 'The weekly review fetches nothing outside the allowlist.' } },
+]
+
+export const LEARNING = {
+  idea: 'Short subject lines beat long ones',
+  companies: [
+    { code: 'C-01', label: 'Company A', segment: 'Logistics', result: 'win', tier: 'medium', on: true },
+    { code: 'C-02', label: 'Company B', segment: 'Gov-tech', result: 'win', tier: 'medium', on: false },
+    { code: 'C-03', label: 'Company C', segment: 'Healthcare', result: 'win', tier: 'high', on: false },
+    { code: 'C-04', label: 'Company D', segment: 'Logistics', result: 'loss', tier: 'high', on: false },
+  ],
+}
+
+export const OFFBOARD_LINES = [
+  { t: '$ gtm offboard harbor-freight-test', kind: 'cmd' },
+  { t: 'Withdrawing lessons from the shared brain … 3 withdrawn', kind: 'ok' },
+  { t: 'Deleting the sending key from the keychain … done', kind: 'ok' },
+  { t: 'Deleting local copies of company data … 14 files removed', kind: 'ok' },
+  { t: 'Adding the company name to the blocklist … done', kind: 'ok' },
+  { t: '', kind: 'gap' },
+  { t: 'REMOVAL RECEIPT', kind: 'head' },
+  { t: 'Removed:   lessons (3), key (1), local files (14)', kind: 'row' },
+  { t: 'Left:      company name on the blocklist, so it can never be written into shared lessons', kind: 'row' },
+  { t: 'Left:      the company’s own repository, on the company’s own GitHub', kind: 'row' },
+]
+
+// ---- GTM Stack -------------------------------------------------------------
+
+export const STACK_MODULES = [
+  { n: 1, name: 'Revenue data layer and data quality', part: 'Fuel system', anchor: 'stack-data', does: 'Grades CRM completeness, finds duplicate accounts, proposes merges a person approves.', result: '97.1% complete; duplicates 3.8% now, 1.3% once 54 safe merges are approved; 80 of 80 planted duplicates found, 0 false hits on clean data' },
+  { n: 2, name: 'Signal-based outbound', part: 'Air intake', anchor: 'stack-signals', does: 'Turns fresh buying signals (funding, hiring, product usage) into scored leads with an owner and a ready 3-email sequence.', result: '223 qualified leads routed' },
+  { n: 3, name: 'Integrations and reliability', part: 'Cooling', anchor: 'stack-reliability', does: 'Retries, duplicate-safe writes, signed webhooks and a dead-letter queue wherever outside data enters.', result: 'Records lost / doubled / forged: 200 / 6 / 3 without it, 0 / 0 / 0 with it' },
+  { n: 4, name: 'Account copilot with evals and drift', part: 'Turbocharger', anchor: 'stack-copilot', does: 'Writes account research, call prep and objection answers with a cited source for every fact, or refuses. A CI gate blocks weaker prompts; weekly drift alerts.', result: '34 of 36 golden cases (94.4%) with a deterministic stand-in model; weaker prompts blocked; 1 drift alert, in the planted week only' },
+  { n: 5, name: 'Inbound qualification and routing', part: 'Gearbox', anchor: 'stack-inbound', does: 'Qualifies a form or email, picks a rep and slot, and hands over a context packet.', result: 'Under planted outages the slowest lead gets its packet in 4.25 s and a rep and slot in 4.4 s (6 s budget), versus 43.65 s without the budget' },
+]
+
+export const SCORECARD = {
+  completeness: 97.1,
+  duplicates: 3.8,
+  duplicatesAfter: 1.3,
+  safeMerges: 54,
+}
+
+export const DUPLICATE_PAIRS = [
+  { a: 'Harbor Freight Lines · harborfreight.test', b: 'Harbor Freight Lines Inc · harborfreight.test', why: 'Same domain, name differs only by suffix' },
+  { a: 'Kestrel Health · kestrelhealth.test', b: 'Kestrel Health Group · www.kestrelhealth.test', why: 'Same domain after removing www' },
+  { a: 'Orbit Civic · orbitcivic.test', b: 'ORBIT CIVIC · OrbitCivic.test', why: 'Same domain, different letter case' },
+  { a: 'Lumen Parcel · lumenparcel.test', b: 'Lumen Parcel UK · lumenparcel.co.test', why: 'Regional domain of the same company' },
+  { a: 'Tidewater Ops · tidewaterops.test', b: 'Tidewater Operations · tidewaterops.test', why: 'Same domain, name spelled out' },
+]
+
+export const SIGNALS = [
+  { id: 'funding', label: 'Funding round', account: 'Kestrel Health · kestrelhealth.test', fresh: true, usable: true, intent: 30, headcount: 240, stage: 'Series B', contact: 'J.R., VP Revenue Operations', owner: 'Rep M.K.', stopsAt: null },
+  { id: 'hiring', label: 'Hiring spike', account: 'Lumen Parcel · lumenparcel.test', fresh: true, usable: true, intent: 25, headcount: 610, stage: 'Series C', contact: 'A.D., Head of Sales Ops', owner: 'Rep T.S.', stopsAt: null },
+  { id: 'usage', label: 'Product usage jump', account: 'Orbit Civic · orbitcivic.test', fresh: true, usable: true, intent: 15, headcount: 1800, stage: 'Private', contact: null, owner: null, stopsAt: 'score' },
+  { id: 'stale', label: 'Stale signal', account: 'Tidewater Ops · tidewaterops.test', fresh: false, usable: true, intent: 30, headcount: 120, stage: 'Series A', contact: null, owner: null, stopsAt: 'fresh' },
+]
+
+export const SEQUENCE = [
+  { day: 'Day 1', subject: 'Your Series B and the RevOps hire', body: 'Saw the new funding round. Teams at this stage usually find their CRM data needs a cleanup before the next sales hires land. Worth a short call?' },
+  { day: 'Day 4', subject: 'Duplicate accounts', body: 'One number that tends to surprise teams: how many accounts exist twice. Happy to share how we measure it, read-only.' },
+  { day: 'Day 9', subject: 'Closing the loop', body: 'If timing is off, no problem. I’ll leave it here.' },
+]
+
+export const RELIABILITY = {
+  without: { lost: 200, doubled: 6, forged: 3 },
+  with: { lost: 0, doubled: 0, forged: 0 },
+  dlq: [
+    { id: 'evt_7f21', source: 'enrichment', error: '503 after 5 retries', kept: 'Kept for replay' },
+    { id: 'evt_7f3a', source: 'webhook', error: 'Signature check failed', kept: 'Rejected as forged' },
+    { id: 'evt_7f44', source: 'webhook', error: 'Duplicate delivery', kept: 'Dropped: same idempotency key' },
+  ],
+}
+
+export const COPILOT = {
+  requests: [
+    { id: 'research', label: 'Account research: Kestrel Health',
+      answer: [
+        { text: 'Kestrel Health raised a Series B', cite: 1 },
+        { text: 'and has about 240 employees', cite: 2 },
+        { text: '. The account has 3 open opportunities, the largest in the Evaluation stage', cite: 3 },
+        { text: '.', cite: null },
+      ],
+      sources: ['signals · funding · kestrelhealth.test', 'accounts · headcount', 'opportunities · stage'] },
+    { id: 'prep', label: 'Call prep: Lumen Parcel',
+      answer: [
+        { text: 'Last touch was a reply to the Day 4 email', cite: 1 },
+        { text: '. Hiring for 6 sales roles this quarter', cite: 2 },
+        { text: '. Likely objection: they already run a data cleanup each quarter', cite: 3 },
+        { text: '.', cite: null },
+      ],
+      sources: ['touches · email reply', 'signals · hiring', 'segments · objection notes'] },
+    { id: 'objection', label: 'Objection answer: Orbit Civic pricing',
+      refusal: 'I can’t answer this. There is no pricing or contract data for Orbit Civic in the warehouse, and I only state facts I can cite.' },
+  ],
+  gate: [
+    { prompt: 'Accepted prompt', score: 34, pass: true },
+    { prompt: 'Weaker prompt', score: 20, pass: false },
+  ],
+}
+
+export const INBOUND = {
+  budget: 6,
+  steps: [
+    { id: 'qualify', label: 'Qualify the request', t: 0.6 },
+    { id: 'match', label: 'Match to account', t: 1.1 },
+    { id: 'enrich', label: 'Enrich (headcount, stage)', t: 2.4, outageT: null },
+    { id: 'rep', label: 'Pick a rep', t: 3.2 },
+    { id: 'calendar', label: 'Check free/busy', t: 3.9 },
+    { id: 'packet', label: 'Context packet ready', t: 4.25 },
+    { id: 'slot', label: 'Rep and slot held', t: 4.4 },
+  ],
+}
+
+export const ACCOUNTS = [
+  { id: 'enrichment', title: 'Enrichment', providers: ['Apollo', 'People Data Labs', 'ZoomInfo (experimental)', 'Clay (receive path, not live yet)'],
+    safeguards: ['Keeps only headcount and funding stage', '30-day cache, so a company is paid for at most once a month', 'Daily cap per provider (default 200 lookups)', 'People and raw replies never stored'] },
+  { id: 'calendar', title: 'Calendar', providers: ['Google Calendar', 'Outlook (Microsoft 365)'],
+    safeguards: ['Reads reps’ free/busy', 'After a person approves, places a private 30-minute “Hold: inbound lead”', 'The prospect is not invited and gets no email'] },
+  { id: 'ai', title: 'AI model (copilot only)', providers: ['Claude', 'OpenAI', 'Gemini', 'Azure OpenAI', 'Self-hosted'],
+    safeguards: ['Turned on only after at least 33 of 36 test questions are right', 'Re-checked every 30 days and whenever settings change', 'Daily cap (default 500 answers)'] },
+  { id: 'email', title: 'Email sending', providers: ['The business’s own sending account'],
+    safeguards: ['Preview (default): nothing leaves', 'Draft: lands in Drafts, a person presses Send', 'Live: sends only after a person approves', 'Opt-out footer and postal address required'] },
+]
+
+export const RESULTS_ENGINE = [
+  { k: '1,170', v: 'automated tests, all passing on Python 3.11, 3.12 and 3.13' },
+  { k: '100%', v: 'line and branch coverage of the engine package, enforced on every change' },
+  { k: '14', v: 'rules in a fail-closed guard that checks every action before it runs' },
+  { k: '~230', v: 'scenarios across fictional companies in two simulated stress trials' },
+  { k: '50', v: 'rehearsal tests reproduced' },
+  { k: '0', v: 'AI model calls in the engine’s core' },
+]
+
+export const BENCHMARK = [
+  { test: 'Duplicate accounts found', result: '10 of 14 real duplicate pairs; 0 of 6 hosted-site look-alikes wrongly grouped' },
+  { test: 'Inbound lead matched to its account', result: '4 of 4 domain variants (upper-case, regional and mail subdomains)' },
+  { test: 'Inbound request topic, held-out set', result: '17 of 30 correct' },
+  { test: 'Inbound at 52,000 accounts', result: '36 s for 5,000 submissions, down from 194 s' },
+]
+
+export const PROVEN = [
+  'The statistics, checked against an independent statistics library',
+  'The 14-rule guard, in both session modes',
+  'Clean exit with a removal receipt',
+  'Two stress trials, about 230 scenarios',
+  'A read-only run against a real sending tool on 28 November 2026, with no files saved and no key exposed',
+]
+export const NEXT = [
+  'A supervised first send, with sign-off, a rollback plan and monitoring',
+  'Then a small real pilot',
+]
+
+export const LIMITS = [
+  'Nothing has been sent to real prospects yet: 0 real sends and 0 real A/B tests.',
+  'Nothing has yet been run on a live customer account end to end; the integrations are built and tested, not yet proven live.',
+  'The CRM import and scorecard run on real CRM data today. Stack modules 2 to 5 run on sample data until the sync release connects them to the imported CRM.',
+  'Scheduled incremental syncs and Salesforce token refresh come with the sync release.',
+  'Copilot results come from a stand-in model; a business’s own model is measured by the same 36-question test before it is turned on.',
+  'Inbound latencies are simulated from fixed timings.',
+  'Clay’s receive path waits on a hosted address; billing data is still a mock.',
+  'Inbound topic detection is 17 of 30 on held-out data: good enough to route, still improving.',
+  'The hosted, multi-user web app is planned, not built: today it runs from the command line where the business runs it.',
+]
+
+export const GLOSSARY = [
+  ['Campaign', 'A set of emails sent to a defined audience.'],
+  ['Arm', 'One variant in a test (control or treatment).'],
+  ['Sequence', 'The ordered steps of a campaign (first email, follow-ups).'],
+  ['Company', 'The business the engine is set up for; each one is fully separate.'],
+  ['Shared brain', 'The anonymized library of lessons that carries across companies.'],
+  ['Peeking', 'Reading results before the planned end date, which makes false wins more likely.'],
+]
+
+// Business lens: one problem-first line per part or module, one note on what
+// it would change at a real company (never what it did), and the scope label
+// that must sit beside any number in that section.
+const ENGINE_SCOPE = 'Built and validated in simulation'
+const STACK_SCOPE = 'Fictional 2,000-account sample'
+export const BUSINESS = {
+  lifecycle: { soWhat: 'Every test is planned before launch, so nobody can move the goalposts once results come in.', atCompany: 'A team would end each quarter with tests it can compare and trust, instead of a pile of hunches.', scope: ENGINE_SCOPE },
+  simulator: { soWhat: 'Stops you scaling a campaign that was never actually winning.', atCompany: 'Budget and send volume would go only to arms that clear the confidence tier, not to an early lucky streak.', scope: ENGINE_SCOPE },
+  guard: { soWhat: 'Catches the costly mistakes, like a wrong list or an unapproved send, before they reach a prospect.', atCompany: 'No campaign would launch and no prospect data would be saved without the right rule and a person’s yes.', scope: ENGINE_SCOPE },
+  learning: { soWhat: 'What one team learns doesn’t leave when the person who ran the campaign does.', atCompany: 'A new hire would start from lessons that already held up across companies, not from zero.', scope: ENGINE_SCOPE },
+  'stack-data': { soWhat: 'Bad CRM data quietly breaks outbound. This measures it and proposes the fixes.', atCompany: 'Reps would stop working the same account twice, and reports would count each company once.', scope: STACK_SCOPE },
+  'stack-signals': { soWhat: 'Only contacts the leads that fit and have a fresh reason to talk.', atCompany: 'Reps would spend their day on accounts with a current buying signal, not on a cold list.', scope: STACK_SCOPE },
+  'stack-reliability': { soWhat: 'Proves the pipeline doesn’t lose, double or forge data under stress.', atCompany: 'A provider outage would delay records, not drop them or create duplicates in the CRM.', scope: STACK_SCOPE },
+  'stack-copilot': { soWhat: 'Gives reps cited answers, and refuses when it doesn’t know.', atCompany: 'Call prep would carry a source for every fact, so a rep never repeats something made up.', scope: STACK_SCOPE },
+  'stack-inbound': { soWhat: 'Answers a hot lead in seconds, inside a 6-second budget, even when a provider is down.', atCompany: 'A demo request would get a rep and a time slot while the buyer is still on the page.', scope: STACK_SCOPE },
+  accounts: { soWhat: 'Works with the stack a company already has.', atCompany: 'A company would plug in its own CRM and providers, with its own keys and limits, and no migration.', scope: 'Simulated connections' },
+  data: { soWhat: 'Each company’s data stays isolated. Only anonymized lessons travel.', atCompany: 'A company could use the engine without its prospect data ever sitting beside another company’s.', scope: 'Engineering controls, not a legal certification' },
+  exit: { soWhat: 'When a company stops using it, its data stays with that company and nothing is kept.', atCompany: 'Ending the work would take one command and leave a receipt the company can check.', scope: ENGINE_SCOPE },
+}
+export const HONEST_LINE = '0 real sends · 0 real A/B tests · 1 read-only run against a real sending tool (28 November 2026)'

@@ -1,0 +1,198 @@
+import { useMemo, useRef } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import { Environment, Lightformer } from '@react-three/drei'
+import * as THREE from 'three'
+import Car from './Car.jsx'
+import { STOPS } from './stops.js'
+
+const airVert = /* glsl */ `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`
+const airFrag = /* glsl */ `
+  uniform float uTime;
+  uniform float uOffset;
+  uniform float uOpacity;
+  uniform vec3 uColor;
+  varying vec2 vUv;
+  void main() {
+    float d = fract(vUv.x * 2.0 - uTime * 0.22 + uOffset);
+    float streak = smoothstep(0.0, 0.5, d) * (1.0 - smoothstep(0.5, 0.56, d));
+    float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.9, 1.0, vUv.x));
+    float a = (0.14 + 0.86 * streak) * ends * uOpacity;
+    gl_FragColor = vec4(uColor * (0.6 + streak), a);
+  }
+`
+
+function Airflow({ count, still, opacityRef }) {
+  const group = useRef()
+  const lines = useMemo(() => {
+    const out = []
+    for (let i = 0; i < count; i++) {
+      const t = count === 1 ? 0 : i / (count - 1)
+      const z = (t - 0.5) * 2.0
+      const lift = 0.06 + Math.abs(z) * 0.06 + (i % 3) * 0.03
+      const low = Math.abs(z) > 0.5
+      const pts = [
+        [3.6, 0.3 + lift * 0.5, z * 1.05],
+        [2.4, 0.42 + lift, z * 0.9],
+        [1.0, (low ? 0.55 : 0.72) + lift, z * 0.8],
+        [-0.2, (low ? 0.62 : 1.02) + lift, z * 0.72],
+        [-1.4, (low ? 0.48 : 0.8) + lift, z * 0.62],
+        [-2.5, 1.12 + lift * 0.6, z * 0.6],
+        [-3.6, 1.3 + lift, z * 0.75],
+      ].map((p) => new THREE.Vector3(...p))
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal')
+      const geo = new THREE.TubeGeometry(curve, 160, 0.0055, 6, false)
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uTime: { value: 0 }, uOffset: { value: (i * 0.37) % 1 }, uOpacity: { value: 1 }, uColor: { value: new THREE.Color('#5272ff') } },
+        vertexShader: airVert,
+        fragmentShader: airFrag,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      })
+      out.push({ geo, mat })
+    }
+    return out
+  }, [count])
+  useFrame(({ clock }) => {
+    const o = opacityRef.current
+    lines.forEach(({ mat }) => {
+      if (!still) mat.uniforms.uTime.value = clock.elapsedTime
+      mat.uniforms.uOpacity.value = o
+    })
+  })
+  return (
+    <group ref={group}>
+      {lines.map(({ geo, mat }, i) => (
+        <mesh key={i} geometry={geo} material={mat} />
+      ))}
+    </group>
+  )
+}
+
+function GroundShadow() {
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas')
+    c.width = 256
+    c.height = 128
+    const ctx = c.getContext('2d')
+    const g = ctx.createRadialGradient(128, 64, 4, 128, 64, 126)
+    g.addColorStop(0, 'rgba(0,0,0,0.85)')
+    g.addColorStop(0.55, 'rgba(0,0,0,0.45)')
+    g.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, 256, 128)
+    return new THREE.CanvasTexture(c)
+  }, [])
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-0.1, 0.003, 0]}>
+      <planeGeometry args={[7.4, 2.6]} />
+      <meshBasicMaterial map={tex} transparent depthWrite={false} />
+    </mesh>
+  )
+}
+
+const ease = (t) => t * t * (3 - 2 * t)
+
+function Rig({ progressRef, coverRef, airRef, snap }) {
+  const { camera, size } = useThree()
+  const pos = useRef(new THREE.Vector3(...STOPS[0].pos))
+  const tgt = useRef(new THREE.Vector3(...STOPS[0].target))
+  const tmpP = new THREE.Vector3()
+  const tmpT = new THREE.Vector3()
+  useFrame((_, dt) => {
+    const p = Math.max(0, Math.min(STOPS.length - 1, progressRef.current))
+    const i = Math.min(STOPS.length - 2, Math.floor(p))
+    let f = p - i
+    // Hold at each stop, travel in between.
+    f = snap ? Math.round(f) : ease(Math.min(1, Math.max(0, (f - 0.2) / 0.6)))
+    const a = STOPS[i]
+    const b = STOPS[i + 1]
+    tmpP.set(...a.pos).lerp(new THREE.Vector3(...b.pos), f)
+    tmpT.set(...a.target).lerp(new THREE.Vector3(...b.target), f)
+    // Pull the camera back on tall, narrow screens so the car fits.
+    const aspect = size.width / size.height
+    const fit = aspect < 1.4 ? Math.min(2.1, 1.4 / aspect) : 1
+    if (fit !== 1 && p < 2.5) {
+      const dir = tmpP.clone().sub(tmpT)
+      tmpP.copy(tmpT).add(dir.multiplyScalar(fit))
+    } else if (fit !== 1) {
+      const dir = tmpP.clone().sub(tmpT)
+      tmpP.copy(tmpT).add(dir.multiplyScalar(1 + (fit - 1) * 0.45))
+    }
+    const k = snap ? 1 : 1 - Math.pow(0.0015, dt)
+    pos.current.lerp(tmpP, k)
+    tgt.current.lerp(tmpT, k)
+    camera.position.copy(pos.current)
+    camera.lookAt(tgt.current)
+
+    // Cover lift between stop 1 and 2 (three-quarter view to overview).
+    const lift = Math.min(1, Math.max(0, p - 1.15) / 0.75)
+    const L = ease(lift)
+    const cover = coverRef.current
+    if (cover) {
+      cover.position.y = L * 0.9
+      cover.position.x = L * 0.15
+      cover.traverse((o) => {
+        if (!o.isMesh) return
+        if (o.userData.shell) {
+          o.material.opacity = 1 - L * 0.9
+          o.material.depthWrite = L < 0.5
+          o.visible = L < 0.98 || o.userData.shell !== true ? true : true
+        }
+        if (o.userData.wire) o.material.opacity = L * 0.16
+      })
+    }
+    // Airflow fades a little inside the engine, then out at the end.
+    const end = Math.max(0, p - (STOPS.length - 2)) // last segment
+    airRef.current = (p < 2 ? 1 : 0.35) * (1 - end)
+  })
+  return null
+}
+
+export default function Scene({ progressRef, active, lowPower, still }) {
+  const coverRef = useRef()
+  const airRef = useRef(1)
+  return (
+    <Canvas
+      dpr={lowPower ? [1, 1.25] : [1, 1.5]}
+      camera={{ fov: 30, near: 0.1, far: 60, position: STOPS[0].pos }}
+      gl={{ antialias: !lowPower, powerPreference: 'high-performance', alpha: false }}
+      shadows={!lowPower}
+      onCreated={({ gl }) => {
+        gl.toneMapping = THREE.ACESFilmicToneMapping
+        gl.toneMappingExposure = 1.05
+      }}
+    >
+      <color attach="background" args={['#1b1a18']} />
+      <fog attach="fog" args={['#1b1a18', 9, 22]} />
+      <ambientLight intensity={0.12} />
+      <spotLight position={[0, 6, 1.5]} angle={0.42} penumbra={1} intensity={32} castShadow={!lowPower} shadow-mapSize={[1024, 1024]} color="#fff6ea" />
+      <directionalLight position={[-6, 2.5, -3]} intensity={2.2} color="#dfe6ff" />
+      <directionalLight position={[6, 1.8, -4]} intensity={1.6} color="#ffffff" />
+      <directionalLight position={[1, 3, 8]} intensity={0.7} color="#fff3e6" />
+      <pointLight position={[-1.6, 0.9, 0.9]} intensity={0.9} distance={2.5} color="#ff7a3c" />
+      <Environment resolution={lowPower ? 64 : 256} frames={1} environmentIntensity={1.25}>
+        <Lightformer form="rect" intensity={3} position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 1.2, 1]} />
+        <Lightformer form="rect" intensity={1.6} position={[-6, 1.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={[8, 0.6, 1]} />
+        <Lightformer form="rect" intensity={1.6} position={[6, 1.5, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 0.6, 1]} />
+        <Lightformer form="rect" intensity={0.8} color="#9db0ff" position={[0, 1, -6]} scale={[10, 0.4, 1]} />
+      </Environment>
+      <group position={[0, 0, 0]}>
+        <Car active={active} coverRef={coverRef} lowPower={lowPower} />
+        <Airflow count={lowPower ? 9 : 17} still={still} opacityRef={airRef} />
+      </group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
+        <circleGeometry args={[40, 64]} />
+        <meshStandardMaterial color="#151412" roughness={0.55} metalness={0.2} />
+      </mesh>
+      <GroundShadow />
+      <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} />
+    </Canvas>
+  )
+}

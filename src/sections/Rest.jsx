@@ -1,0 +1,208 @@
+import { useEffect, useRef, useState } from 'react'
+import { BENCHMARK, GLOSSARY, HONEST_LINE, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
+
+export function Boundaries() {
+  const box = (x, label, code, opt) => (
+    <g>
+      <rect x={x} y="40" width="190" height="150" rx="14" fill="var(--surface)" stroke="var(--line-strong)" />
+      <text x={x + 16} y="66" fontSize="14" fontWeight="500" fill="var(--text)">{label}</text>
+      <text x={x + 16} y="86" fontSize="11.5" fill="var(--text-2)" fontFamily="var(--mono)">{code}</text>
+      <text x={x + 16} y="116" fontSize="12" fill="var(--text-2)">Plans, results, snapshots</text>
+      <text x={x + 16} y="134" fontSize="12" fill="var(--text-2)">on the company’s own GitHub</text>
+      <text x={x + 16} y="170" fontSize="11.5" fill={opt ? 'var(--good)' : 'var(--text-2)'}>{opt ? 'Opted in to sharing' : 'Not sharing'}</text>
+    </g>
+  )
+  return (
+    <Section id="data">
+      <Eyebrow part="Monocoque">Data and security</Eyebrow>
+      <h2>Each company stays in its own cell.</h2>
+      <SoWhat id="data" />
+      <p className="lead">Only anonymized lessons cross between companies, and only for companies that opt in. Company names, prospect data and keys never do.</p>
+      <div className="card" style={{ overflowX: 'auto' }}>
+        <svg viewBox="0 0 900 330" style={{ minWidth: 640, width: '100%' }} role="img" aria-label="Three company workspaces around a shared brain; only anonymized lessons from opted-in companies cross">
+          <defs>
+            <marker id="bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)" /></marker>
+          </defs>
+          {box(20, 'Company A', 'C-01', true)}
+          {box(690, 'Company B', 'C-02', true)}
+          <rect x="330" y="70" width="240" height="96" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" strokeWidth="1.5" />
+          <text x="450" y="104" textAnchor="middle" fontSize="15" fontWeight="500" fill="var(--text)">Shared brain</text>
+          <text x="450" y="126" textAnchor="middle" fontSize="12" fill="var(--text-2)">Anonymized lessons, codes only</text>
+          <text x="450" y="144" textAnchor="middle" fontSize="12" fill="var(--text-2)">No names, no prospect data</text>
+          <path d="M210 104 H326" stroke="var(--accent)" strokeWidth="1.5" markerEnd="url(#bd)" />
+          <path d="M690 104 H574" stroke="var(--accent)" strokeWidth="1.5" markerEnd="url(#bd)" />
+          <text x="268" y="96" textAnchor="middle" fontSize="11" fill="var(--text-2)">lessons</text>
+          <text x="632" y="96" textAnchor="middle" fontSize="11" fill="var(--text-2)">lessons</text>
+          <rect x="355" y="220" width="190" height="90" rx="14" fill="var(--surface)" stroke="var(--line-strong)" strokeDasharray="5 4" />
+          <text x="371" y="246" fontSize="14" fontWeight="500" fill="var(--text)">Company C</text>
+          <text x="371" y="266" fontSize="11.5" fill="var(--text-2)" fontFamily="var(--mono)">C-03</text>
+          <text x="371" y="292" fontSize="11.5" fill="var(--text-2)">Not sharing: nothing crosses</text>
+          <path d="M450 216 V172" stroke="var(--bad)" strokeWidth="1.5" strokeDasharray="4 4" />
+          <text x="462" y="200" fontSize="11" fill="var(--bad)">blocked</text>
+        </svg>
+      </div>
+      <div className="grid g3" style={{ marginTop: 16 }}>
+        {[
+          ['The company owns its data', 'Plans and results live in a private repository on the company’s own GitHub.'],
+          ['No prospect-level data', 'Only segment descriptions and aggregate numbers. Email addresses and phone numbers are blocked automatically. Stack stores contact emails only as SHA-256 hashes.'],
+          ['Lead lists stay local', 'The lead-list check prints only counts and row numbers, and saves nothing.'],
+          ['Outreach rules built in', 'Fake “RE:” subjects, false urgency, impersonation, hidden opt-outs and purchased consumer lists are banned. Every sequence must confirm an opt-out, a physical address and suppression lists.'],
+          ['Keys stay in the keychain', 'Loaded only for that company’s session, never written to a file, log or repository.'],
+          ['Locked supply chain', 'Every dependency pinned by hash, every GitHub Action pinned by commit. An automated check keeps the code free of any vendor’s name.'],
+        ].map(([t, d]) => (
+          <div className="card" key={t}>
+            <h3>{t}</h3>
+            <p className="small muted" style={{ margin: 0 }}>{d}</p>
+          </div>
+        ))}
+      </div>
+      <p className="small muted" style={{ marginTop: 14 }}>These are engineering controls, not a legal certification.</p>
+      <AtCompany id="data" />
+    </Section>
+  )
+}
+
+export function Exit() {
+  const [n, setN] = useState(0)
+  const [running, setRunning] = useState(false)
+  const timer = useRef()
+  const run = () => {
+    clearInterval(timer.current)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return setN(OFFBOARD_LINES.length)
+    setN(0)
+    setRunning(true)
+    let k = 0
+    timer.current = setInterval(() => {
+      k++
+      setN(k)
+      if (k >= OFFBOARD_LINES.length) {
+        clearInterval(timer.current)
+        setRunning(false)
+      }
+    }, 420)
+  }
+  useEffect(() => () => clearInterval(timer.current), [])
+  return (
+    <Section id="exit">
+      <Eyebrow part="Quick-release wheel">Demo 4 · Clean exit</Eyebrow>
+      <h2>Leaving a company leaves nothing behind.</h2>
+      <SoWhat id="exit" />
+      <p className="lead">One command withdraws the company’s lessons, deletes its key and its local data, and prints a receipt. Only the company’s name stays, on a blocklist, so it can never be written into shared lessons.</p>
+      <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 14, flexWrap: 'wrap' }}>
+        <button className="btn btn--ink" onClick={run} disabled={running}>{n ? 'Run it again' : 'Run the offboarding'}</button>
+        <SimBadge />
+      </div>
+      <div className="term" role="log" aria-live="polite" aria-label="Offboarding output">
+        {OFFBOARD_LINES.slice(0, n).map((l, i) => (
+          <div key={i} className={l.kind}>{l.t || ' '}</div>
+        ))}
+        {n === 0 && <div style={{ color: '#85817a' }}>$ _</div>}
+      </div>
+      <AtCompany id="exit" />
+    </Section>
+  )
+}
+
+export function Results() {
+  return (
+    <Section id="results" style={{ borderTop: '1px solid var(--line)' }}>
+      <Eyebrow>Results and quality</Eyebrow>
+      <h2>What the numbers say, and where they come from.</h2>
+      <p className="lead">GTM Engine numbers are built and validated in simulation. GTM Stack results are measured on a fictional 2,000-account sample with planted problems and an answer key, re-checked on every code change.</p>
+      <div className="results-head">
+        <p>Duplicates 3.8% now, 1.3% once 54 safe merges are approved. 80 of 80 planted duplicates found, 0 false hits on clean data.</p>
+        <span className="scope-label">Fictional 2,000-account sample</span>
+      </div>
+      <div className="sowhat__labels" style={{ marginBottom: 12 }}><span className="scope-label">GTM Engine · built and validated in simulation</span></div>
+      <div className="stats-band">
+        {RESULTS_ENGINE.map((r) => (
+          <div key={r.v}><div className="k">{r.k}</div><div className="l">{r.v}</div></div>
+        ))}
+      </div>
+      <h3 style={{ marginTop: 40 }}>GTM Stack modules</h3>
+      <div className="table-scroll">
+        <table className="tbl">
+          <thead><tr><th>Module</th><th>Result (fictional 2,000-account sample)</th></tr></thead>
+          <tbody>
+            {STACK_MODULES.map((m) => (
+              <tr key={m.n}><td>{m.n}. {m.name}</td><td className="num">{m.result}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 style={{ marginTop: 40 }}>Benchmark against Clay-class tools</h3>
+      <p className="small muted">November 2026, independent answer keys, results after fixes.</p>
+      <div className="table-scroll">
+        <table className="tbl">
+          <thead><tr><th>Test</th><th>Result</th></tr></thead>
+          <tbody>{BENCHMARK.map((b) => <tr key={b.test}><td>{b.test}</td><td className="num">{b.result}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </Section>
+  )
+}
+
+export function Status() {
+  return (
+    <Section id="status">
+      <Eyebrow>Status</Eyebrow>
+      <h2>Exactly what has and hasn’t been proven yet.</h2>
+      <p className="honest-line">{HONEST_LINE.split(' · ').map((t) => <span key={t}>{t}</span>)}</p>
+      <p className="lead">Beta. Every build phase is complete. Nothing has been sent to real prospects as of 29 November 2026.</p>
+      <div className="cols2">
+        <div className="card">
+          <h3>Proven, in simulation and read-only</h3>
+          <ul className="checklist done">{PROVEN.map((p) => <li key={p}>{p}</li>)}</ul>
+        </div>
+        <div className="card">
+          <h3>Next</h3>
+          <ul className="checklist next">{NEXT.map((p) => <li key={p}>{p}</li>)}</ul>
+        </div>
+      </div>
+      <h3 style={{ marginTop: 40 }}>Known limits</h3>
+      <ul className="limits">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul>
+    </Section>
+  )
+}
+
+export function About() {
+  return (
+    <Section id="about" style={{ borderTop: '1px solid var(--line)' }}>
+      <div className="grid g2" style={{ alignItems: 'end' }}>
+        <div>
+          <Eyebrow>About</Eyebrow>
+          <h2>Donta Bernard</h2>
+          <p className="lead" style={{ marginBottom: 0 }}>
+            I’m a GTM engineer. I built the GTM Engine and GTM Stack to show how outbound should be run: validated in simulation before it touches a real prospect.
+            <br />[BIO: two lines Donta will write]
+          </p>
+        </div>
+        <div className="btns" style={{ justifyContent: 'flex-start' }}>
+          <a className="btn btn--ink" href="mailto:[EMAIL]">Email</a>
+          <a className="btn btn--line" href="[LINKEDIN_URL]">LinkedIn</a>
+          <a className="btn btn--line" href="[GITHUB_URL]">GitHub</a>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <dl>
+          {GLOSSARY.map(([t, d]) => (
+            <div key={t}><dt>{t}</dt><dd>{d}</dd></div>
+          ))}
+        </dl>
+        <div className="footer__bottom">
+          <span>Copyright (c) 2026 Wade Compliance Solutions LLC. All rights reserved.</span>
+          <span>Contact: <a href="mailto:[EMAIL]">[contact email]</a> · All demos use simulated data.</span>
+        </div>
+      </div>
+    </footer>
+  )
+}
