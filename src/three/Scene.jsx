@@ -1,11 +1,13 @@
-import { useMemo, useRef } from 'react'
+import { Suspense, lazy, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer } from '@react-three/drei'
-import { Bloom, DepthOfField, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
-import { ToneMappingMode } from 'postprocessing'
+import { Environment, Lightformer, MeshReflectorMaterial, SoftShadows, useEnvironment } from '@react-three/drei'
+import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import Car from './Car.jsx'
 import { STOPS } from './stops.js'
+
+const PathStill = lazy(() => import('./PathStill.jsx'))
 
 const airVert = /* glsl */ `
   varying vec2 vUv;
@@ -21,7 +23,7 @@ const airFrag = /* glsl */ `
   uniform vec3 uColor;
   varying vec2 vUv;
   void main() {
-    float d = fract(vUv.x * 2.0 - uTime * 0.22 + uOffset);
+    float d = fract(vUv.x * 2.0 - uTime * 0.16 + uOffset);
     float streak = smoothstep(0.0, 0.5, d) * (1.0 - smoothstep(0.5, 0.56, d));
     float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.9, 1.0, vUv.x));
     float a = (0.14 + 0.86 * streak) * ends * uOpacity;
@@ -99,6 +101,24 @@ function GroundShadow() {
   )
 }
 
+// Poly Haven studio_small_03 (CC0) as a dimmed dome inside the environment, so
+// reflections pick up a real studio without lifting the dark mood.
+function StudioDome({ level = 0.22 }) {
+  const hdr = useEnvironment({ files: '/hdri/studio.exr' })
+  const tex = useMemo(() => {
+    const t = hdr.clone()
+    t.mapping = THREE.UVMapping
+    t.needsUpdate = true
+    return t
+  }, [hdr])
+  return (
+    <mesh scale={40}>
+      <sphereGeometry args={[1, 48, 24]} />
+      <meshBasicMaterial map={tex} side={THREE.BackSide} color={new THREE.Color(level, level, level)} toneMapped={false} />
+    </mesh>
+  )
+}
+
 const ease = (t) => t * t * (3 - 2 * t)
 
 function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
@@ -126,6 +146,13 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
     } else if (fit !== 1) {
       const dir = tmpP.clone().sub(tmpT)
       tmpP.copy(tmpT).add(dir.multiplyScalar(1 + (fit - 1) * 0.45))
+    }
+    // A slow, gentle drift on the hero so the car never sits dead still.
+    if (!snap) {
+      const t = performance.now() / 1000
+      const hero = Math.max(0, 1 - p)
+      tmpP.x += Math.sin(t * 0.21) * 0.12 * hero
+      tmpP.y += Math.sin(t * 0.17 + 1) * 0.04 * hero
     }
     const k = snap ? 1 : 1 - Math.pow(0.0015, dt)
     pos.current.lerp(tmpP, k)
@@ -202,7 +229,9 @@ export default function Scene({ progressRef, active, lowPower, still }) {
       <directionalLight position={[6, 1.8, -4]} intensity={1.6} color="#ffffff" />
       <directionalLight position={[1, 3, 8]} intensity={1.3} color="#fff3e6" />
       <pointLight position={[-1.6, 0.9, 0.9]} intensity={0.9} distance={2.5} color="#ff7a3c" />
+      {/* Poly Haven studio_small_03 (CC0) under the studio strips on desktop; strips only on phones */}
       <Environment resolution={lowPower ? 64 : 256} frames={1} environmentIntensity={1.25}>
+        {!lowPower && <StudioDome />}
         <Lightformer form="rect" intensity={3} position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 1.2, 1]} />
         <Lightformer form="rect" intensity={1.6} position={[-6, 1.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={[8, 0.6, 1]} />
         <Lightformer form="rect" intensity={1.6} position={[6, 1.5, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 0.6, 1]} />
@@ -211,22 +240,34 @@ export default function Scene({ progressRef, active, lowPower, still }) {
         <Lightformer form="rect" intensity={1.1} position={[0, 2.4, 6]} rotation={[0, Math.PI, 0]} scale={[12, 0.5, 1]} />
       </Environment>
       <group position={[0, 0, 0]}>
-        <Car active={active} coverRef={coverRef} lowPower={lowPower} />
-        <Airflow count={lowPower ? 9 : 17} still={still} opacityRef={airRef} />
+        <Car active={active} coverRef={coverRef} lowPower={lowPower} still={still} />
+        <Airflow count={lowPower ? 9 : 23} still={still} opacityRef={airRef} />
       </group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[40, 64]} />
-        <meshStandardMaterial color="#151412" roughness={0.55} metalness={0.2} />
+        {lowPower ? (
+          <meshStandardMaterial color="#151412" roughness={0.55} metalness={0.2} />
+        ) : (
+          <MeshReflectorMaterial color="#141311" roughness={0.7} metalness={0.35} resolution={1024} blur={[420, 120]} mixBlur={1} mixStrength={0.9} mixContrast={1} depthScale={1.1} minDepthThreshold={0.4} maxDepthThreshold={1.4} mirror={0} />
+        )}
       </mesh>
+      {!lowPower && <SoftShadows size={22} samples={12} focus={0.55} />}
       <GroundShadow />
       <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} focus={focus} keyRef={keyRef} dofRef={dofRef} />
       {!lowPower && (
         <EffectComposer multisampling={4}>
+          <N8AO halfRes aoRadius={0.35} distanceFalloff={0.6} intensity={2.2} color="#000000" />
           <DepthOfField ref={dofRef} target={focus} focalLength={0.05} bokehScale={0} />
           <Bloom intensity={0.35} luminanceThreshold={0.9} luminanceSmoothing={0.2} mipmapBlur />
           <Vignette offset={0.32} darkness={0.5} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />
         </EffectComposer>
+      )}
+      {!lowPower && !still && (
+        <Suspense fallback={null}>
+          <PathStill progressRef={progressRef} />
+        </Suspense>
       )}
     </Canvas>
   )

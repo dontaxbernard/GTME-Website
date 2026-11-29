@@ -58,18 +58,24 @@ export function loft(stations, opts = {}) {
       index.push(a, b, c, b, d, c)
     }
   }
-  // caps
-  const capStart = positions.length / 3
-  const first = sm[0]
-  positions.push(first.x, first.y + first.h / 2, first.z ?? 0)
-  uvs.push(0.5, 0)
-  for (let j = 0; j < seg; j++) index.push(capStart, (j + 1) % seg, j)
-  const capEnd = positions.length / 3
-  const last = sm[sm.length - 1]
-  const off = (pts.length - 1) * seg
-  positions.push(last.x, last.y + last.h / 2, last.z ?? 0)
-  uvs.push(0.5, 1)
-  for (let j = 0; j < seg; j++) index.push(capEnd, off + j, off + ((j + 1) % seg))
+  // caps: their own ring copies with a flat uv, so liveries don't smear across them
+  const cap = (s, ring, v, flip) => {
+    const c = positions.length / 3
+    positions.push(s.x, s.y + s.h / 2, s.z ?? 0)
+    uvs.push(0.75, v)
+    ring.forEach((p) => {
+      positions.push(p.x, p.y, p.z)
+      uvs.push(0.75, v)
+    })
+    for (let j = 0; j < seg; j++) {
+      const a = c + 1 + j
+      const b = c + 1 + ((j + 1) % seg)
+      if (flip) index.push(c, a, b)
+      else index.push(c, b, a)
+    }
+  }
+  cap(sm[0], pts[0], 0, false)
+  cap(sm[sm.length - 1], pts[pts.length - 1], 1, true)
 
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))

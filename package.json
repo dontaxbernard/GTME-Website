@@ -12,14 +12,18 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.5",
     "@fontsource-variable/geist-mono": "^5.2.5",
+    "@pmndrs/assets": "1.7.0",
     "@react-three/drei": "10.0.8",
     "@react-three/fiber": "9.1.2",
+    "@react-three/gpu-pathtracer": "0.3.2",
     "@react-three/postprocessing": "3.0.4",
     "gsap": "3.13.0",
     "postprocessing": "6.37.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "three": "0.176.0"
+    "three": "0.176.0",
+    "three-gpu-pathtracer": "0.0.23",
+    "three-mesh-bvh": "0.9.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "4.5.0",

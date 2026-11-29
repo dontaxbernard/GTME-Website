@@ -1,10 +1,91 @@
-import { useLayoutEffect, useMemo, useRef } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { RoundedBox } from '@react-three/drei'
+import { Decal, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
 import { loft, wing, tyre, carbonTexture, heatTintTexture, noiseTexture, braidTexture } from './geometry.js'
 
 const BLUE = new THREE.Color('#3859f9')
+
+// Decals drawn to canvas: text and simple marks only, no logos of other brands.
+function decalTexture(w, h, draw) {
+  const c = document.createElement('canvas')
+  c.width = w
+  c.height = h
+  draw(c.getContext('2d'), w, h)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+const SANS = 'system-ui, -apple-system, "Segoe UI", Arial, sans-serif'
+function useDecals() {
+  return useMemo(() => {
+    const word = (text, color) => decalTexture(1024, 160, (x, w, h) => {
+      x.fillStyle = color
+      x.font = `600 104px ${SANS}`
+      x.textAlign = 'center'
+      x.textBaseline = 'middle'
+      x.letterSpacing = '6px'
+      x.fillText(text, w / 2, h / 2 + 4)
+    })
+    const roundel = decalTexture(512, 512, (x) => {
+      x.fillStyle = '#eef773'
+      x.beginPath()
+      x.arc(256, 256, 236, 0, Math.PI * 2)
+      x.fill()
+      x.fillStyle = '#1b1a18'
+      x.font = `700 230px ${SANS}`
+      x.textAlign = 'center'
+      x.textBaseline = 'middle'
+      x.fillText('DB', 256, 270)
+    })
+    const hv = decalTexture(256, 256, (x) => {
+      x.fillStyle = '#eef773'
+      x.beginPath()
+      x.moveTo(128, 18)
+      x.lineTo(240, 228)
+      x.lineTo(16, 228)
+      x.closePath()
+      x.fill()
+      x.fillStyle = '#1b1a18'
+      x.beginPath()
+      ;[[140, 70], [96, 150], [126, 150], [112, 210], [164, 124], [134, 124], [150, 70]].forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b)))
+      x.closePath()
+      x.fill()
+    })
+    return {
+      engine: word('GTM ENGINE', '#f4f3f0'),
+      stack: word('GTM STACK', '#f4f3f0'),
+      site: word('dontabernard.com', '#d1cdc7'),
+      noStep: word('NO STEP', '#9f9b93'),
+      roundel,
+      hv,
+    }
+  }, [])
+}
+
+// Livery in warm, Clay-like tones: a warm near-black paint with a thin oat
+// pinstripe on top and a fruit-gradient stripe along each side. No marks.
+function liveryTexture() {
+  const c = document.createElement('canvas')
+  c.width = 1024
+  c.height = 512
+  const x = c.getContext('2d')
+  x.fillStyle = '#211f1c'
+  x.fillRect(0, 0, 1024, 512)
+  // u runs around the body (0 = left side, 0.25 = top, 0.5 = right side), v runs nose to tail
+  const grad = x.createLinearGradient(0, 0, 0, 512)
+  ;[['#3859f9', 0], ['#8b5cf6', 0.28], ['#cc089e', 0.5], ['#fa6900', 0.74], ['#eef773', 1]].forEach(([col, t]) => grad.addColorStop(t, col))
+  x.fillStyle = grad
+  ;[1018, 506].forEach((u) => x.fillRect(u, 0, 6, 512))
+  x.fillRect(0, 0, 1, 512)
+  x.fillStyle = '#d1cdc7'
+  x.fillRect(254, 0, 4, 512)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
 
 function useMaterials() {
   return useMemo(() => {
@@ -15,13 +96,17 @@ function useMaterials() {
     const fine = noiseTexture(64, 0.35, 3)
     fine.repeat.set(20, 20)
     const braid = braidTexture()
+    const livery = liveryTexture()
     return {
+      paint: new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: livery, roughness: 0.3, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 1.5 }),
+      oat: new THREE.MeshPhysicalMaterial({ color: '#d1cdc7', roughness: 0.4, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.1 }),
+      tangerine: new THREE.MeshPhysicalMaterial({ color: '#fa6900', roughness: 0.38, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 }),
       carbon: new THREE.MeshPhysicalMaterial({ color: '#6a6a6a', map: carbonMap, bumpMap: carbonMap, bumpScale: 0.35, roughness: 0.3, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6 }),
       braided: new THREE.MeshStandardMaterial({ color: '#9a9a9a', map: braid, bumpMap: braid, bumpScale: 0.6, metalness: 0.85, roughness: 0.38 }),
       bolt: new THREE.MeshStandardMaterial({ color: '#b9b9bd', metalness: 1, roughness: 0.25 }),
       anodized: new THREE.MeshStandardMaterial({ color: '#2b2f3a', metalness: 0.8, roughness: 0.3 }),
       carbonMatte: new THREE.MeshStandardMaterial({ color: '#202020', roughness: 0.6, metalness: 0.2, envMapIntensity: 1.2 }),
-      shell: new THREE.MeshPhysicalMaterial({ color: '#6a6a6a', map: carbonMap, roughness: 0.28, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6, transparent: true, opacity: 1, depthWrite: true }),
+      shell: new THREE.MeshPhysicalMaterial({ color: '#ffffff', map: livery, roughness: 0.3, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, envMapIntensity: 1.6, transparent: true, opacity: 1, depthWrite: true }),
       shellWire: new THREE.MeshBasicMaterial({ color: '#3859f9', wireframe: true, transparent: true, opacity: 0, depthWrite: false }),
       chrome: new THREE.MeshStandardMaterial({ color: '#e6e6e6', metalness: 1, roughness: 0.14 }),
       steel: new THREE.MeshStandardMaterial({ color: '#9a9a9a', metalness: 1, roughness: 0.32 }),
@@ -43,7 +128,7 @@ function useMaterials() {
       plank: new THREE.MeshStandardMaterial({ color: '#5b4a36', roughness: 0.85, metalness: 0 }),
       helmet: new THREE.MeshPhysicalMaterial({ color: '#a9a7a2', roughness: 0.35, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 }),
       visor: new THREE.MeshPhysicalMaterial({ color: '#050608', roughness: 0.05, metalness: 0.6, clearcoat: 1 }),
-      sidewall: new THREE.MeshStandardMaterial({ color: '#7d7d80', roughness: 0.7, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2 }),
+      sidewall: new THREE.MeshStandardMaterial({ color: '#eef773', roughness: 0.7, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2 }),
       mirror: new THREE.MeshStandardMaterial({ color: '#c9ced6', metalness: 1, roughness: 0.05 }),
     }
   }, [])
@@ -86,8 +171,53 @@ function pipe(points, radius, tubular = 48) {
   return new THREE.TubeGeometry(curve, tubular, radius, 12, false)
 }
 
-export default function Car({ active, coverRef, lowPower }) {
+export default function Car({ active, coverRef, lowPower, still }) {
   const M = useMaterials()
+  const D = useDecals()
+  // CC0 PBR maps from ambientCG (see public/textures/CREDITS.md), desktop only
+  useEffect(() => {
+    if (lowPower) return
+    const loader = new THREE.TextureLoader()
+    const load = (path, repeat, srgb) => {
+      const t = loader.load(path)
+      t.wrapS = t.wrapT = THREE.RepeatWrapping
+      t.repeat.set(...repeat)
+      t.anisotropy = 8
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace
+      return t
+    }
+    const set = (m, props) => {
+      Object.assign(m, props)
+      m.needsUpdate = true
+    }
+    set(M.carbon, {
+      map: load('/textures/carbon/color.jpg', [6, 6], true),
+      normalMap: load('/textures/carbon/normal.jpg', [6, 6]),
+      normalScale: new THREE.Vector2(0.3, 0.3),
+      roughnessMap: load('/textures/carbon/roughness.jpg', [6, 6]),
+      bumpMap: null,
+      color: new THREE.Color('#bdbdbd'),
+      roughness: 0.55,
+    })
+    const brushed = (m) => set(m, {
+      normalMap: load('/textures/brushed/normal.jpg', [3, 3]),
+      roughnessMap: load('/textures/brushed/roughness.jpg', [3, 3]),
+      bumpMap: null,
+    })
+    brushed(M.castAl)
+    brushed(M.steel)
+    set(M.tyre, {
+      normalMap: load('/textures/rubber/normal.jpg', [14, 1]),
+      roughnessMap: load('/textures/rubber/roughness.jpg', [14, 1]),
+      normalScale: new THREE.Vector2(0.6, 0.6),
+    })
+  }, [lowPower, M])
+  const spin = useRef([])
+  useFrame((_, dt) => {
+    if (still) return
+    // a slow roll, gentle enough to read as alive rather than driving
+    spin.current.forEach((w) => w && (w.rotation.z -= dt * 0.7))
+  })
 
   const g = useMemo(() => {
     const tub = loft([
@@ -267,11 +397,16 @@ export default function Car({ active, coverRef, lowPower }) {
     <group>
       {/* Monocoque: tub, nose, cockpit, halo */}
       <Part id="tub" active={active}>
-        <mesh geometry={g.tub} material={M.carbon} castShadow receiveShadow />
+        <mesh geometry={g.tub} material={M.paint} castShadow receiveShadow>
+          <Decal position={[2.05, 0.55, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.2, 0.2, 0.2]} map={D.roundel} userData={{ noHighlight: true }} />
+          {[1, -1].map((s) => (
+            <Decal key={s} position={[0.86, 0.44, s * 0.34]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.07, 0.07, 0.2]} map={D.hv} userData={{ noHighlight: true }} />
+          ))}
+        </mesh>
         <mesh position={[0.18, 0.605, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.62, 1]} material={M.dark} userData={{ noHighlight: true }}>
           <circleGeometry args={[0.34, 40]} />
         </mesh>
-        <mesh geometry={g.halo} material={M.carbon} castShadow />
+        <mesh geometry={g.halo} material={M.oat} castShadow />
         <mesh geometry={g.haloPost} material={M.carbon} castShadow />
         {/* mirrors on stalks */}
         {corners.map((s) => (
@@ -355,10 +490,17 @@ export default function Car({ active, coverRef, lowPower }) {
 
       {/* Engine cover and sidepods: fade and lift on scroll */}
       <group ref={coverRef}>
-        <mesh geometry={g.cover} material={M.shell} castShadow userData={{ shell: true }} />
+        <mesh geometry={g.cover} material={M.shell} castShadow userData={{ shell: true }}>
+          <Decal position={[-1.02, 0.62, 0.38]} rotation={[0, 0, 0]} scale={[0.26, 0.26, 0.3]} map={D.roundel} userData={{ shell: true }} />
+          <Decal position={[-1.02, 0.62, -0.38]} rotation={[0, Math.PI, 0]} scale={[0.26, 0.26, 0.3]} map={D.roundel} userData={{ shell: true }} />
+        </mesh>
         <mesh geometry={g.cover} material={M.shellWire} userData={{ wire: true }} />
-        <mesh geometry={g.podL} material={M.shell} castShadow userData={{ shell: true }} />
-        <mesh geometry={g.podR} material={M.shell} castShadow userData={{ shell: true }} />
+        <mesh geometry={g.podL} material={M.shell} castShadow userData={{ shell: true }}>
+          <Decal position={[-0.15, 0.3, 0.66]} rotation={[0, 0, 0]} scale={[0.62, 0.1, 0.25]} map={D.engine} userData={{ shell: true }} />
+        </mesh>
+        <mesh geometry={g.podR} material={M.shell} castShadow userData={{ shell: true }}>
+          <Decal position={[-0.15, 0.3, -0.66]} rotation={[0, Math.PI, 0]} scale={[0.62, 0.1, 0.25]} map={D.stack} userData={{ shell: true }} />
+        </mesh>
         <mesh geometry={g.podL} material={M.shellWire} userData={{ wire: true }} />
         <mesh geometry={g.podR} material={M.shellWire} userData={{ wire: true }} />
         {/* letterbox inlet mouths */}
@@ -582,13 +724,19 @@ export default function Car({ active, coverRef, lowPower }) {
       {/* Front wing: main plane plus three flaps, endplates and footplates */}
       <group>
         <mesh geometry={g.frontWing} position={[2.82, 0.09, 0]} rotation={[0, 0, 0.03]} material={M.carbon} castShadow />
+        {[1, -1].map((s) => (
+          <mesh key={s} position={[2.8, 0.118, s * 0.62]} rotation={[-Math.PI / 2, 0, 0]} userData={{ noHighlight: true }}>
+            <planeGeometry args={[0.16, 0.025]} />
+            <meshStandardMaterial map={D.noStep} transparent roughness={0.6} polygonOffset polygonOffsetFactor={-4} />
+          </mesh>
+        ))}
         {g.frontFlaps.map((f, i) => corners.map((s) => (
           <mesh key={`${i}${s}`} geometry={f.geo} position={[f.x, f.y, s * 0.58]} rotation={[0, 0, f.r]} material={M.carbon} castShadow />
         )))}
         {corners.map((s) => (
           <group key={s}>
             <mesh geometry={g.frontPlate} position={[2.72, 0.05, s * 0.92]} material={M.carbon} castShadow />
-            <mesh position={[2.62, 0.05, s * 0.88]} material={M.carbon}>
+            <mesh position={[2.62, 0.05, s * 0.88]} material={M.tangerine}>
               <boxGeometry args={[0.5, 0.008, 0.08]} />
             </mesh>
           </group>
@@ -607,6 +755,14 @@ export default function Car({ active, coverRef, lowPower }) {
         {corners.map((s) => (
           <group key={s}>
             <mesh geometry={g.rearPlate} position={[-2.52, 0.48, s * 0.51]} material={M.carbon} castShadow />
+            <mesh position={[-2.53, 0.74, s * 0.524]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} userData={{ noHighlight: true }}>
+              <planeGeometry args={[0.46, 0.072]} />
+              <meshStandardMaterial map={D.site} transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
+            </mesh>
+            {/* tangerine leading edge on the rear endplate */}
+            <mesh position={[-2.3, 0.78, s * 0.51]} rotation={[0, 0, 1.15]} material={M.tangerine}>
+              <boxGeometry args={[0.5, 0.014, 0.016]} />
+            </mesh>
             {[0, 1, 2, 3].map((k) => (
               <mesh key={k} position={[-2.36 - k * 0.04, 0.88 + k * 0.03, s * 0.518]} rotation={[0, 0, 0.9]} material={M.dark} userData={{ noHighlight: true }}>
                 <boxGeometry args={[0.1, 0.008, 0.002]} />
@@ -647,7 +803,7 @@ export default function Car({ active, coverRef, lowPower }) {
       {wheels.map((w, i) => {
         const s = Math.sign(w.z)
         return (
-          <group key={i} position={[w.x, w.r, w.z]}>
+          <group key={i} position={[w.x, w.r, w.z]} ref={(el) => (spin.current[i] = el)}>
             <mesh geometry={w.t} material={M.tyre} castShadow receiveShadow />
             <mesh position={[0, 0, s * 0.162]} material={M.sidewall}>
               <ringGeometry args={[0.292, 0.302, 64]} />
