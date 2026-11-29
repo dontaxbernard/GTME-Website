@@ -99,13 +99,14 @@ export default function Stage() {
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
           <div>
+            <span className="hero-name">Donta Bernard · GTM engineer</span>
             <span className="badge">{STATUS.badge}</span>
             <h1>Outbound, run like an experiment.</h1>
           </div>
           <div className="hero-copy__right">
-            <p className="hero-sub">Find out what actually works before you scale it, and keep the lesson when people leave.</p>
+            <p className="hero-sub">I built a system that finds out what actually works before you scale it, and keeps the lesson when people leave.</p>
             <p>
-              The GTM Engine turns outbound into a disciplined testing program. Every campaign change is planned as an experiment
+              My GTM Engine turns outbound into a disciplined testing program. Every campaign change is planned as an experiment
               before it launches, measured with the same statistics every time, and written down as a lesson so the team stops
               repeating what doesn’t work. Each company’s data stays with that company.
             </p>
@@ -128,8 +129,8 @@ export default function Stage() {
           {stop === 1 && (
             <>
               <span className="part-card__n">00 · The car</span>
-              <h3>Two systems, one power unit</h3>
-              <p>GTM Stack is the data around the engine. The GTM Engine is the experiment core inside it. Keep scrolling to open it up.</p>
+              <h3>Two systems I built, one power unit</h3>
+              <p>GTM Stack is the data layer around the engine. The GTM Engine is the experiment core inside it. Keep scrolling to open it up.</p>
             </>
           )}
           {stop === 2 && (

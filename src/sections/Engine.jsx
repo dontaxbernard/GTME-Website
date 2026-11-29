@@ -14,7 +14,7 @@ export function Problem() {
     <Section id="problem">
       <Eyebrow>The problem</Eyebrow>
       <h2>Outbound spends money on guesses and loses what it learns.</h2>
-      <p className="lead">The GTM Engine replaces that with a fixed routine: plan the test, seal it, measure it the same way every time, and keep the lesson.</p>
+      <p className="lead">I built the GTM Engine to replace that with a fixed routine: plan the test, seal it, measure it the same way every time, and keep the lesson.</p>
       <div className="problem-grid">
         {items.map(([t, d], i) => (
           <div className="card reveal" key={t}>

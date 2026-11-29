@@ -14,7 +14,9 @@
     "@fontsource-variable/geist-mono": "^5.2.5",
     "@react-three/drei": "10.0.8",
     "@react-three/fiber": "9.1.2",
+    "@react-three/postprocessing": "3.0.4",
     "gsap": "3.13.0",
+    "postprocessing": "6.37.3",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "three": "0.176.0"

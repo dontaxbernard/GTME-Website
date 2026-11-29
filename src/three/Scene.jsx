@@ -1,6 +1,8 @@
 import { useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
+import { Bloom, DepthOfField, EffectComposer, ToneMapping, Vignette } from '@react-three/postprocessing'
+import { ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import Car from './Car.jsx'
 import { STOPS } from './stops.js'
@@ -99,8 +101,8 @@ function GroundShadow() {
 
 const ease = (t) => t * t * (3 - 2 * t)
 
-function Rig({ progressRef, coverRef, airRef, snap }) {
-  const { camera, size } = useThree()
+function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
+  const { camera, size, scene } = useThree()
   const pos = useRef(new THREE.Vector3(...STOPS[0].pos))
   const tgt = useRef(new THREE.Vector3(...STOPS[0].target))
   const tmpP = new THREE.Vector3()
@@ -130,27 +132,40 @@ function Rig({ progressRef, coverRef, airRef, snap }) {
     tgt.current.lerp(tmpT, k)
     camera.position.copy(pos.current)
     camera.lookAt(tgt.current)
+    focus.copy(tgt.current)
+
+    // Inside the engine: less fill, a hard key light and a shallow focus.
+    const inside = Math.min(1, Math.max(0, (p - 1.6) / 0.8)) * (1 - Math.max(0, p - (STOPS.length - 2)))
+    scene.environmentIntensity = 1.25 - inside * 0.55
+    if (keyRef.current) keyRef.current.intensity = inside * 46
+    if (dofRef.current) dofRef.current.bokehScale = snap ? 0 : inside * 2.6
+    // Shift the picture right on wide screens so the part clears the caption card.
+    const partZone = Math.min(1, Math.max(0, p - 2.3)) * (1 - Math.max(0, p - (STOPS.length - 2)))
+    const shift = aspect > 1.2 ? partZone * 0.13 * size.width : 0
+    camera.setViewOffset(size.width, size.height, -shift, 0, size.width, size.height)
 
     // Cover lift between stop 1 and 2 (three-quarter view to overview).
     const lift = Math.min(1, Math.max(0, p - 1.15) / 0.75)
     const L = ease(lift)
     const cover = coverRef.current
+    const gone = Math.min(1, Math.max(0, (p - 2.15) / 0.6))
     if (cover) {
       cover.position.y = L * 0.9
       cover.position.x = L * 0.15
       cover.traverse((o) => {
         if (!o.isMesh) return
+        o.visible = gone < 0.99
         if (o.userData.shell) {
-          o.material.opacity = 1 - L * 0.9
+          o.material.opacity = (1 - L * 0.9) * (1 - gone)
           o.material.depthWrite = L < 0.5
           o.visible = L < 0.98 || o.userData.shell !== true ? true : true
         }
-        if (o.userData.wire) o.material.opacity = L * 0.07
+        if (o.userData.wire) o.material.opacity = L * 0.07 * (1 - gone)
       })
     }
     // Airflow fades a little inside the engine, then out at the end.
     const end = Math.max(0, p - (STOPS.length - 2)) // last segment
-    airRef.current = (p < 2 ? 1 : 0.35) * (1 - end)
+    airRef.current = (p < 1.6 ? 1 : Math.max(0.05, 1 - (p - 1.6) * 1.1)) * (1 - end)
   })
   return null
 }
@@ -158,6 +173,14 @@ function Rig({ progressRef, coverRef, airRef, snap }) {
 export default function Scene({ progressRef, active, lowPower, still }) {
   const coverRef = useRef()
   const airRef = useRef(1)
+  const keyRef = useRef()
+  const dofRef = useRef()
+  const focus = useMemo(() => new THREE.Vector3(), [])
+  const keyTarget = useMemo(() => {
+    const o = new THREE.Object3D()
+    o.position.set(-1.0, 0.42, 0)
+    return o
+  }, [])
   return (
     <Canvas
       dpr={lowPower ? [1, 1.25] : [1, 1.5]}
@@ -172,7 +195,9 @@ export default function Scene({ progressRef, active, lowPower, still }) {
       <color attach="background" args={['#1b1a18']} />
       <fog attach="fog" args={['#1b1a18', 9, 22]} />
       <ambientLight intensity={0.12} />
-      <spotLight position={[0, 6, 1.5]} angle={0.42} penumbra={1} intensity={32} castShadow={!lowPower} shadow-mapSize={[1024, 1024]} color="#fff6ea" />
+      <spotLight position={[0, 6, 1.5]} angle={0.42} penumbra={1} intensity={32} castShadow={!lowPower} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff6ea" />
+      <primitive object={keyTarget} />
+      <spotLight ref={keyRef} target={keyTarget} position={[-2.6, 3.6, 2.2]} angle={0.32} penumbra={0.35} intensity={0} castShadow={!lowPower} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff1e0" />
       <directionalLight position={[-6, 2.5, -3]} intensity={2.2} color="#dfe6ff" />
       <directionalLight position={[6, 1.8, -4]} intensity={1.6} color="#ffffff" />
       <directionalLight position={[1, 3, 8]} intensity={0.7} color="#fff3e6" />
@@ -192,7 +217,15 @@ export default function Scene({ progressRef, active, lowPower, still }) {
         <meshStandardMaterial color="#151412" roughness={0.55} metalness={0.2} />
       </mesh>
       <GroundShadow />
-      <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} />
+      <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} focus={focus} keyRef={keyRef} dofRef={dofRef} />
+      {!lowPower && (
+        <EffectComposer multisampling={4}>
+          <DepthOfField ref={dofRef} target={focus} focalLength={0.05} bokehScale={0} />
+          <Bloom intensity={0.35} luminanceThreshold={0.9} luminanceSmoothing={0.2} mipmapBlur />
+          <Vignette offset={0.32} darkness={0.5} />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+        </EffectComposer>
+      )}
     </Canvas>
   )
 }

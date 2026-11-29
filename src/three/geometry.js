@@ -147,3 +147,64 @@ export function carbonTexture() {
   t.anisotropy = 4
   return t
 }
+
+// Heat tint along an exhaust pipe: bright metal at the port, straw and gold,
+// then blue and violet where it ran hottest, fading back to steel.
+export function heatTintTexture() {
+  const c = document.createElement('canvas')
+  c.width = 256
+  c.height = 4
+  const ctx = c.getContext('2d')
+  const g = ctx.createLinearGradient(0, 0, 256, 0)
+  g.addColorStop(0, '#d6d3cd')
+  g.addColorStop(0.14, '#e3cf9f')
+  g.addColorStop(0.3, '#c49255')
+  g.addColorStop(0.46, '#8a5a8e')
+  g.addColorStop(0.6, '#4b5b9e')
+  g.addColorStop(0.78, '#8f97a8')
+  g.addColorStop(1, '#cfccc6')
+  ctx.fillStyle = g
+  ctx.fillRect(0, 0, 256, 4)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+// Seeded value noise, used as a bump map for fabric, castings and braid.
+export function noiseTexture(size = 128, scale = 1, seed = 7) {
+  let s = seed
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647)
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const ctx = c.getContext('2d')
+  const img = ctx.createImageData(size, size)
+  for (let i = 0; i < size * size; i++) {
+    const v = 128 + (rnd() - 0.5) * 255 * scale
+    img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = v
+    img.data[i * 4 + 3] = 255
+  }
+  ctx.putImageData(img, 0, 0)
+  const t = new THREE.CanvasTexture(c)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  return t
+}
+
+// Diagonal braid for stainless lines.
+export function braidTexture() {
+  const c = document.createElement('canvas')
+  c.width = c.height = 32
+  const ctx = c.getContext('2d')
+  ctx.fillStyle = '#7a7a7a'
+  ctx.fillRect(0, 0, 32, 32)
+  ctx.strokeStyle = '#d8d8d8'
+  ctx.lineWidth = 2
+  for (let i = -32; i < 64; i += 6) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + 32, 32); ctx.stroke()
+    ctx.beginPath(); ctx.moveTo(i + 32, 0); ctx.lineTo(i, 32); ctx.stroke()
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.repeat.set(60, 2)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
+}

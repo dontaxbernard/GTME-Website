@@ -314,3 +314,27 @@ export const ATTESTATION = {
     { req: 'Legal basis for contacting each market', laws: 'GDPR, PECR, CASL', how: 'Legitimate interest or consent is confirmed with each company’s own legal owner and recorded before a new market or list source. The engine does not decide it.', status: 'Company’s job' },
   ],
 }
+
+// Other things Donta built, outside the GTM Engine and GTM Stack. Facts come
+// from the project's own repository.
+export const PROJECTS = [
+  {
+    id: 's2',
+    name: 'S2',
+    kind: 'Live cold-call cockpit for sellers of a GTM data platform',
+    soWhat: 'A rep walks into every cold call already knowing who they’re talking to, what that person cares about, and what to say next.',
+    steps: [
+      ['Set up the call', 'Pick who you’re calling (10 buyer personas, from RevOps and GTM engineering to the CRO, CFO and security team) and their industry (19 industries). S2 builds the call around that pair.'],
+      ['Read the brief', 'For that persona: their role, what they want to hear, what never to say, the best opener, discovery questions, the pains to listen for and how to bridge to a meeting.'],
+      ['Scan their website', 'Paste the prospect’s site. S2 reads it and pulls out their value props and the buying signals it can see.'],
+      ['Spot the signals', '44 buying signals, such as SDR roles posted or a new funding round, each with a freshness window, so a rep knows whether a trigger is still worth calling about.'],
+      ['Match the use case', 'Maps the prospect’s pain to 6 problem areas (data coverage, targeting, rep research, GTM speed and more) and suggests the best of 10 use cases, each with the outcome it drives and a matching customer story.'],
+      ['Handle objections live', '15 common objections, plus persona-specific ones, each with a ready answer, from “send me an email” to “we built this in-house”.'],
+      ['Plan the account', 'An industry outreach plan: who else to call at the account, in what order, and each person’s part in the deal.'],
+      ['Write the follow-up', 'Drafts the follow-up email from the call’s details.'],
+      ['Close it out', 'Log how the call ended and get a call summary. Keyboard shortcuts keep the whole flow fast enough to use mid-call.'],
+    ],
+    stats: [['10', 'personas'], ['19', 'industries'], ['44', 'buying signals'], ['15', 'common objections']],
+    tags: ['Single-page app', 'Uses Claude for the website scan and the email draft'],
+  },
+]

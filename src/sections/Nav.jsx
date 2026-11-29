@@ -24,12 +24,13 @@ export default function Nav() {
   }
   return (
     <header className={`nav ${tone === 'dark' ? 'is-dark' : tone === 'light' ? 'is-light' : ''}`}>
-      <a className="nav__mark" href="#top"><span className="nav__dot" aria-hidden="true" />GTM Engine</a>
+      <a className="nav__mark" href="#top"><span className="nav__dot" aria-hidden="true" />Donta Bernard</a>
       <nav className="nav__links" aria-label="Sections">
         <a href="#lifecycle">Engine</a>
         <a href="#stack">Stack</a>
         <a href="#results">Results</a>
         <a href="#status">Status</a>
+        <a href="#projects">Projects</a>
         <a href="#about">About</a>
       </nav>
       <div className="nav__right">

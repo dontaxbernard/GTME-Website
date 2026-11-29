@@ -434,7 +434,7 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .honest-line span + span::before { content: '·'; margin-right: 14px; color: var(--text-2); }
 .sowhat { margin-top: 4px; }
 /* Short laptop screens: keep the hero copy clear of the car. */
-@media (max-height: 860px) and (min-width: 761px) {
+@media (max-height: 980px) and (min-width: 761px) {
   .hero-copy__right p:not(.hero-sub) { display: none; }
 }
 .attest td:first-child { font-weight: 500; min-width: 180px; }
@@ -452,3 +452,16 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
   .attest td:nth-child(2) { white-space: normal; }
   .attest td:last-child { padding-top: 8px; }
 }
+.hero-name { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: rgba(244,243,240,0.86); margin-bottom: 12px; }
+.project { display: flex; flex-direction: column; gap: 12px; }
+.project__kind { font-size: 12.5px; color: var(--text-2); font-family: var(--mono); }
+.project h3 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+.project__so { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.4; }
+.project__points { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 15px; line-height: 1.55; }
+.project__stats { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.project__stats div { display: flex; flex-direction: column; }
+.project__stats b { font-family: var(--mono); font-size: 20px; font-weight: 500; }
+.project__stats span { font-size: 12.5px; color: var(--text-2); }
+.projects .project { max-width: 880px; }
+.project__steps { margin: 0; padding-left: 22px; color: var(--text-2); font-size: 15.5px; line-height: 1.55; display: grid; gap: 8px; }
+.project__steps b { color: var(--text); font-weight: 500; }

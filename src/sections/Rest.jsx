@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, PROJECTS, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -175,7 +175,7 @@ export function About() {
           <Eyebrow>About</Eyebrow>
           <h2>Donta Bernard</h2>
           <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a GTM engineer. I built the GTM Engine and GTM Stack to show how outbound should be run: validated in simulation before it touches a real prospect.
+            I’m a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
             {CONTACT.bio && <><br />{CONTACT.bio}</>}
           </p>
         </div>
@@ -239,6 +239,32 @@ export function Compliance() {
         This is a self-attestation of engineering controls, not a legal certification, an audit or legal advice. Each company confirms its own legal basis with its own counsel.
       </p>
       <p className="at-company"><b>At a real company:</b> legal and RevOps would see in one table what is enforced by the system and what stays on their checklist.</p>
+    </Section>
+  )
+}
+
+export function Projects() {
+  return (
+    <Section id="projects" style={{ borderTop: '1px solid var(--line)' }}>
+      <Eyebrow>Other projects</Eyebrow>
+      <h2>Other tools I’ve built.</h2>
+      <p className="lead">Tools I made for the people doing the selling, separate from the GTM Engine and GTM Stack.</p>
+      <div className="projects">
+        {PROJECTS.map((p) => (
+          <article className="card project" key={p.id}>
+            <div className="project__kind">{p.kind}</div>
+            <h3>{p.name}</h3>
+            <p className="project__so">{p.soWhat}</p>
+            <ol className="project__steps">
+              {p.steps.map(([t, d]) => <li key={t}><b>{t}.</b> {d}</li>)}
+            </ol>
+            <div className="project__stats">
+              {p.stats.map(([k, v]) => <div key={v}><b>{k}</b><span>{v}</span></div>)}
+            </div>
+            <div className="sowhat__labels">{p.tags.map((t) => <span className="scope-label" key={t}>{t}</span>)}</div>
+          </article>
+        ))}
+      </div>
     </Section>
   )
 }
