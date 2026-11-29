@@ -338,3 +338,11 @@ export const PROJECTS = [
     tags: ['Single-page app', 'Uses Claude for the website scan and the email draft'],
   },
 ]
+
+// Walkthrough video. Paste the Loom share link (https://www.loom.com/share/<id>);
+// the section stays hidden while this is empty.
+export const VIDEO = {
+  loom: '',
+  title: 'A two-minute walkthrough',
+  note: 'I walk through the car, the GTM Engine and the GTM Stack, and what each demo shows.',
+}

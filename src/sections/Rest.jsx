@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, PROJECTS, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -251,7 +251,7 @@ export function Projects() {
       <p className="lead">Tools I made for the people doing the selling, separate from the GTM Engine and GTM Stack.</p>
       <div className="projects">
         {PROJECTS.map((p) => (
-          <article className="card project" key={p.id}>
+          <article className="card project" key={p.id} id={`project-${p.id}`}>
             <div className="project__kind">{p.kind}</div>
             <h3>{p.name}</h3>
             <p className="project__so">{p.soWhat}</p>
@@ -264,6 +264,28 @@ export function Projects() {
             <div className="sowhat__labels">{p.tags.map((t) => <span className="scope-label" key={t}>{t}</span>)}</div>
           </article>
         ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Walkthrough() {
+  const m = VIDEO.loom.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/)
+  if (!m) return null
+  return (
+    <Section id="walkthrough">
+      <Eyebrow>Walkthrough</Eyebrow>
+      <h2>{VIDEO.title}</h2>
+      <p className="lead">{VIDEO.note}</p>
+      <div className="video">
+        <iframe
+          src={`https://www.loom.com/embed/${m[1]}?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true`}
+          title={VIDEO.title}
+          loading="lazy"
+          allow="fullscreen; picture-in-picture"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
       </div>
     </Section>
   )

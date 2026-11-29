@@ -121,7 +121,31 @@ a { color: inherit; }
 .nav.is-light .nav__cta { background: var(--text); color: var(--bg); }
 .theme-toggle { background: none; border: 1px solid currentColor; border-radius: 999px; width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer; opacity: 0.75; }
 .theme-toggle:hover { opacity: 1; }
-@media (max-width: 860px) { .nav__links { display: none; } .nav__right { margin-left: auto; } }
+@media (max-width: 860px) { .nav__links { display: none; } .nav__right { margin-left: 0; } .menu--mobile { display: block; margin-left: auto; } }
+.nav__links { align-items: center; }
+.menu { position: relative; }
+.menu--mobile { display: none; }
+.menu__btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: inherit; font: inherit; font-size: 14px; opacity: 0.8; cursor: pointer; }
+.menu__btn:hover, .menu.is-open .menu__btn { opacity: 1; }
+.menu.is-open .menu__btn svg { transform: rotate(180deg); }
+.menu__btn svg { transition: transform 0.2s; }
+.menu--mobile .menu__btn { border: 1px solid currentColor; border-radius: var(--r-sm); padding: 7px 12px; }
+.menu__panel {
+  position: absolute; top: calc(100% + 12px); left: -14px; min-width: 300px; max-width: calc(100vw - 32px);
+  padding: 8px; border-radius: 12px; background: #1b1a18; color: #f4f3f0;
+  border: 1px solid #302f2c; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  display: flex; flex-direction: column; gap: 2px; animation: menu-in 0.16s ease-out;
+}
+.menu--mobile .menu__panel { left: auto; right: 0; max-height: calc(100vh - 90px); overflow: auto; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .menu__panel { animation: none; } }
+.menu__group { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #9f9b93; padding: 10px 10px 4px; }
+.menu__item { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 8px; text-decoration: none; opacity: 1 !important; }
+.menu__item b { font-weight: 500; font-size: 14px; }
+.menu__item span { font-size: 12.5px; color: #b5b1a9; line-height: 1.35; }
+.menu__item:hover, .menu__item:focus-visible { background: #302f2c; }
+.menu__all { margin-top: 4px; padding: 9px 10px; border-top: 1px solid #302f2c; font-size: 13px; text-decoration: none; color: #d1cdc7; opacity: 1 !important; }
+.menu__all:hover { color: #fff; }
 .nav__right { display: flex; gap: 10px; align-items: center; }
 
 /* ---------- Stage (3D hero) ---------- */
@@ -465,3 +489,19 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .projects .project { max-width: 880px; }
 .project__steps { margin: 0; padding-left: 22px; color: var(--text-2); font-size: 15.5px; line-height: 1.55; display: grid; gap: 8px; }
 .project__steps b { color: var(--text); font-weight: 500; }
+
+/* ---------- Walkthrough video ---------- */
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-lg, 18px); overflow: hidden; background: #1b1a18; border: 1px solid var(--line); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 860px) {
+  .menu--mobile { display: block; margin-left: auto; }
+  .nav { gap: 10px; }
+}
+@media (max-width: 420px) {
+  .nav__mark { font-size: 15px; gap: 8px; }
+  .nav__cta { padding: 7px 10px; font-size: 13px; }
+  .menu--mobile .menu__btn { padding: 6px 10px; font-size: 13px; }
+}
+@media (max-width: 860px) {
+  .menu--mobile .menu__panel { position: fixed; top: 60px; left: 16px; right: 16px; min-width: 0; max-width: none; }
+}

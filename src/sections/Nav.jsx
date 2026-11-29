@@ -1,6 +1,63 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
-import { CONTACT } from '../data/demo-data.js'
+import { CONTACT, PROJECTS } from '../data/demo-data.js'
+
+const MAIN_PROJECTS = [
+  { href: '#lifecycle', name: 'GTM Engine', note: 'Outbound run as experiments' },
+  { href: '#stack', name: 'GTM Stack', note: 'The data layer around it' },
+]
+const OTHER_PROJECTS = PROJECTS.map((p) => ({ href: `#project-${p.id}`, name: p.name, note: p.kind }))
+const SECTIONS = [
+  ['#results', 'Results'],
+  ['#status', 'Status'],
+  ['#about', 'About'],
+]
+
+// A small disclosure menu: click or Enter opens it, Escape or a click outside closes it.
+function Menu({ label, className = '', children }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null)
+  useEffect(() => {
+    if (!open) return
+    const away = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false) }
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', away)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [open])
+  return (
+    <div className={`menu ${className} ${open ? 'is-open' : ''}`} ref={ref}>
+      <button type="button" className="menu__btn" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen((o) => !o)}>
+        {label}
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+      </button>
+      {open && (
+        <div className="menu__panel" onClick={(e) => { if (e.target.closest('a')) setOpen(false) }}>
+          {children}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ProjectList() {
+  return (
+    <>
+      <div className="menu__group">Main show</div>
+      {MAIN_PROJECTS.map((p) => (
+        <a key={p.href} className="menu__item" href={p.href}><b>{p.name}</b><span>{p.note}</span></a>
+      ))}
+      <div className="menu__group">Other projects</div>
+      {OTHER_PROJECTS.map((p) => (
+        <a key={p.href} className="menu__item" href={p.href}><b>{p.name}</b><span>{p.note}</span></a>
+      ))}
+      <a className="menu__all" href="#projects">See all projects</a>
+    </>
+  )
+}
 export default function Nav() {
   const [tone, setTone] = useState('top')
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || null)
@@ -26,13 +83,14 @@ export default function Nav() {
     <header className={`nav ${tone === 'dark' ? 'is-dark' : tone === 'light' ? 'is-light' : ''}`}>
       <a className="nav__mark" href="#top"><span className="nav__dot" aria-hidden="true" />Donta Bernard</a>
       <nav className="nav__links" aria-label="Sections">
-        <a href="#lifecycle">Engine</a>
-        <a href="#stack">Stack</a>
-        <a href="#results">Results</a>
-        <a href="#status">Status</a>
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <Menu label="Projects"><ProjectList /></Menu>
+        {SECTIONS.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
       </nav>
+      <Menu label="Menu" className="menu--mobile">
+        <ProjectList />
+        <div className="menu__group">On this page</div>
+        {SECTIONS.map(([h, t]) => <a key={h} className="menu__item menu__item--plain" href={h}><b>{t}</b></a>)}
+      </Menu>
       <div className="nav__right">
         <button className="theme-toggle" onClick={toggle} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
