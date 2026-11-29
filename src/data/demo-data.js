@@ -290,9 +290,9 @@ export const HONEST_LINE = '0 real sends · 0 real A/B tests · 1 read-only run 
 
 // Contact details: fill these in. Anything left empty is hidden on the page.
 export const CONTACT = {
-  email: '',
-  linkedin: '',
-  github: '',
+  email: 'dontabernard@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/donta-w-95539527a/',
+  github: 'https://github.com/dontaxbernard',
   bio: '',
 }
 
