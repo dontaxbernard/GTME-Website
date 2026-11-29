@@ -200,13 +200,15 @@ export default function Scene({ progressRef, active, lowPower, still }) {
       <spotLight ref={keyRef} target={keyTarget} position={[-2.6, 3.6, 2.2]} angle={0.32} penumbra={0.35} intensity={0} castShadow={!lowPower} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff1e0" />
       <directionalLight position={[-6, 2.5, -3]} intensity={2.2} color="#dfe6ff" />
       <directionalLight position={[6, 1.8, -4]} intensity={1.6} color="#ffffff" />
-      <directionalLight position={[1, 3, 8]} intensity={0.7} color="#fff3e6" />
+      <directionalLight position={[1, 3, 8]} intensity={1.3} color="#fff3e6" />
       <pointLight position={[-1.6, 0.9, 0.9]} intensity={0.9} distance={2.5} color="#ff7a3c" />
       <Environment resolution={lowPower ? 64 : 256} frames={1} environmentIntensity={1.25}>
         <Lightformer form="rect" intensity={3} position={[0, 5, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[10, 1.2, 1]} />
         <Lightformer form="rect" intensity={1.6} position={[-6, 1.5, 0]} rotation={[0, Math.PI / 2, 0]} scale={[8, 0.6, 1]} />
         <Lightformer form="rect" intensity={1.6} position={[6, 1.5, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[8, 0.6, 1]} />
         <Lightformer form="rect" intensity={0.8} color="#9db0ff" position={[0, 1, -6]} scale={[10, 0.4, 1]} />
+        {/* soft strip on the viewer side so the bodywork edges read in the hero */}
+        <Lightformer form="rect" intensity={1.1} position={[0, 2.4, 6]} rotation={[0, Math.PI, 0]} scale={[12, 0.5, 1]} />
       </Environment>
       <group position={[0, 0, 0]}>
         <Car active={active} coverRef={coverRef} lowPower={lowPower} />

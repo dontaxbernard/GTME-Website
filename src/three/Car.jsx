@@ -40,6 +40,11 @@ function useMaterials() {
       accentTag: new THREE.MeshStandardMaterial({ color: '#8d93a6', metalness: 0.3, roughness: 0.45 }),
       clipRed: new THREE.MeshStandardMaterial({ color: '#a3261b', roughness: 0.5 }),
       clipGold: new THREE.MeshStandardMaterial({ color: '#b8902f', metalness: 0.8, roughness: 0.35 }),
+      plank: new THREE.MeshStandardMaterial({ color: '#5b4a36', roughness: 0.85, metalness: 0 }),
+      helmet: new THREE.MeshPhysicalMaterial({ color: '#a9a7a2', roughness: 0.35, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 }),
+      visor: new THREE.MeshPhysicalMaterial({ color: '#050608', roughness: 0.05, metalness: 0.6, clearcoat: 1 }),
+      sidewall: new THREE.MeshStandardMaterial({ color: '#7d7d80', roughness: 0.7, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2 }),
+      mirror: new THREE.MeshStandardMaterial({ color: '#c9ced6', metalness: 1, roughness: 0.05 }),
     }
   }, [])
 }
@@ -105,21 +110,28 @@ export default function Car({ active, coverRef, lowPower }) {
     ])
     const pod = (side) =>
       loft([
-        { x: 0.55, w: 0.12, h: 0.28, y: 0.12, z: side * 0.5, n: 4 },
-        { x: 0.35, w: 0.18, h: 0.34, y: 0.1, z: side * 0.52, n: 4 },
-        { x: -0.25, w: 0.2, h: 0.34, y: 0.08, z: side * 0.5, n: 3.6 },
-        { x: -0.9, w: 0.14, h: 0.24, y: 0.07, z: side * 0.44, n: 3 },
-        { x: -1.55, w: 0.06, h: 0.12, y: 0.07, z: side * 0.34, n: 2.6 },
+        { x: 0.56, w: 0.11, h: 0.2, y: 0.21, z: side * 0.5, n: 5 },
+        { x: 0.4, w: 0.17, h: 0.26, y: 0.18, z: side * 0.52, n: 4.4 },
+        { x: -0.15, w: 0.19, h: 0.28, y: 0.15, z: side * 0.5, n: 3.8 },
+        { x: -0.8, w: 0.13, h: 0.21, y: 0.12, z: side * 0.43, n: 3 },
+        { x: -1.55, w: 0.05, h: 0.11, y: 0.09, z: side * 0.32, n: 2.6 },
       ])
     const gearbox = loft([
       { x: -1.55, w: 0.16, h: 0.28, y: 0.18, n: 4 },
       { x: -2.0, w: 0.13, h: 0.24, y: 0.2, n: 4 },
       { x: -2.45, w: 0.08, h: 0.16, y: 0.24, n: 3.4 },
     ], { segments: 24, steps: 6 })
-    const frontWing = wing(0.32, 0.06, 1.86, 0.05)
-    const frontFlap = wing(0.18, 0.06, 1.7, 0.08)
-    const rearMain = wing(0.34, 0.08, 1.0, 0.06)
-    const rearFlap = wing(0.2, 0.07, 1.0, 0.08)
+    const frontWing = wing(0.3, 0.07, 1.84, 0.05)
+    // Upper front flaps stop short of the neutral centre section under the nose
+    const frontFlaps = [
+      { geo: wing(0.2, 0.07, 0.66, 0.07), x: 2.64, y: 0.125, r: -0.22 },
+      { geo: wing(0.16, 0.07, 0.64, 0.08), x: 2.5, y: 0.175, r: -0.42 },
+      { geo: wing(0.13, 0.07, 0.6, 0.09), x: 2.4, y: 0.235, r: -0.62 },
+    ]
+    const rearMain = wing(0.32, 0.09, 1.0, 0.07)
+    const rearFlap = wing(0.18, 0.08, 1.0, 0.08)
+    const beamA = wing(0.14, 0.09, 0.86, 0.06)
+    const beamB = wing(0.11, 0.08, 0.86, 0.07)
     const tyreF = tyre(0.36, 0.34, 0.24)
     const tyreR = tyre(0.37, 0.42, 0.24)
     const halo = pipe([[-0.22, 0.6, 0.33], [-0.02, 0.84, 0.31], [0.28, 0.9, 0.0], [-0.02, 0.84, -0.31], [-0.22, 0.6, -0.33]], 0.028, 64)
@@ -149,8 +161,27 @@ export default function Car({ active, coverRef, lowPower }) {
       geo.translate(0, 0, -0.006)
       return geo
     }
-    const frontPlate = plate([[-0.26, 0], [0.24, 0], [0.26, 0.06], [0.1, 0.2], [-0.2, 0.22], [-0.27, 0.12]])
-    const rearPlate = plate([[-0.3, 0], [0.18, 0.02], [0.3, 0.5], [0.22, 0.56], [-0.26, 0.5], [-0.32, 0.2]])
+    const frontPlate = plate([[-0.46, 0], [0.28, 0], [0.3, 0.05], [0.12, 0.15], [-0.28, 0.3], [-0.44, 0.29], [-0.48, 0.14]])
+    const rearPlate = plate([[-0.3, 0], [0.18, 0.02], [0.3, 0.5], [0.22, 0.6], [-0.28, 0.56], [-0.33, 0.2]])
+    const nosePylon = plate([[2.7, 0.1], [2.98, 0.1], [2.97, 0.31], [2.72, 0.33]])
+    // Swan-neck pylon: hooks over the main plane and grips it from above
+    const swan = plate([[-2.12, 0.34], [-2.2, 0.34], [-2.27, 0.62], [-2.34, 0.88], [-2.44, 0.92], [-2.54, 0.9], [-2.54, 0.97], [-2.42, 1.0], [-2.29, 0.94], [-2.2, 0.66]])
+    const sharkFin = plate([[-0.55, 0.9], [-0.9, 0.8], [-1.6, 0.64], [-2.2, 0.52], [-2.28, 0.7], [-1.6, 0.77], [-0.9, 0.88], [-0.6, 0.97]])
+    const fence = plate([[0, 0], [0.42, 0], [0.4, 0.05], [0.08, 0.1], [-0.02, 0.08]])
+    // Floor: narrow at the front, wide under the pods, pinched before the rear wheels
+    const floorShape = new THREE.Shape()
+    const fl = [[1.3, 0.24], [1.0, 0.42], [0.7, 0.66], [0.4, 0.73], [-1.2, 0.73], [-1.5, 0.6], [-1.72, 0.52], [-2.38, 0.52]]
+    floorShape.moveTo(fl[0][0], fl[0][1])
+    fl.slice(1).forEach(([x, z]) => floorShape.lineTo(x, z))
+    ;[...fl].reverse().forEach(([x, z]) => floorShape.lineTo(x, -z))
+    const floor = new THREE.ExtrudeGeometry(floorShape, { depth: 0.022, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.004, bevelSegments: 2 })
+    floor.rotateX(Math.PI / 2)
+    floor.translate(0, 0.075, 0)
+    // Edge wing along each floor edge
+    const edgeWing = wing(0.07, 0.09, 1.5, 0.12)
+    edgeWing.rotateY(Math.PI / 2)
+    const spoke = new THREE.BoxGeometry(0.018, 0.17, 0.012)
+    spoke.translate(0, 0.135, 0)
     // Soft, pillowy fuel cell
     const fuelCell = loft([
       { x: -0.22, w: 0.19, h: 0.36, y: 0.2, n: 4.5 },
@@ -203,7 +234,7 @@ export default function Car({ active, coverRef, lowPower }) {
       const r = kind === 'hose' ? 0.012 + rnd() * 0.008 : kind === 'braided' ? 0.009 : 0.004 + rnd() * 0.004
       lines.push({ geo: pipe(pts, r, 40), kind, a: pts[0], b: pts[3], mid: pts[1] })
     }
-    return { lines, fuelCell, plenum, harness, hoses, collectors, frontPlate, rearPlate, tub, cover, podL: pod(1), podR: pod(-1), gearbox, frontWing, frontFlap, rearMain, rearFlap, tyreF, tyreR, halo, haloPost, headers, intakeTrunk, tail }
+    return { frontFlaps, beamA, beamB, nosePylon, swan, sharkFin, fence, floor, edgeWing, spoke, lines, fuelCell, plenum, harness, hoses, collectors, frontPlate, rearPlate, tub, cover, podL: pod(1), podR: pod(-1), gearbox, frontWing, rearMain, rearFlap, tyreF, tyreR, halo, haloPost, headers, intakeTrunk, tail }
   }, [lowPower])
 
   const wheels = [
@@ -213,18 +244,24 @@ export default function Car({ active, coverRef, lowPower }) {
     { x: -1.86, z: -0.78, r: 0.37, t: g.tyreR },
   ]
 
-  const arm = (from, to, r = 0.012) => {
+  const UP = new THREE.Vector3(0, 1, 0)
+  const arm = (from, to, w = 0.026, t = 0.009, mat = M.carbonMatte) => {
     const a = new THREE.Vector3(...from)
     const b = new THREE.Vector3(...to)
     const len = a.distanceTo(b)
-    const mid = a.clone().add(b).multiplyScalar(0.5)
-    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize())
+    const dir = b.clone().sub(a).normalize()
+    let side = new THREE.Vector3().crossVectors(dir, UP)
+    if (side.lengthSq() < 1e-4) side.set(1, 0, 0)
+    side.normalize()
+    const nrm = new THREE.Vector3().crossVectors(side, dir).normalize()
+    const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, dir, nrm))
     return (
-      <mesh position={mid} quaternion={q} material={M.carbonMatte} castShadow>
-        <cylinderGeometry args={[r, r, len, 8]} />
+      <mesh key={`${from}${to}`} position={a.clone().add(b).multiplyScalar(0.5)} quaternion={q} scale={[w, len, t]} material={mat} castShadow>
+        <cylinderGeometry args={[1, 1, 1, 12]} />
       </mesh>
     )
   }
+  const corners = [1, -1]
 
   return (
     <group>
@@ -236,11 +273,67 @@ export default function Car({ active, coverRef, lowPower }) {
         </mesh>
         <mesh geometry={g.halo} material={M.carbon} castShadow />
         <mesh geometry={g.haloPost} material={M.carbon} castShadow />
-        {/* floor */}
-        <mesh position={[-0.55, 0.06, 0]} material={M.carbonMatte} receiveShadow castShadow>
-          <boxGeometry args={[3.5, 0.025, 1.42]} />
-        </mesh>
+        {/* mirrors on stalks */}
+        {corners.map((s) => (
+          <group key={`m${s}`}>
+            {arm([0.66, 0.5, s * 0.28], [0.58, 0.56, s * 0.48], 0.012, 0.006, M.carbon)}
+            <RoundedBox args={[0.06, 0.06, 0.14]} radius={0.02} smoothness={3} position={[0.57, 0.575, s * 0.53]} material={M.carbon} castShadow />
+            <mesh position={[0.538, 0.575, s * 0.53]} rotation={[0, -Math.PI / 2, 0]} material={M.mirror} userData={{ noHighlight: true }}>
+              <planeGeometry args={[0.11, 0.04]} />
+            </mesh>
+          </group>
+        ))}
+        {/* headrest and side pads */}
+        <RoundedBox args={[0.12, 0.08, 0.42]} radius={0.03} smoothness={3} position={[-0.1, 0.63, 0]} material={M.carbonMatte} />
+        {corners.map((s) => (
+          <RoundedBox key={`p${s}`} args={[0.26, 0.06, 0.06]} radius={0.025} smoothness={3} position={[0.06, 0.62, s * 0.2]} material={M.carbonMatte} />
+        ))}
       </Part>
+
+      {/* Floor and aero underbody (not part of the monocoque highlight) */}
+      <group>
+        {/* nose pylons into the front wing */}
+        {[0.07, -0.07].map((z) => <mesh key={z} geometry={g.nosePylon} position={[0, 0, z]} material={M.carbon} castShadow />)}
+        {/* floor, plank, edge wings and fences */}
+        <mesh geometry={g.floor} material={M.carbonMatte} receiveShadow castShadow />
+        <mesh position={[-0.5, 0.044, 0]} material={M.plank}>
+          <boxGeometry args={[2.6, 0.01, 0.3]} />
+        </mesh>
+        {corners.map((s) => (
+          <group key={s}>
+            <mesh geometry={g.edgeWing} position={[-0.42, 0.1, s * 0.76]} rotation={[s * 0.25, 0, 0]} material={M.carbon} castShadow />
+            {[0, 1, 2, 3].map((k) => (
+              <mesh key={k} geometry={g.fence} position={[0.62, 0.075, s * (0.3 + k * 0.08)]} rotation={[0, s * (0.08 + k * 0.05), 0]} material={M.carbon} castShadow />
+            ))}
+          </group>
+        ))}
+        {/* diffuser ramp, strakes and side walls */}
+        <group position={[-2.06, 0.1, 0]} rotation={[0, 0, -0.28]}>
+          <mesh material={M.carbonMatte} castShadow>
+            <boxGeometry args={[0.62, 0.012, 1.02]} />
+          </mesh>
+          {[-0.36, -0.18, 0, 0.18, 0.36].map((z) => (
+            <mesh key={z} position={[0, -0.04, z]} material={M.carbon}>
+              <boxGeometry args={[0.6, 0.08, 0.008]} />
+            </mesh>
+          ))}
+          {corners.map((s) => (
+            <mesh key={s} position={[0, -0.02, s * 0.51]} material={M.carbon}>
+              <boxGeometry args={[0.62, 0.12, 0.01]} />
+            </mesh>
+          ))}
+        </group>
+      </group>
+
+      {/* Driver: plain helmet, no livery */}
+      <group position={[0.06, 0.72, 0]}>
+        <mesh material={M.helmet} castShadow scale={[1.08, 0.98, 0.92]}>
+          <sphereGeometry args={[0.1, 32, 24]} />
+        </mesh>
+        <mesh position={[0.05, 0.012, 0]} rotation={[0, 0, -0.15]} scale={[0.6, 0.3, 0.88]} material={M.visor}>
+          <sphereGeometry args={[0.1, 28, 16]} />
+        </mesh>
+      </group>
 
       {/* Quick-release steering wheel */}
       <Part id="wheel" active={active}>
@@ -268,12 +361,16 @@ export default function Car({ active, coverRef, lowPower }) {
         <mesh geometry={g.podR} material={M.shell} castShadow userData={{ shell: true }} />
         <mesh geometry={g.podL} material={M.shellWire} userData={{ wire: true }} />
         <mesh geometry={g.podR} material={M.shellWire} userData={{ wire: true }} />
-        {/* inlet mouths */}
-        <mesh position={[0.56, 0.27, 0.5]} rotation={[0, Math.PI / 2, 0]} scale={[0.9, 1.1, 1]} material={M.dark} userData={{ shell: true }}>
-          <circleGeometry args={[0.13, 24]} />
-        </mesh>
-        <mesh position={[0.56, 0.27, -0.5]} rotation={[0, Math.PI / 2, 0]} scale={[0.9, 1.1, 1]} material={M.dark} userData={{ shell: true }}>
-          <circleGeometry args={[0.13, 24]} />
+        {/* letterbox inlet mouths */}
+        {corners.map((s) => (
+          <mesh key={s} position={[0.565, 0.31, s * 0.5]} rotation={[0, Math.PI / 2, 0]} material={M.dark} userData={{ shell: true }}>
+            <planeGeometry args={[0.19, 0.15]} />
+          </mesh>
+        ))}
+        <mesh geometry={g.sharkFin} material={M.shell} castShadow userData={{ shell: true }} />
+        {/* onboard camera above the airbox */}
+        <mesh position={[-0.12, 0.955, 0]} material={M.shell} userData={{ shell: true }}>
+          <boxGeometry args={[0.1, 0.022, 0.16]} />
         </mesh>
       </group>
 
@@ -482,56 +579,106 @@ export default function Car({ active, coverRef, lowPower }) {
         ))}
       </Part>
 
-      {/* Wings */}
+      {/* Front wing: main plane plus three flaps, endplates and footplates */}
       <group>
-        <mesh geometry={g.frontWing} position={[2.82, 0.1, 0]} material={M.carbon} castShadow />
-        <mesh geometry={g.frontFlap} position={[2.62, 0.17, 0]} rotation={[0, 0, -0.18]} material={M.carbon} castShadow />
-        {[0.93, -0.93].map((z) => (
-          <mesh key={z} geometry={g.frontPlate} position={[2.75, 0.05, z]} material={M.carbon} castShadow />
-        ))}
-        <mesh geometry={g.rearMain} position={[-2.56, 0.86, 0]} rotation={[0, 0, -0.08]} material={M.carbon} castShadow />
-        <mesh geometry={g.rearFlap} position={[-2.38, 0.97, 0]} rotation={[0, 0, -0.32]} material={M.carbon} castShadow />
-        {[0.51, -0.51].map((z) => (
-          <mesh key={z} geometry={g.rearPlate} position={[-2.52, 0.5, z]} material={M.carbon} castShadow />
-        ))}
-        <mesh position={[-2.46, 0.6, 0]} material={M.carbon}>
-          <boxGeometry args={[0.16, 0.42, 0.02]} />
-        </mesh>
-        {/* rear light */}
-        <mesh position={[-2.79, 0.62, 0]} rotation={[0, -Math.PI / 2, 0]} material={M.glow}>
-          <planeGeometry args={[0.05, 0.14]} />
-        </mesh>
-      </group>
-
-      {/* Suspension */}
-      <group>
-        {arm([1.2, 0.42, 0.18], [1.78, 0.4, 0.74])}
-        {arm([1.2, 0.3, 0.18], [1.78, 0.26, 0.74])}
-        {arm([1.2, 0.42, -0.18], [1.78, 0.4, -0.74])}
-        {arm([1.2, 0.3, -0.18], [1.78, 0.26, -0.74])}
-        {arm([-1.6, 0.4, 0.14], [-1.86, 0.42, 0.7])}
-        {arm([-1.6, 0.26, 0.14], [-1.86, 0.25, 0.7])}
-        {arm([-1.6, 0.4, -0.14], [-1.86, 0.42, -0.7])}
-        {arm([-1.6, 0.26, -0.14], [-1.86, 0.25, -0.7])}
-      </group>
-
-      {/* Wheels */}
-      {wheels.map((w, i) => (
-        <group key={i} position={[w.x, w.r, w.z]}>
-          <mesh geometry={w.t} material={M.tyre} castShadow receiveShadow />
-          <mesh rotation={[Math.PI / 2, 0, 0]} material={M.rim}>
-            <cylinderGeometry args={[0.24, 0.24, w.z > 0 ? 0.3 : 0.3, 40, 1, true]} />
-          </mesh>
-          <mesh position={[0, 0, Math.sign(w.z) * 0.14]} rotation={[Math.PI / 2, 0, 0]} material={M.rim}>
-            <cylinderGeometry args={[0.235, 0.235, 0.02, 40]} />
-          </mesh>
-          {!lowPower && (
-            <mesh position={[0, 0, Math.sign(w.z) * 0.16]} rotation={[Math.PI / 2, 0, 0]} material={M.chrome}>
-              <cylinderGeometry args={[0.05, 0.05, 0.03, 6]} />
+        <mesh geometry={g.frontWing} position={[2.82, 0.09, 0]} rotation={[0, 0, 0.03]} material={M.carbon} castShadow />
+        {g.frontFlaps.map((f, i) => corners.map((s) => (
+          <mesh key={`${i}${s}`} geometry={f.geo} position={[f.x, f.y, s * 0.58]} rotation={[0, 0, f.r]} material={M.carbon} castShadow />
+        )))}
+        {corners.map((s) => (
+          <group key={s}>
+            <mesh geometry={g.frontPlate} position={[2.72, 0.05, s * 0.92]} material={M.carbon} castShadow />
+            <mesh position={[2.62, 0.05, s * 0.88]} material={M.carbon}>
+              <boxGeometry args={[0.5, 0.008, 0.08]} />
             </mesh>
-          )}
-        </group>
-      ))}
+          </group>
+        ))}
+      </group>
+
+      {/* Rear wing: main plane, DRS flap, beam wing, swan-neck pylons */}
+      <group>
+        <mesh geometry={g.rearMain} position={[-2.47, 0.86, 0]} rotation={[0, 0, -0.1]} material={M.carbon} castShadow />
+        <mesh geometry={g.rearFlap} position={[-2.66, 0.97, 0]} rotation={[0, 0, -0.5]} material={M.carbon} castShadow />
+        <mesh geometry={g.beamA} position={[-2.44, 0.4, 0]} rotation={[0, 0, -0.12]} material={M.carbon} castShadow />
+        <mesh geometry={g.beamB} position={[-2.58, 0.46, 0]} rotation={[0, 0, -0.38]} material={M.carbon} castShadow />
+        {[0.05, -0.05].map((z) => <mesh key={z} geometry={g.swan} position={[0, 0, z]} material={M.carbon} castShadow />)}
+        {/* DRS actuator pod */}
+        <RoundedBox args={[0.1, 0.05, 0.05]} radius={0.015} smoothness={2} position={[-2.56, 0.94, 0]} material={M.carbon} />
+        {corners.map((s) => (
+          <group key={s}>
+            <mesh geometry={g.rearPlate} position={[-2.52, 0.48, s * 0.51]} material={M.carbon} castShadow />
+            {[0, 1, 2, 3].map((k) => (
+              <mesh key={k} position={[-2.36 - k * 0.04, 0.88 + k * 0.03, s * 0.518]} rotation={[0, 0, 0.9]} material={M.dark} userData={{ noHighlight: true }}>
+                <boxGeometry args={[0.1, 0.008, 0.002]} />
+              </mesh>
+            ))}
+          </group>
+        ))}
+        {/* crash structure and rain light */}
+        <RoundedBox args={[0.38, 0.1, 0.12]} radius={0.03} smoothness={3} position={[-2.6, 0.3, 0]} material={M.carbon} castShadow />
+        <mesh position={[-2.792, 0.3, 0]} rotation={[0, -Math.PI / 2, 0]} material={M.glow}>
+          <planeGeometry args={[0.07, 0.05]} />
+        </mesh>
+      </group>
+
+      {/* Suspension: faired wishbones, push rods, track rods and uprights */}
+      <group>
+        {corners.map((s) => (
+          <group key={s}>
+            {arm([1.45, 0.45, s * 0.2], [1.78, 0.46, s * 0.6])}
+            {arm([1.05, 0.47, s * 0.24], [1.78, 0.46, s * 0.6])}
+            {arm([1.5, 0.25, s * 0.2], [1.78, 0.22, s * 0.62])}
+            {arm([1.0, 0.23, s * 0.27], [1.78, 0.22, s * 0.62])}
+            {arm([1.74, 0.24, s * 0.58], [1.38, 0.56, s * 0.17], 0.016, 0.009)}
+            {arm([1.62, 0.32, s * 0.24], [1.7, 0.32, s * 0.6], 0.014, 0.008)}
+            <RoundedBox args={[0.07, 0.28, 0.04]} radius={0.015} smoothness={2} position={[1.78, 0.34, s * 0.6]} material={M.anodized} />
+            {arm([-1.62, 0.44, s * 0.13], [-1.86, 0.46, s * 0.6])}
+            {arm([-2.06, 0.44, s * 0.1], [-1.86, 0.46, s * 0.6])}
+            {arm([-1.6, 0.22, s * 0.15], [-1.86, 0.2, s * 0.62])}
+            {arm([-2.1, 0.24, s * 0.1], [-1.86, 0.2, s * 0.62])}
+            {arm([-1.82, 0.44, s * 0.58], [-1.94, 0.22, s * 0.15], 0.016, 0.009)}
+            {arm([-2.1, 0.32, s * 0.1], [-1.98, 0.32, s * 0.6], 0.014, 0.008)}
+            <RoundedBox args={[0.08, 0.3, 0.04]} radius={0.015} smoothness={2} position={[-1.86, 0.33, s * 0.6]} material={M.anodized} />
+          </group>
+        ))}
+      </group>
+
+      {/* Wheels: spoked rims, brake ducts, sidewall band */}
+      {wheels.map((w, i) => {
+        const s = Math.sign(w.z)
+        return (
+          <group key={i} position={[w.x, w.r, w.z]}>
+            <mesh geometry={w.t} material={M.tyre} castShadow receiveShadow />
+            <mesh position={[0, 0, s * 0.162]} material={M.sidewall}>
+              <ringGeometry args={[0.292, 0.302, 64]} />
+            </mesh>
+            <mesh position={[0, 0, s * 0.162]} rotation={[0, Math.PI, 0]} material={M.sidewall}>
+              <ringGeometry args={[0.292, 0.302, 64]} />
+            </mesh>
+            <mesh rotation={[Math.PI / 2, 0, 0]} material={M.rim}>
+              <cylinderGeometry args={[0.24, 0.24, 0.3, 48, 1, true]} />
+            </mesh>
+            {/* brake drum / duct behind the spokes */}
+            <mesh position={[0, 0, -s * 0.02]} rotation={[Math.PI / 2, 0, 0]} material={M.carbonMatte}>
+              <cylinderGeometry args={[0.2, 0.2, 0.2, 40]} />
+            </mesh>
+            <mesh position={[0, 0, s * 0.135]} material={M.chrome}>
+              <torusGeometry args={[0.232, 0.008, 8, 64]} />
+            </mesh>
+            {Array.from({ length: 10 }).map((_, k) => (
+              <mesh key={k} geometry={g.spoke} position={[0, 0, s * 0.12]} rotation={[0, 0, (k / 10) * Math.PI * 2]} material={M.rim} />
+            ))}
+            <mesh position={[0, 0, s * 0.125]} rotation={[Math.PI / 2, 0, 0]} material={M.rim}>
+              <cylinderGeometry args={[0.06, 0.06, 0.03, 24]} />
+            </mesh>
+            {!lowPower && (
+              <mesh position={[0, 0, s * 0.15]} rotation={[Math.PI / 2, 0, 0]} material={M.chrome}>
+                <cylinderGeometry args={[0.035, 0.035, 0.03, 6]} />
+              </mesh>
+            )}
+          </group>
+        )
+      })}
     </group>
   )
 }
