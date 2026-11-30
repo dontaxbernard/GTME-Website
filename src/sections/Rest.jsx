@@ -270,23 +270,51 @@ export function Projects() {
 }
 
 export function Walkthrough() {
+  const ref = useRef(null)
   const m = VIDEO.loom.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/)
-  if (!m) return null
+  if (!m && !VIDEO.src) return null
+  const seek = (s) => {
+    const v = ref.current
+    if (!v) return
+    v.currentTime = s
+    v.play().catch(() => {})
+  }
   return (
     <Section id="walkthrough">
       <Eyebrow>Walkthrough</Eyebrow>
       <h2>{VIDEO.title}</h2>
       <p className="lead">{VIDEO.note}</p>
       <div className="video">
-        <iframe
-          src={`https://www.loom.com/embed/${m[1]}?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true`}
-          title={VIDEO.title}
-          loading="lazy"
-          allow="fullscreen; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-        />
+        {m ? (
+          <iframe
+            src={`https://www.loom.com/embed/${m[1]}?hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true`}
+            title={VIDEO.title}
+            loading="lazy"
+            allow="fullscreen; picture-in-picture"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        ) : (
+          <video ref={ref} controls playsInline preload="none" poster={VIDEO.poster}>
+            <source src={VIDEO.src} type="video/mp4" />
+            <a href={VIDEO.src}>Open the video</a>
+          </video>
+        )}
       </div>
+      {!m && VIDEO.chapters?.length > 0 && (
+        <ol className="chapters">
+          {VIDEO.chapters.map((c) => (
+            <li key={c.at}>
+              <button type="button" className="chapters__time" onClick={() => seek(c.at)} aria-label={`Play from ${c.time}: ${c.name}`}>
+                {c.time}
+              </button>
+              <h3>{c.name}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ol>
+      )}
+      {VIDEO.footnote && <p className="chapters__note">{VIDEO.footnote}</p>}
     </Section>
   )
 }
