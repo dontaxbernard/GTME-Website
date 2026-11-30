@@ -17,7 +17,7 @@ export function Problem() {
       <p className="lead">I built the GTM Engine to replace that with a fixed routine: plan the test, seal it, measure it the same way every time, and keep the lesson.</p>
       <div className="problem-grid">
         {items.map(([t, d], i) => (
-          <div className="card reveal" key={t}>
+          <div className="card" key={t}>
             <span className="n">0{i + 1}</span>
             <h3>{t}</h3>
             <p>{d}</p>
