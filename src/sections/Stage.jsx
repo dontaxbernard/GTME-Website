@@ -35,6 +35,16 @@ export default function Stage() {
     setMode(hasWebGL() && !saveData ? '3d' : 'still')
   }, [])
 
+  // Stop rendering the 3D scene while it is scrolled out of view.
+  const [inView, setInView] = useState(true)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '200px 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     let raf = 0
     const onScroll = () => {
@@ -85,7 +95,7 @@ export default function Stage() {
         <div className="stage__canvas" aria-hidden="true">
           {mode === '3d' ? (
             <Suspense fallback={<StillCar />}>
-              <Scene progressRef={progressRef} active={active} lowPower={lowPower} still={still} />
+              <Scene progressRef={progressRef} active={active} lowPower={lowPower} still={still} paused={!inView} />
             </Suspense>
           ) : mode === 'still' ? (
             <StillCar />

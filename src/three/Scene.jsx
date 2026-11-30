@@ -1,13 +1,12 @@
-import { Suspense, lazy, useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Environment, Lightformer, MeshReflectorMaterial, SoftShadows, useEnvironment } from '@react-three/drei'
+import { Environment, Lightformer, MeshReflectorMaterial, PerformanceMonitor, SoftShadows, useEnvironment } from '@react-three/drei'
 import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, ToneMapping, Vignette } from '@react-three/postprocessing'
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import Car from './Car.jsx'
 import { STOPS } from './stops.js'
 
-const PathStill = lazy(() => import('./PathStill.jsx'))
 
 const airVert = /* glsl */ `
   varying vec2 vUv;
@@ -199,7 +198,12 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
   return null
 }
 
-export default function Scene({ progressRef, active, lowPower, still }) {
+export default function Scene({ progressRef, active, lowPower, still, paused }) {
+  // Quality tier: 2 = full, 1 = no reflections/soft shadows/AO, 0 = no post effects.
+  // drei's PerformanceMonitor steps it down when the frame rate can't keep up.
+  const [tier, setTier] = useState(2)
+  const heavy = !lowPower && tier >= 2
+  const fx = !lowPower && tier >= 1
   const coverRef = useRef()
   const airRef = useRef(1)
   const keyRef = useRef()
@@ -212,7 +216,8 @@ export default function Scene({ progressRef, active, lowPower, still }) {
   }, [])
   return (
     <Canvas
-      dpr={lowPower ? [1, 1.25] : [1, 1.5]}
+      dpr={lowPower || tier === 0 ? 1 : tier === 1 ? [1, 1.25] : [1, 1.5]}
+      frameloop={paused ? 'never' : 'always'}
       camera={{ fov: 30, near: 0.1, far: 60, position: STOPS[0].pos }}
       gl={{ antialias: !lowPower, powerPreference: 'high-performance', alpha: false }}
       shadows={!lowPower}
@@ -221,12 +226,13 @@ export default function Scene({ progressRef, active, lowPower, still }) {
         gl.toneMappingExposure = 1.05
       }}
     >
+      <PerformanceMonitor flipflops={3} onDecline={() => setTier((v) => Math.max(0, v - 1))} onFallback={() => setTier(0)} />
       <color attach="background" args={['#1b1a18']} />
       <fog attach="fog" args={['#1b1a18', 9, 22]} />
       <ambientLight intensity={0.12} />
-      <spotLight position={[0, 6, 1.5]} angle={0.42} penumbra={1} intensity={32} castShadow={!lowPower} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff6ea" />
+      <spotLight position={[0, 6, 1.5]} angle={0.42} penumbra={1} intensity={32} castShadow={!lowPower} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff6ea" />
       <primitive object={keyTarget} />
-      <spotLight ref={keyRef} target={keyTarget} position={[-2.6, 3.6, 2.2]} angle={0.32} penumbra={0.35} intensity={0} castShadow={!lowPower} shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff1e0" />
+      <spotLight ref={keyRef} target={keyTarget} position={[-2.6, 3.6, 2.2]} angle={0.32} penumbra={0.35} intensity={0} castShadow={!lowPower} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff1e0" />
       <directionalLight position={[-6, 2.5, -3]} intensity={2.2} color="#dfe6ff" />
       <directionalLight position={[6, 1.8, -4]} intensity={1.6} color="#ffffff" />
       <directionalLight position={[1, 3, 8]} intensity={1.3} color="#fff3e6" />
@@ -247,29 +253,24 @@ export default function Scene({ progressRef, active, lowPower, still }) {
       </group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[40, 64]} />
-        {lowPower ? (
+        {!heavy ? (
           <meshStandardMaterial color="#151412" roughness={0.55} metalness={0.2} />
         ) : (
-          <MeshReflectorMaterial color="#141311" roughness={0.7} metalness={0.35} resolution={1024} blur={[420, 120]} mixBlur={1} mixStrength={0.9} mixContrast={1} depthScale={1.1} minDepthThreshold={0.4} maxDepthThreshold={1.4} mirror={0} />
+          <MeshReflectorMaterial color="#141311" roughness={0.7} metalness={0.35} resolution={512} blur={[420, 120]} mixBlur={1} mixStrength={0.9} mixContrast={1} depthScale={1.1} minDepthThreshold={0.4} maxDepthThreshold={1.4} mirror={0} />
         )}
       </mesh>
-      {!lowPower && <SoftShadows size={22} samples={12} focus={0.55} />}
+      {heavy && <SoftShadows size={22} samples={12} focus={0.55} />}
       <GroundShadow />
       <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} focus={focus} keyRef={keyRef} dofRef={dofRef} />
-      {!lowPower && (
-        <EffectComposer multisampling={4}>
-          <N8AO halfRes aoRadius={0.35} distanceFalloff={0.6} intensity={2.2} color="#000000" />
+      {fx && (
+        <EffectComposer multisampling={2}>
+          {heavy && <N8AO halfRes aoRadius={0.35} distanceFalloff={0.6} intensity={2.2} color="#000000" />}
           <DepthOfField ref={dofRef} target={focus} focalLength={0.05} bokehScale={0} />
           <Bloom intensity={0.35} luminanceThreshold={0.9} luminanceSmoothing={0.2} mipmapBlur />
           <Vignette offset={0.32} darkness={0.5} />
           <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
           <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />
         </EffectComposer>
-      )}
-      {!lowPower && !still && (
-        <Suspense fallback={null}>
-          <PathStill progressRef={progressRef} />
-        </Suspense>
       )}
     </Canvas>
   )
