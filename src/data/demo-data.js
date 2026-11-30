@@ -349,7 +349,7 @@ export const VIDEO = {
   title: 'Three GTM tools, built for real outbound work',
   note: 'A short walkthrough of each tool: the problem, the fix, the stack, what broke and how I fixed it, and the result.',
   chapters: [
-    { at: 4, time: '0:04', name: 'Account research and outreach agent', body: 'Built at Vanta on Dust and Claude. It takes a domain, pulls the compliance frameworks from the site, maps them to personas, and drafts a talk track and email for each. Braintrust evals catch made-up facts and regressions. Rolled out to 15+ Growth reps.' },
+    { at: 4, time: '0:04', name: 'Account research and outreach agent', body: 'Built at Vanta on Dust and Claude. It takes a domain, pulls the compliance frameworks from the site, maps them to personas, and drafts a talk track and email for each. Braintrust evals catch made-up facts and regressions.' },
     { at: 40, time: '0:40', name: 'Clay Call Card', body: 'Built in Claude Code. Pick a vertical and it returns where to start, each persona\'s pain, and the security answers. Clay enrichment runs in batches of 5 to 10 rows to control credit spend.' },
     { at: 62, time: '1:02', name: 'Clay Email Checker', body: 'Node and the Claude API. It scores a draft from 0 to 100 across eight categories for a chosen persona and vertical, then rewrites it. Hard caps for made-up claims and template leaks live in a rubric versioned in Git.' },
   ],
