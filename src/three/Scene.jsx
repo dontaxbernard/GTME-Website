@@ -24,10 +24,12 @@ const airFrag = /* glsl */ `
   varying vec2 vUv;
   void main() {
     float d = fract(vUv.x * 2.0 - uTime * 0.16 + uOffset);
-    float streak = smoothstep(0.0, 0.5, d) * (1.0 - smoothstep(0.5, 0.56, d));
-    float ends = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.9, 1.0, vUv.x));
-    float a = (0.14 + 0.86 * streak) * ends * uOpacity;
-    gl_FragColor = vec4(uColor * (0.6 + streak), a);
+    // Soft, rounded pulse with no hard leading edge.
+    float streak = sin(3.14159 * d);
+    streak = streak * streak * streak;
+    float ends = smoothstep(0.0, 0.25, vUv.x) * (1.0 - smoothstep(0.7, 1.0, vUv.x));
+    float a = (0.22 + 0.78 * streak) * ends * uOpacity;
+    gl_FragColor = vec4(uColor * (0.55 + 0.35 * streak), a);
   }
 `
 
@@ -43,14 +45,14 @@ function Airflow({ count, still, opacityRef }) {
       const pts = [
         [3.6, 0.3 + lift * 0.5, z * 1.05],
         [2.4, 0.42 + lift, z * 0.9],
-        [1.0, (low ? 0.55 : 0.72) + lift, z * 0.8],
-        [-0.2, (low ? 0.62 : 1.02) + lift, z * 0.72],
-        [-1.4, (low ? 0.48 : 0.8) + lift, z * 0.62],
+        [1.0, (low ? 0.7 : 0.92) + lift, z * 0.8],
+        [-0.2, (low ? 0.82 : 1.2) + lift, z * 0.72],
+        [-1.4, (low ? 0.7 : 1.0) + lift, z * 0.62],
         [-2.5, 1.12 + lift * 0.6, z * 0.6],
         [-3.6, 1.3 + lift, z * 0.75],
       ].map((p) => new THREE.Vector3(...p))
-      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal')
-      const geo = new THREE.TubeGeometry(curve, 160, 0.0055, 6, false)
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.35)
+      const geo = new THREE.TubeGeometry(curve, 160, 0.0038, 6, false)
       const mat = new THREE.ShaderMaterial({
         uniforms: { uTime: { value: 0 }, uOffset: { value: (i * 0.37) % 1 }, uOpacity: { value: 1 }, uColor: { value: new THREE.Color('#5272ff') } },
         vertexShader: airVert,
@@ -67,7 +69,7 @@ function Airflow({ count, still, opacityRef }) {
     const o = opacityRef.current
     lines.forEach(({ mat }) => {
       if (!still) mat.uniforms.uTime.value = clock.elapsedTime
-      mat.uniforms.uOpacity.value = o
+      mat.uniforms.uOpacity.value = o * 0.38
     })
   })
   return (
@@ -241,7 +243,7 @@ export default function Scene({ progressRef, active, lowPower, still }) {
       </Environment>
       <group position={[0, 0, 0]}>
         <Car active={active} coverRef={coverRef} lowPower={lowPower} still={still} />
-        <Airflow count={lowPower ? 9 : 23} still={still} opacityRef={airRef} />
+        <Airflow count={lowPower ? 5 : 11} still={still} opacityRef={airRef} />
       </group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
         <circleGeometry args={[40, 64]} />

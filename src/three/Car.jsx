@@ -468,16 +468,6 @@ export default function Car({ active, coverRef, lowPower, still }) {
         </group>
       </group>
 
-      {/* Driver: plain helmet, no livery */}
-      <group position={[0.06, 0.72, 0]}>
-        <mesh material={M.helmet} castShadow scale={[1.08, 0.98, 0.92]}>
-          <sphereGeometry args={[0.1, 32, 24]} />
-        </mesh>
-        <mesh position={[0.05, 0.012, 0]} rotation={[0, 0, -0.15]} scale={[0.6, 0.3, 0.88]} material={M.visor}>
-          <sphereGeometry args={[0.1, 28, 16]} />
-        </mesh>
-      </group>
-
       {/* Quick-release steering wheel */}
       <Part id="wheel" active={active}>
         <group position={[0.38, 0.66, 0]} rotation={[0, 0, -1.15]}>
