@@ -17,8 +17,8 @@ function decalTexture(w, h, draw) {
   t.anisotropy = 8
   return t
 }
-// Logos keep their own colours; decals are unlit, so pull them just under white to avoid bloom
-const LOGO_TONE = '#e6e6e6'
+// Logos in one warm light tone so they sit in the livery
+const LOGO_TONE = '#ddd8cf'
 const SANS = 'system-ui, -apple-system, "Segoe UI", Arial, sans-serif'
 function useDecals() {
   return useMemo(() => {
@@ -61,8 +61,8 @@ function useDecals() {
       noStep: word('NO STEP', '#9f9b93'),
       roundel,
       hv,
-      // Companies Donta has worked with, in their own colours (files in public/decals)
-      logo: Object.fromEntries(['vanta', 'standardaero', 'twitch', 'tiktok', 'amp', 'allied', 'emmys'].map((n) => {
+      // Companies Donta has worked with, as single-tone marks (files in public/decals)
+      logo: Object.fromEntries(['vanta-mono', 'standardaero', 'twitch', 'tiktok', 'amp', 'allied', 'emmys'].map((n) => {
         const t = new THREE.TextureLoader().load(`/decals/${n}.png`)
         t.colorSpace = THREE.SRGBColorSpace
         t.anisotropy = 8
@@ -409,12 +409,13 @@ export default function Car({ active, coverRef, lowPower, still }) {
           <Decal position={[2.05, 0.55, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.2, 0.2, 0.2]} map={D.roundel} userData={{ noHighlight: true }} />
           {[1, -1].map((s) => (
             <Fragment key={`c${s}`}>
-              <Decal position={[1.13, 0.47, s * 0.3]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.09, 0.09, 0.3]} map={D.logo.twitch} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
-              <Decal position={[0.99, 0.47, s * 0.31]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.09, 0.09, 0.3]} map={D.logo.tiktok} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
+              <Decal position={[1.2, 0.47, s * 0.29]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.145, 0.165, 0.3]} map={D.logo.twitch} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
+              <Decal position={[1.0, 0.47, s * 0.31]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.145, 0.165, 0.3]} map={D.logo.tiktok} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
+              <Decal position={[0.81, 0.47, s * 0.33]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.14, 0.165, 0.3]} map={D.logo.allied} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
             </Fragment>
           ))}
           {[1, -1].map((s) => (
-            <Decal key={s} position={[0.74, 0.42, s * 0.36]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.07, 0.07, 0.2]} map={D.hv} userData={{ noHighlight: true }} />
+            <Decal key={s} position={[0.64, 0.4, s * 0.38]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.06, 0.06, 0.2]} map={D.hv} userData={{ noHighlight: true }} />
           ))}
         </mesh>
         <mesh position={[0.18, 0.605, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.62, 1]} material={M.dark} userData={{ noHighlight: true }}>
@@ -427,10 +428,6 @@ export default function Car({ active, coverRef, lowPower, still }) {
           <group key={`m${s}`}>
             {arm([0.66, 0.5, s * 0.28], [0.58, 0.56, s * 0.48], 0.012, 0.006, M.carbon)}
             <RoundedBox args={[0.06, 0.06, 0.14]} radius={0.02} smoothness={3} position={[0.57, 0.575, s * 0.53]} material={M.carbon} castShadow />
-            <mesh position={[0.57, 0.575, s * 0.6005]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} userData={{ noHighlight: true }}>
-              <planeGeometry args={[0.046, 0.054]} />
-              <meshStandardMaterial map={D.logo.allied} color="#ffffff" transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
-            </mesh>
             <mesh position={[0.538, 0.575, s * 0.53]} rotation={[0, -Math.PI / 2, 0]} material={M.mirror} userData={{ noHighlight: true }}>
               <planeGeometry args={[0.11, 0.04]} />
             </mesh>
@@ -512,17 +509,17 @@ export default function Car({ active, coverRef, lowPower, still }) {
           <Decal position={[-1.02, 0.62, 0.38]} rotation={[0, 0, 0]} scale={[0.26, 0.26, 0.3]} map={D.roundel} userData={{ shell: true }} />
           <Decal position={[-1.02, 0.62, -0.38]} rotation={[0, Math.PI, 0]} scale={[0.26, 0.26, 0.3]} map={D.roundel} userData={{ shell: true }} />
           {[1, -1].map((s) => (
-            <Decal key={s} position={[-0.6, 0.6, s * 0.4]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.3, 0.158, 0.3]} map={D.logo.emmys} material-color={LOGO_TONE} userData={{ shell: true }} />
+            <Decal key={s} position={[-0.58, 0.59, s * 0.4]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.44, 0.237, 0.3]} map={D.logo.emmys} material-color={LOGO_TONE} userData={{ shell: true }} />
           ))}
         </mesh>
         <mesh geometry={g.cover} material={M.shellWire} userData={{ wire: true }} />
         <mesh geometry={g.podL} material={M.shell} castShadow userData={{ shell: true }}>
-          <Decal position={[-0.15, 0.3, 0.66]} rotation={[0, 0, 0]} scale={[0.62, 0.1, 0.25]} map={D.engine} userData={{ shell: true }} />
-          <Decal position={[0.3, 0.32, 0.66]} rotation={[0, 0, 0]} scale={[0.24, 0.115, 0.25]} map={D.logo.standardaero} material-color={LOGO_TONE} userData={{ shell: true }} />
+          <Decal position={[-0.27, 0.3, 0.66]} rotation={[0, 0, 0]} scale={[0.62, 0.1, 0.25]} map={D.engine} userData={{ shell: true }} />
+          <Decal position={[0.3, 0.32, 0.66]} rotation={[0, 0, 0]} scale={[0.42, 0.153, 0.25]} map={D.logo.standardaero} material-color={LOGO_TONE} userData={{ shell: true }} />
         </mesh>
         <mesh geometry={g.podR} material={M.shell} castShadow userData={{ shell: true }}>
-          <Decal position={[-0.15, 0.3, -0.66]} rotation={[0, Math.PI, 0]} scale={[0.62, 0.1, 0.25]} map={D.stack} userData={{ shell: true }} />
-          <Decal position={[0.3, 0.32, -0.66]} rotation={[0, Math.PI, 0]} scale={[0.24, 0.115, 0.25]} map={D.logo.standardaero} material-color={LOGO_TONE} userData={{ shell: true }} />
+          <Decal position={[-0.27, 0.3, -0.66]} rotation={[0, Math.PI, 0]} scale={[0.62, 0.1, 0.25]} map={D.stack} userData={{ shell: true }} />
+          <Decal position={[0.3, 0.32, -0.66]} rotation={[0, Math.PI, 0]} scale={[0.42, 0.153, 0.25]} map={D.logo.standardaero} material-color={LOGO_TONE} userData={{ shell: true }} />
         </mesh>
         <mesh geometry={g.podL} material={M.shellWire} userData={{ wire: true }} />
         <mesh geometry={g.podR} material={M.shellWire} userData={{ wire: true }} />
@@ -760,8 +757,8 @@ export default function Car({ active, coverRef, lowPower, still }) {
           <group key={s}>
             <mesh geometry={g.frontPlate} position={[2.72, 0.05, s * 0.92]} material={M.carbon} castShadow />
             <mesh position={[2.55, 0.2, s * 0.9325]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} userData={{ noHighlight: true }}>
-              <planeGeometry args={[0.13, 0.13]} />
-              <meshStandardMaterial map={D.logo.amp} color="#ffffff" transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
+              <planeGeometry args={[0.3, 0.092]} />
+              <meshStandardMaterial map={D.logo.amp} color="#e6e1d8" transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
             </mesh>
             <mesh position={[2.62, 0.05, s * 0.88]} material={M.tangerine}>
               <boxGeometry args={[0.5, 0.008, 0.08]} />
@@ -783,8 +780,8 @@ export default function Car({ active, coverRef, lowPower, still }) {
           <group key={s}>
             <mesh geometry={g.rearPlate} position={[-2.52, 0.48, s * 0.51]} material={M.carbon} castShadow />
             <mesh position={[-2.53, 0.74, s * 0.524]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} userData={{ noHighlight: true }}>
-              <planeGeometry args={[0.36, 0.143]} />
-              <meshStandardMaterial map={D.logo.vanta} color="#ffffff" transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
+              <planeGeometry args={[0.46, 0.122]} />
+              <meshStandardMaterial map={D.logo['vanta-mono']} color="#e6e1d8" transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
             </mesh>
             {/* tangerine leading edge on the rear endplate */}
             <mesh position={[-2.3, 0.78, s * 0.51]} rotation={[0, 0, 1.15]} material={M.tangerine}>
