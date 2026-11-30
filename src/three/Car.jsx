@@ -62,7 +62,7 @@ function useDecals() {
       roundel,
       hv,
       // Companies Donta has worked with, as single-tone marks (files in public/decals)
-      logo: Object.fromEntries(['vanta-mono', 'standardaero', 'twitch', 'tiktok', 'amp', 'allied', 'emmys'].map((n) => {
+      logo: Object.fromEntries(['vanta-mono', 'standardaero', 'twitch', 'tiktok', 'amp', 'emmys'].map((n) => {
         const t = new THREE.TextureLoader().load(`/decals/${n}.png`)
         t.colorSpace = THREE.SRGBColorSpace
         t.anisotropy = 8
@@ -408,13 +408,6 @@ export default function Car({ active, coverRef, lowPower, still }) {
         <mesh geometry={g.tub} material={M.paint} castShadow receiveShadow>
           <Decal position={[2.05, 0.55, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.2, 0.2, 0.2]} map={D.roundel} userData={{ noHighlight: true }} />
           {[1, -1].map((s) => (
-            <Fragment key={`c${s}`}>
-              <Decal position={[1.2, 0.47, s * 0.29]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.145, 0.165, 0.3]} map={D.logo.twitch} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
-              <Decal position={[1.0, 0.47, s * 0.31]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.145, 0.165, 0.3]} map={D.logo.tiktok} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
-              <Decal position={[0.81, 0.47, s * 0.33]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.14, 0.165, 0.3]} map={D.logo.allied} material-color={LOGO_TONE} userData={{ noHighlight: true }} />
-            </Fragment>
-          ))}
-          {[1, -1].map((s) => (
             <Decal key={s} position={[0.64, 0.4, s * 0.38]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.06, 0.06, 0.2]} map={D.hv} userData={{ noHighlight: true }} />
           ))}
         </mesh>
@@ -511,6 +504,9 @@ export default function Car({ active, coverRef, lowPower, still }) {
           {[1, -1].map((s) => (
             <Decal key={s} position={[-0.58, 0.59, s * 0.4]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.44, 0.237, 0.3]} map={D.logo.emmys} material-color={LOGO_TONE} userData={{ shell: true }} />
           ))}
+          {[1, -1].map((s) => (
+            <Decal key={`tt${s}`} position={[-1.36, 0.6, s * 0.3]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} scale={[0.13, 0.15, 0.3]} map={D.logo.tiktok} material-color={LOGO_TONE} userData={{ shell: true }} />
+          ))}
         </mesh>
         <mesh geometry={g.cover} material={M.shellWire} userData={{ wire: true }} />
         <mesh geometry={g.podL} material={M.shell} castShadow userData={{ shell: true }}>
@@ -530,6 +526,12 @@ export default function Car({ active, coverRef, lowPower, still }) {
           </mesh>
         ))}
         <mesh geometry={g.sharkFin} material={M.shell} castShadow userData={{ shell: true }} />
+        {corners.map((s) => (
+          <mesh key={`tw${s}`} position={[-1.8, 0.68, s * 0.0115]} rotation={[0, s > 0 ? 0 : Math.PI, 0]} userData={{ shell: true }}>
+            <planeGeometry args={[0.115, 0.13]} />
+            <meshStandardMaterial map={D.logo.twitch} color={LOGO_TONE} transparent roughness={0.5} polygonOffset polygonOffsetFactor={-4} />
+          </mesh>
+        ))}
         {/* onboard camera above the airbox */}
         <mesh position={[-0.12, 0.955, 0]} material={M.shell} userData={{ shell: true }}>
           <boxGeometry args={[0.1, 0.022, 0.16]} />
