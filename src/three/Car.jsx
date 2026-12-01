@@ -80,16 +80,16 @@ const MODEL = true
 const side = (x, y, w, h, map, color) => [1, -1].map((s) => ({ from: [x, y, s * 3], dir: [0, 0, -s], w, h, map, color }))
 const DECALS = {
   rest: (D) => [
-    ...side(-2.42, 0.72, 0.46, 0.122, D.logo['vanta-mono'], '#e6e1d8'),
+    ...side(-2.42, 0.8, 0.46, 0.122, D.logo['vanta-mono'], '#e6e1d8'),
     ...side(2.2, 0.36, 0.26, 0.08, D.logo.amp, '#e6e1d8'),
     ...side(1.35, 0.5, 0.17, 0.17, D.roundel),
   ],
   shell: (D) => [
     { from: [-0.95, 0.6, 3], dir: [0, 0, -1], w: 0.62, h: 0.1, map: D.engine },
     { from: [-0.95, 0.6, -3], dir: [0, 0, 1], w: 0.62, h: 0.1, map: D.stack },
-    ...side(-0.25, 0.55, 0.42, 0.153, D.logo.standardaero, LOGO_TONE),
-    ...side(-0.75, 0.82, 0.13, 0.15, D.logo.tiktok, LOGO_TONE),
-    ...side(-1.3, 0.72, 0.13, 0.15, D.logo.twitch, LOGO_TONE),
+    ...side(-0.25, 0.56, 0.5, 0.182, D.logo.standardaero, '#2b8cff'),
+    ...side(-0.75, 0.8, 0.17, 0.196, D.logo.tiktok, LOGO_TONE),
+    ...side(-1.4, 0.66, 0.17, 0.192, D.logo.twitch, '#9146ff'),
   ],
 }
 
