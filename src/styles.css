@@ -542,3 +542,5 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 #summary, #debugging, #deliverability { scroll-margin-top: 70px; }
 .xp__points{margin:6px 0 0;padding-left:18px;color:inherit}
 .xp__points li{margin:2px 0}
+.footer__credit{margin:14px 0 0;font-size:12px;opacity:.7}
+.footer__credit a{color:inherit;text-decoration:underline}

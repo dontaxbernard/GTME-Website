@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { Fragment, Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Decal, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
+import ModelCar from './ModelCar.jsx'
 import { loft, wing, tyre, carbonTexture, heatTintTexture, noiseTexture, braidTexture } from './geometry.js'
 
 const BLUE = new THREE.Color('#3859f9')
@@ -70,6 +71,26 @@ function useDecals() {
       })),
     }
   }, [])
+}
+
+// The car body is the downloaded model (ModelCar.jsx); the coded engine sits inside it.
+const MODEL = true
+// Decals for the model, in car space. Each is projected along dir onto the
+// first surface it hits from the from point. Vanta stays on the rear wing endplates.
+const side = (x, y, w, h, map, color) => [1, -1].map((s) => ({ from: [x, y, s * 3], dir: [0, 0, -s], w, h, map, color }))
+const DECALS = {
+  rest: (D) => [
+    ...side(-2.42, 0.72, 0.46, 0.122, D.logo['vanta-mono'], '#e6e1d8'),
+    ...side(2.2, 0.36, 0.26, 0.08, D.logo.amp, '#e6e1d8'),
+    ...side(1.35, 0.5, 0.17, 0.17, D.roundel),
+  ],
+  shell: (D) => [
+    { from: [-0.95, 0.6, 3], dir: [0, 0, -1], w: 0.62, h: 0.1, map: D.engine },
+    { from: [-0.95, 0.6, -3], dir: [0, 0, 1], w: 0.62, h: 0.1, map: D.stack },
+    ...side(-0.25, 0.55, 0.42, 0.153, D.logo.standardaero, LOGO_TONE),
+    ...side(-0.75, 0.82, 0.13, 0.15, D.logo.tiktok, LOGO_TONE),
+    ...side(-1.3, 0.72, 0.13, 0.15, D.logo.twitch, LOGO_TONE),
+  ],
 }
 
 // Livery in warm, Clay-like tones: a warm near-black paint with a thin oat
@@ -221,7 +242,9 @@ export default function Car({ active, coverRef, lowPower, still }) {
     })
   }, [lowPower, M])
   const spin = useRef([])
+  const engineRef = useRef()
   useFrame((_, dt) => {
+    if (MODEL && engineRef.current) engineRef.current.visible = (coverRef.current?.position.y ?? 0) > 0.03
     if (still) return
     // a slow roll, gentle enough to read as alive rather than driving
     spin.current.forEach((w) => w && (w.rotation.z -= dt * 0.7))
@@ -403,6 +426,7 @@ export default function Car({ active, coverRef, lowPower, still }) {
 
   return (
     <group>
+      {!MODEL && (<>
       {/* Monocoque: tub, nose, cockpit, halo */}
       <Part id="tub" active={active}>
         <mesh geometry={g.tub} material={M.paint} castShadow receiveShadow>
@@ -468,6 +492,7 @@ export default function Car({ active, coverRef, lowPower, still }) {
         </group>
       </group>
 
+      </>)}
       {/* Quick-release steering wheel */}
       <Part id="wheel" active={active}>
         <group position={[0.38, 0.66, 0]} rotation={[0, 0, -1.15]}>
@@ -486,6 +511,14 @@ export default function Car({ active, coverRef, lowPower, still }) {
         </group>
       </Part>
 
+      {/* Engine cover and sidepods: fade and lift on scroll */}
+      {MODEL && (
+        <group ref={coverRef}>
+          <Suspense fallback={null}><ModelCar part="shell" M={M} decals={DECALS.shell(D)} /></Suspense>
+        </group>
+      )}
+      {MODEL && <Suspense fallback={null}><ModelCar part="rest" M={M} decals={DECALS.rest(D)} /></Suspense>}
+      {!MODEL && (<>
       {/* Engine cover and sidepods: fade and lift on scroll */}
       <group ref={coverRef}>
         <mesh geometry={g.cover} material={M.shell} castShadow userData={{ shell: true }}>
@@ -539,6 +572,9 @@ export default function Car({ active, coverRef, lowPower, still }) {
         <mesh geometry={g.intakeTrunk} material={M.carbon} castShadow />
       </Part>
 
+      </>)}
+      {/* Engine: hidden under the model's bodywork until the cover lifts */}
+      <group ref={engineRef}>
       {/* Fuel system: the cream fuel cell behind the driver */}
       <Part id="fuel" active={active}>
         <mesh geometry={g.fuelCell} material={M.cream} castShadow receiveShadow />
@@ -733,6 +769,8 @@ export default function Car({ active, coverRef, lowPower, still }) {
         ))}
       </Part>
 
+      </group>
+      {!MODEL && (<>
       {/* Front wing: main plane plus three flaps, endplates and footplates */}
       <group>
         <mesh geometry={g.frontWing} position={[2.82, 0.09, 0]} rotation={[0, 0, 0.03]} material={M.carbon} castShadow />
@@ -851,6 +889,7 @@ export default function Car({ active, coverRef, lowPower, still }) {
           </group>
         )
       })}
+      </>)}
     </group>
   )
 }
