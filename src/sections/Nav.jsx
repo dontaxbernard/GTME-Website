@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { CONTACT, PROJECTS } from '../data/demo-data.js'
+import { CONTACT, PROJECTS, SKILLS } from '../data/demo-data.js'
 
 const MAIN_PROJECTS = [
   { href: '#lifecycle', name: 'GTM Engine', note: 'Outbound run as experiments' },
@@ -14,6 +14,21 @@ const SECTIONS = [
   ['#status', 'Status'],
   ['#about', 'About'],
 ]
+
+function SkillList() {
+  return (
+    <>
+      {SKILLS.map((s) => (
+        <a key={s.id} className="menu__item" href={`#skills-${s.id}`}>
+          <b>{s.area}</b>
+          <span>{s.org} · {s.role}</span>
+          {s.frameworks && <span className="menu__chips">{s.frameworks.join(' · ')}</span>}
+        </a>
+      ))}
+      <a className="menu__all" href="#skills">See all skills</a>
+    </>
+  )
+}
 
 // A small disclosure menu: click or Enter opens it, Escape or a click outside closes it.
 function Menu({ label, className = '', children }) {
@@ -86,10 +101,13 @@ export default function Nav() {
       <a className="nav__mark" href="#top"><span className="nav__dot" aria-hidden="true" />Donta Wade</a>
       <nav className="nav__links" aria-label="Sections">
         <Menu label="Projects"><ProjectList /></Menu>
+        <Menu label="Skills" className="menu--skills"><SkillList /></Menu>
         {SECTIONS.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
       </nav>
       <Menu label="Menu" className="menu--mobile">
         <ProjectList />
+        <div className="menu__group">Skills</div>
+        <SkillList />
         <div className="menu__group">On this page</div>
         {SECTIONS.map(([h, t]) => <a key={h} className="menu__item menu__item--plain" href={h}><b>{t}</b></a>)}
       </Menu>

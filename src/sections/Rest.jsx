@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES, SKILLS } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -213,6 +213,31 @@ export function Experience() {
         {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
         {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
         {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
+      </div>
+    </Section>
+  )
+}
+
+export function Skills() {
+  return (
+    <Section id="skills">
+      <Eyebrow>Skills</Eyebrow>
+      <h2>Where my skills come from.</h2>
+      <div className="grid g3">
+        {SKILLS.map((s) => (
+          <div className="card" id={`skills-${s.id}`} key={s.id}>
+            <span className="muted small">{s.org} · {s.role}</span>
+            <h3 style={{ marginTop: 6 }}>{s.area}</h3>
+            <p className="small muted">{s.summary}</p>
+            <ul className="tags">{s.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            {s.frameworks && (
+              <>
+                <h3 style={{ fontSize: 15 }}>Frameworks I sell into</h3>
+                <ul className="tags">{s.frameworks.map((x) => <li key={x}>{x}</li>)}</ul>
+              </>
+            )}
+          </div>
+        ))}
       </div>
     </Section>
   )

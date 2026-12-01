@@ -384,3 +384,32 @@ export const EXPERIENCE = {
     { name: 'Research agent at Vanta', note: 'Account research and talk tracks, with evals', href: '#walkthrough', code: '' },
   ],
 }
+
+// Skills by area, from Donta's own description (2026-12-01). No dates or numbers beyond framework names.
+export const SKILLS = [
+  {
+    id: 'security',
+    area: 'Security and compliance sales',
+    org: 'Vanta',
+    role: 'Growth segment SDR',
+    summary: 'I sell security and compliance automation to CISOs, CTOs, CIOs, COOs and engineering leads. The conversation is how they stop chasing evidence by hand and automate the work behind their audits.',
+    points: ['Selling to CISOs, CTOs, CIOs, COOs and engineering leads', 'Security and compliance automation', 'Mapping the frameworks a company needs to the people who own them'],
+    frameworks: ['SOC 2', 'ISO 27001', 'ISO 42001', 'ISO 27701', 'GDPR', 'CCPA', 'HIPAA', 'HITRUST', 'PCI DSS', 'NIST CSF', 'NIST AI RMF', 'DORA', 'NIS 2', 'EU AI Act'],
+  },
+  {
+    id: 'creator',
+    area: 'Content and stream systems',
+    org: 'Twitch',
+    role: 'Content creator · Twitch Affiliate',
+    summary: 'I ran my own channel and put systems in place for every stream. I paired the software and hardware that kept streams running smoothly, and that work got the channel to Twitch Affiliate.',
+    points: ['Systems and routines for each stream', 'Pairing streaming software with hardware', 'Grew the channel to Affiliate status'],
+  },
+  {
+    id: 'bizdev',
+    area: 'Business and marketing development',
+    org: 'StandardAero',
+    role: 'BDR · marketing development',
+    summary: 'I worked as a business development rep and on marketing development, finding and opening conversations with new accounts.',
+    points: ['Business development and prospecting', 'Marketing development'],
+  },
+]
