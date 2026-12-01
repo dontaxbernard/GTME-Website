@@ -8,6 +8,7 @@ const MAIN_PROJECTS = [
 ]
 const OTHER_PROJECTS = PROJECTS.map((p) => ({ href: `#project-${p.id}`, name: p.name, note: p.kind }))
 const SECTIONS = [
+  ['#experience', 'Experience'],
   ['#walkthrough', 'Walkthrough'],
   ['#results', 'Results'],
   ['#status', 'Status'],
@@ -82,7 +83,7 @@ export default function Nav() {
   }
   return (
     <header className={`nav ${tone === 'dark' ? 'is-dark' : tone === 'light' ? 'is-light' : ''}`}>
-      <a className="nav__mark" href="#top"><span className="nav__dot" aria-hidden="true" />Donta Bernard</a>
+      <a className="nav__mark" href="#top"><span className="nav__dot" aria-hidden="true" />Donta Wade</a>
       <nav className="nav__links" aria-label="Sections">
         <Menu label="Projects"><ProjectList /></Menu>
         {SECTIONS.map(([h, t]) => <a key={h} href={h}>{t}</a>)}

@@ -515,3 +515,10 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .chapters__time:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .chapters__note { margin-top: 24px; font-size: 13px; color: var(--text-2); }
 @media (max-width: 760px) { .chapters { grid-template-columns: 1fr; gap: 22px; } }
+
+/* Recruiter summary */
+.xp { padding: 12px 0; border-top: 1px solid var(--line); }
+.xp:first-of-type { border-top: 0; padding-top: 0; }
+.xp__head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 18px; }
+.tags li { font-size: 13.5px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--text); background: var(--bg); }

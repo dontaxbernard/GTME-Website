@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -167,15 +167,61 @@ export function Status() {
   )
 }
 
+// Recruiter summary: who I am, where I work, what I use, what I want next.
+export function Experience() {
+  const E = EXPERIENCE
+  return (
+    <Section id="experience">
+      <Eyebrow>At a glance</Eyebrow>
+      <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
+      <p className="lead">Open to {E.openTo}</p>
+      <div className="grid g2">
+        <div className="card">
+          <h3 style={{ marginTop: 0 }}>Experience</h3>
+          {E.roles.map((r) => (
+            <div className="xp" key={r.title}>
+              <div className="xp__head"><b>{r.title}{r.org && <> · {r.org}</>}</b><span className="muted small">{r.when}</span></div>
+              <p className="small muted" style={{ margin: 0 }}>{r.what}</p>
+            </div>
+          ))}
+        </div>
+        <div className="card">
+          <h3 style={{ marginTop: 0 }}>Tools I sell with every day</h3>
+          <ul className="tags">{E.sellingStack.map((t) => <li key={t}>{t}</li>)}</ul>
+          <h3>What I build with</h3>
+          <ul className="tags">{E.buildStack.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      </div>
+      <div className="grid g3" style={{ marginTop: 16 }}>
+        {E.work.map((w) => (
+          <div className="card" key={w.name}>
+            <h3 style={{ marginTop: 0 }}>{w.name}</h3>
+            <p className="small muted">{w.note}</p>
+            <div className="btns">
+              <a className="btn btn--line btn--sm" href={w.href}>See it</a>
+              {w.code && <a className="btn btn--line btn--sm" href={w.code} rel="noopener">Read the code</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="btns" style={{ marginTop: 20 }}>
+        {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
+        {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
+        {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
+      </div>
+    </Section>
+  )
+}
+
 export function About() {
   return (
     <Section id="about" style={{ borderTop: '1px solid var(--line)' }}>
       <div className="grid g2" style={{ alignItems: 'end' }}>
         <div>
           <Eyebrow>About</Eyebrow>
-          <h2>Donta Bernard</h2>
+          <h2>Donta Wade</h2>
           <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
+            I’m a growth segment SDR at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
             {CONTACT.bio && <><br />{CONTACT.bio}</>}
           </p>
         </div>

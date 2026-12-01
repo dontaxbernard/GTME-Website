@@ -109,7 +109,7 @@ export default function Stage() {
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
           <div>
-            <span className="hero-name">Donta Bernard · GTM engineer</span>
+            <span className="hero-name">Donta Wade · GTM engineer · Growth SDR at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
             <h1>Outbound, run like an experiment.</h1>
           </div>
@@ -128,8 +128,8 @@ export default function Stage() {
               ))}
             </div>
             <div className="btns">
-              <a className="btn btn--light" href="#simulator">Run a test</a>
-              <a className="btn btn--ghost" href="#guard">See the guard</a>
+              <a className="btn btn--light" href="#experience">About me</a>
+              <a className="btn btn--ghost" href="#simulator">Run a test</a>
             </div>
           </div>
         </div>

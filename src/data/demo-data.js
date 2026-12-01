@@ -355,3 +355,30 @@ export const VIDEO = {
   ],
   footnote: 'All companies and emails in the video are fictional sample data.',
 }
+
+// Recruiter summary near the top of the page. Facts from Donta (project thread, 30 November 2026).
+export const EXPERIENCE = {
+  roles: [
+    {
+      title: 'Growth segment SDR',
+      org: 'Vanta',
+      when: 'Past year · current',
+      what: 'Growth segment: fast-growing companies with 51 to 400 employees. I sell to some of the most guarded buyers in software: CISOs, CTOs and CIOs.',
+    },
+    {
+      title: 'Account Executive',
+      org: '',
+      when: 'Earlier',
+      what: 'Closed $1.7M as an Account Executive.',
+    },
+  ],
+  sellingStack: ['LinkedIn Sales Navigator', 'Gong', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
+  // Each item is backed by code in Donta's public repositories.
+  buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
+  openTo: 'GTM Engineer, Growth Engineer, RevOps Engineer and GTM automation roles at B2B SaaS companies.',
+  work: [
+    { name: 'GTM Engine', note: 'Outbound changes planned and measured as experiments', href: '#lifecycle', code: 'https://github.com/dontaxbernard/gtm-platform' },
+    { name: 'GTM Stack', note: 'Grades CRM data, routes signals and inbound leads', href: '#stack', code: 'https://github.com/dontaxbernard/GTM-Stack' },
+    { name: 'Research agent at Vanta', note: 'Account research and talk tracks, with evals', href: '#walkthrough', code: '' },
+  ],
+}
