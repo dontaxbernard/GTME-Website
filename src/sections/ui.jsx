@@ -1,4 +1,9 @@
-import { BUSINESS } from '../data/demo-data.js'
+import { BUSINESS, PARTS } from '../data/demo-data.js'
+
+// Plain-English meaning for each car part name, so the metaphor never costs comprehension.
+const PLAIN = Object.fromEntries(PARTS.map((p) => [p.name, p.plain]))
+PLAIN.ERS = PLAIN['Energy recovery']
+PLAIN.Turbocharger = PLAIN.Turbocharger || PARTS.find((p) => p.id === 'turbo')?.plain
 
 export function Section({ id, children, className = '', style }) {
   return (
@@ -12,6 +17,7 @@ export function Eyebrow({ part, children }) {
   return (
     <div className="eyebrow">
       {part && <span className="eyebrow__part">{part}</span>}
+      {part && PLAIN[part] && <span className="eyebrow__plain">= {PLAIN[part]}</span>}
       <span>{children}</span>
     </div>
   )

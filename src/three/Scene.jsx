@@ -5,7 +5,7 @@ import { Bloom, DepthOfField, EffectComposer, N8AO, Noise, ToneMapping, Vignette
 import { BlendFunction, ToneMappingMode } from 'postprocessing'
 import * as THREE from 'three'
 import Car from './Car.jsx'
-import { STOPS } from './stops.js'
+import { INTRO_STOPS, STOPS } from './stops.js'
 
 
 const airVert = /* glsl */ `
@@ -163,12 +163,12 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
     focus.copy(tgt.current)
 
     // Inside the engine: less fill, a hard key light and a shallow focus.
-    const inside = Math.min(1, Math.max(0, (p - 1.6) / 0.8)) * (1 - Math.max(0, p - (STOPS.length - 2)))
+    const inside = Math.min(1, Math.max(0, (p - (INTRO_STOPS - 1.4)) / 0.8)) * (1 - Math.max(0, p - (STOPS.length - 2)))
     scene.environmentIntensity = 1.25 - inside * 0.55
     if (keyRef.current) keyRef.current.intensity = inside * 46
     if (dofRef.current) dofRef.current.bokehScale = snap ? 0 : inside * 2.6
     // Shift the picture right on wide screens so the part clears the caption card.
-    const partZone = Math.min(1, Math.max(0, p - 2.3)) * (1 - Math.max(0, p - (STOPS.length - 2)))
+    const partZone = Math.min(1, Math.max(0, p - (INTRO_STOPS - 0.7))) * (1 - Math.max(0, p - (STOPS.length - 2)))
     const shift = aspect > 1.2 ? partZone * 0.13 * size.width : 0
     camera.setViewOffset(size.width, size.height, -shift, 0, size.width, size.height)
 
@@ -193,7 +193,7 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
     }
     // Airflow fades a little inside the engine, then out at the end.
     const end = Math.max(0, p - (STOPS.length - 2)) // last segment
-    airRef.current = (p < 1.6 ? 1 : Math.max(0.05, 1 - (p - 1.6) * 1.1)) * (1 - end)
+    airRef.current = (p < INTRO_STOPS - 1.4 ? 1 : Math.max(0.05, 1 - (p - (INTRO_STOPS - 1.4)) * 1.1)) * (1 - end)
   })
   return null
 }

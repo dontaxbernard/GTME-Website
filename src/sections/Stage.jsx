@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { HERO_STATS, PARTS, STATUS } from '../data/demo-data.js'
+import { HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
+
+const PARTS = ALL_PARTS.filter((p) => TOUR_IDS.includes(p.id))
 import { INTRO_STOPS, STOPS } from '../three/stops.js'
 import StillCar from './StillCar.jsx'
 
@@ -103,7 +105,7 @@ export default function Stage() {
         </div>
         <div className="stage__vignette" />
 
-        <a className="btn btn--ghost btn--sm stage__skip" href="#experience" style={{ opacity: stop === 0 ? 0 : 1, pointerEvents: stop === 0 ? 'none' : 'auto' }}>Skip the tour ↓</a>
+        <a className="btn btn--ghost btn--sm stage__skip" href="#summary" style={{ opacity: stop === 0 ? 0 : 1, pointerEvents: stop === 0 ? 'none' : 'auto' }}>Skip the tour ↓</a>
 
         <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0 }} aria-hidden="true">
           Scroll to open the engine
@@ -125,27 +127,22 @@ export default function Stage() {
                 </span>
               ))}
             </div>
+            <p className="hero-why">{SIM_FIRST}</p>
             <div className="btns">
-              <a className="btn btn--light" href="#experience">About me</a>
-              <a className="btn btn--ghost" href="#simulator">Run a demo</a>
+              <a className="btn btn--light" href="#summary">2-minute summary</a>
+              <a className="btn btn--ghost" href="#simulator">Try a demo</a>
+              <a className="btn btn--ghost" href="#limits">Known limits</a>
             </div>
           </div>
         </div>
 
-        {/* Intro captions for stops 1 and 2 */}
-        <div className={`part-card ${(stop === 1 || stop === 2) && near ? 'is-on' : ''}`} aria-live="polite">
+        {/* Intro caption for stop 1 */}
+        <div className={`part-card ${stop === 1 && near ? 'is-on' : ''}`} aria-live="polite">
           {stop === 1 && (
             <>
               <span className="part-card__n">00 · The car</span>
               <h3>Two systems I built, one power unit</h3>
-              <p>GTM Stack is the data layer around the engine. The GTM Engine is the experiment core inside it. Keep scrolling to open it up.</p>
-            </>
-          )}
-          {stop === 2 && (
-            <>
-              <span className="part-card__n">00 · Cover off</span>
-              <h3>11 parts, each one working</h3>
-              <p>Every part below maps to a piece of the system, and each one opens a demo you can run on simulated data.</p>
+              <p>GTM Stack is the data layer around the engine. The GTM Engine is the experiment core inside it. Next, the {PARTS.length} parts that matter most. Every part has its own demo further down the page.</p>
             </>
           )}
         </div>
@@ -154,6 +151,7 @@ export default function Stage() {
           <div className={`part-card ${near ? 'is-on' : ''}`} aria-live="polite">
             <span className="part-card__n">{String(partIndex + 1).padStart(2, '0')} / {PARTS.length}</span>
             <h3>{part.name}</h3>
+            <span className="part-card__plain">{part.plain}</span>
             <span className="part-card__sys">{part.system}</span>
             <p>{part.job}</p>
             <div className="part-card__fact">{part.fact}</div>
@@ -161,7 +159,7 @@ export default function Stage() {
           </div>
         )}
 
-        <nav className={`part-rail ${stop >= 2 && stop < STOPS.length - 1 ? 'is-on' : ''}`} aria-label="Engine parts">
+        <nav className={`part-rail ${stop >= INTRO_STOPS && stop < STOPS.length - 1 ? 'is-on' : ''}`} aria-label="Engine parts">
           {PARTS.map((p, i) => (
             <button key={p.id} className={partIndex === i ? 'is-active' : ''} onClick={() => goToStop(i + INTRO_STOPS)}>
               <span>{p.name}</span>

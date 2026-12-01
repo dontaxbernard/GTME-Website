@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES, SKILLS } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -19,6 +19,8 @@ export function Boundaries() {
       <h2>Each company stays in its own cell.</h2>
       <SoWhat id="data" />
       <p className="lead">Only anonymized lessons cross between companies, and only for companies that opt in. Company names, prospect data and keys never do.</p>
+      <details className="fold">
+      <summary>Show how the data is kept apart</summary>
       <div className="card" style={{ overflowX: 'auto' }}>
         <svg viewBox="0 0 900 330" style={{ minWidth: 640, width: '100%' }} role="img" aria-label="Three company workspaces around a shared brain; only anonymized lessons from opted-in companies cross">
           <defs>
@@ -57,6 +59,7 @@ export function Boundaries() {
           </div>
         ))}
       </div>
+      </details>
       <p className="small muted" style={{ marginTop: 14 }}>These are engineering controls, not a legal certification.</p>
       <AtCompany id="data" />
     </Section>
@@ -161,13 +164,76 @@ export function Status() {
           <ul className="checklist next">{NEXT.map((p) => <li key={p}>{p}</li>)}</ul>
         </div>
       </div>
-      <h3 style={{ marginTop: 40 }}>Known limits</h3>
+      <h3 id="limits" style={{ marginTop: 40, scrollMarginTop: 90 }}>Known limits</h3>
       <ul className="limits">{LIMITS.map((l) => <li key={l}>{l}</li>)}</ul>
     </Section>
   )
 }
 
 // Recruiter summary: who I am, where I work, what I use, what I want next.
+export function Summary() {
+  return (
+    <Section id="summary">
+      <Eyebrow>In 2 minutes</Eyebrow>
+      <h2>The short version.</h2>
+      <div className="grid g3">
+        {SUMMARY.map((s) => (
+          <a className="card summary-card" href={s.href} key={s.k}>
+            <span className="muted small">{s.k}</span>
+            <h3>{s.t}</h3>
+            <p className="small muted">{s.d}</p>
+            <span className="summary-card__link">{s.link} →</span>
+          </a>
+        ))}
+      </div>
+      <div className="btns" style={{ marginTop: 20 }}>
+        {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
+        {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
+        {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
+      </div>
+    </Section>
+  )
+}
+
+export function Debugging() {
+  return (
+    <Section id="debugging">
+      <Eyebrow>What broke</Eyebrow>
+      <h2>Two things that broke, and how I fixed them.</h2>
+      <div className="grid g2">
+        {DEBUG_STORIES.map((s) => (
+          <div className="card" key={s.title}>
+            <h3 style={{ marginTop: 0 }}>{s.title}</h3>
+            <dl className="story">
+              <dt>What happened</dt><dd>{s.before}</dd>
+              <dt>What I checked</dt><dd>{s.tried}</dd>
+              <dt>The fix</dt><dd>{s.fix}</dd>
+              <dt>What I do now</dt><dd>{s.lesson}</dd>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
+export function Deliverability() {
+  return (
+    <Section id="deliverability">
+      <Eyebrow>Deliverability and CRM</Eyebrow>
+      <h2>How I protect the sending reputation and the CRM.</h2>
+      <div className="grid g3">
+        {DELIVERABILITY.points.map(([t, d]) => (
+          <div className="card" key={t}>
+            <h3 style={{ marginTop: 0 }}>{t}</h3>
+            <p className="small muted" style={{ margin: 0 }}>{d}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
 export function Experience() {
   const E = EXPERIENCE
   return (

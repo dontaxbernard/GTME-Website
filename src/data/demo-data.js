@@ -15,17 +15,17 @@ export const HERO_STATS = [
 
 // The 11 engine parts, in page order. `section` is the anchor each part opens.
 export const PARTS = [
-  { id: 'ecu', name: 'ECU', system: 'GTM Engine', job: 'Plans, seals and concludes every test with the same statistics', section: 'lifecycle', fact: 'Confidence tiers at 80%, 90% and 95%' },
-  { id: 'rev', name: 'Rev limiter', system: 'GTM Engine', job: 'Checks every action against 14 rules before it runs', section: 'guard', fact: 'Fails closed: anything unclear is blocked' },
-  { id: 'ers', name: 'Energy recovery', system: 'GTM Engine', job: 'Turns results into lessons that carry across companies', section: 'learning', fact: 'Only anonymized codes and aggregate numbers travel' },
-  { id: 'fuel', name: 'Fuel system', system: 'GTM Stack', job: 'Grades CRM data and finds duplicate accounts', section: 'stack-data', fact: '80 of 80 planted duplicates found, 0 false hits' },
-  { id: 'intake', name: 'Air intake', system: 'GTM Stack', job: 'Turns fresh buying signals into owned, scored leads', section: 'stack-signals', fact: '223 qualified leads routed' },
-  { id: 'cooling', name: 'Cooling', system: 'GTM Stack', job: 'Keeps outside data from being lost, doubled or forged', section: 'stack-reliability', fact: '200 / 6 / 3 down to 0 / 0 / 0' },
-  { id: 'turbo', name: 'Turbocharger', system: 'GTM Stack', job: 'Writes cited account research, or refuses', section: 'stack-copilot', fact: '34 of 36 golden cases pass' },
-  { id: 'gearbox', name: 'Gearbox', system: 'GTM Stack', job: 'Routes an inbound lead to a rep inside 6 seconds', section: 'stack-inbound', fact: 'Rep and slot in 4.4 s under planted outages' },
-  { id: 'ignition', name: 'Ignition', system: 'GTM Stack', job: 'Connects your own accounts: connect, test, turn on', section: 'accounts', fact: 'Nothing turns on until its test passes' },
-  { id: 'tub', name: 'Monocoque', system: 'Both', job: 'Keeps each company in its own sealed cell', section: 'data', fact: 'Engineering controls, not a legal certification' },
-  { id: 'wheel', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
+  { id: 'ecu', plain: 'the experiment planner', name: 'ECU', system: 'GTM Engine', job: 'Plans, seals and concludes every test with the same statistics', section: 'lifecycle', fact: 'Confidence tiers at 80%, 90% and 95%' },
+  { id: 'rev', plain: 'a safety check before any action runs', name: 'Rev limiter', system: 'GTM Engine', job: 'Checks every action against 14 rules before it runs', section: 'guard', fact: 'Fails closed: anything unclear is blocked' },
+  { id: 'ers', plain: 'lessons shared across companies', name: 'Energy recovery', system: 'GTM Engine', job: 'Turns results into lessons that carry across companies', section: 'learning', fact: 'Only anonymized codes and aggregate numbers travel' },
+  { id: 'fuel', plain: 'CRM data quality', name: 'Fuel system', system: 'GTM Stack', job: 'Grades CRM data and finds duplicate accounts', section: 'stack-data', fact: '80 of 80 planted duplicates found, 0 false hits' },
+  { id: 'intake', plain: 'buying signals into scored leads', name: 'Air intake', system: 'GTM Stack', job: 'Turns fresh buying signals into owned, scored leads', section: 'stack-signals', fact: '223 qualified leads routed' },
+  { id: 'cooling', plain: 'reliable data from outside tools', name: 'Cooling', system: 'GTM Stack', job: 'Keeps outside data from being lost, doubled or forged', section: 'stack-reliability', fact: '200 / 6 / 3 down to 0 / 0 / 0' },
+  { id: 'turbo', plain: 'account research with citations', name: 'Turbocharger', system: 'GTM Stack', job: 'Writes cited account research, or refuses', section: 'stack-copilot', fact: '34 of 36 golden cases pass' },
+  { id: 'gearbox', plain: 'inbound lead routing', name: 'Gearbox', system: 'GTM Stack', job: 'Routes an inbound lead to a rep inside 6 seconds', section: 'stack-inbound', fact: 'Rep and slot in 4.4 s under planted outages' },
+  { id: 'ignition', plain: 'connecting your own accounts', name: 'Ignition', system: 'GTM Stack', job: 'Connects your own accounts: connect, test, turn on', section: 'accounts', fact: 'Nothing turns on until its test passes' },
+  { id: 'tub', plain: 'each company\'s data sealed off from the others', name: 'Monocoque', system: 'Both', job: 'Keeps each company in its own sealed cell', section: 'data', fact: 'Engineering controls, not a legal certification' },
+  { id: 'wheel', plain: 'a clean exit that keeps none of your data', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
 ]
 
 export const LIFECYCLE = [
@@ -321,7 +321,7 @@ export const PROJECTS = [
   {
     id: 's2',
     name: 'S2',
-    kind: 'Live cold-call cockpit for sellers of a GTM data platform',
+    kind: 'Working prototype: a cold-call cockpit for sellers of a GTM data platform',
     soWhat: 'A rep walks into every cold call already knowing who they’re talking to, what that person cares about, and what to say next.',
     steps: [
       ['Set up the call', 'Pick who you’re calling (10 buyer personas, from RevOps and GTM engineering to the CRO, CFO and security team) and their industry (19 industries). S2 builds the call around that pair.'],
@@ -413,3 +413,45 @@ export const SKILLS = [
     points: ['Business development and prospecting', 'Marketing development'],
   },
 ]
+
+// Parts shown in the scroll tour. All 11 parts still have their own section on the page.
+export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
+
+export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. It\u2019s ready to run the same way on your data.'
+
+export const SUMMARY = [
+  { k: 'Who', t: 'Donta Wade', d: 'Growth segment SDR at Vanta, selling security and compliance automation to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
+  { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack grades CRM data and routes signals and inbound leads.', href: '#lifecycle', link: 'How it works' },
+  { k: 'Proof', t: 'Tested, guarded, measured', d: '1,170 automated tests, 100% line and branch coverage, and 14 guard rules that block anything unclear.', href: '#results', link: 'Results' },
+  { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },
+  { k: 'Real vs. simulated', t: '0 real sends so far', d: 'Read-only runs against real Smartlead and HubSpot accounts. Every other result on this page is labeled Simulated data.', href: '#limits', link: 'Known limits' },
+  { k: 'Try it', t: 'Run a demo', d: 'Play the operator in the A/B simulator, or try to get an unsafe action past the guard.', href: '#simulator', link: 'Open the simulator' },
+]
+
+// Real failures, from Donta's own build history (2026-12-01).
+export const DEBUG_STORIES = [
+  {
+    title: 'A HubSpot import that flagged \u201cowner missing\u201d',
+    before: 'GTM Stack connected to a real HubSpot account read-only and pulled one company and two contacts. Two of the eight data-quality checks failed with \u201cowner missing\u201d, even though I had set myself as the owner.',
+    tried: 'My first guess was that the connector was misreading HubSpot\u2019s owner field. The code showed it reads that field correctly, which pointed at the data.',
+    fix: 'HubSpot doesn\u2019t make the person who creates a company its owner, so the field really was blank, along with a few key fields. Setting Company owner and filling those fields cleared both checks on the next import.',
+    lesson: 'Rule out the data before changing the code.',
+  },
+  {
+    title: 'A safety check guarding a file that had moved',
+    before: 'I reorganized the engine\u2019s code into eight folders by job. Every test still passed at 100% coverage.',
+    tried: 'The final review found that one safety check still pointed at a file\u2019s old location, so it was no longer guarding anything. Tests didn\u2019t catch it because the check looked fine on its own.',
+    fix: 'I pointed the check at the new path and re-ran the full suite and the review.',
+    lesson: 'After any big file move, check every safety rule that refers to a file path, not just whether the tests pass.',
+  },
+]
+
+export const DELIVERABILITY = {
+  points: [
+    ['The metric is positive replies, not opens', 'Every test is judged on positive replies divided by delivered emails. Opens are unreliable, so they never decide a winner.'],
+    ['Bounce, spam and unsubscribe limits', 'Every test checks all three. After 100 delivered per arm an alarm can stop a test, and a severe spike stops it at any size.'],
+    ['Warmup is on, rotation is not yet', 'Mailbox warmup has been running in Smartlead on both sending accounts since 29 November 2026. They are personal mailboxes, not a domain I own, and inbox rotation isn\u2019t set up yet. Nothing has been sent.'],
+    ['Counts reconciled with Smartlead', 'A read-only run against a real Smartlead account found mismatches between the engine\u2019s counts and Smartlead\u2019s. I fixed them before any send.'],
+    ['HubSpot owner quirk', 'HubSpot doesn\u2019t assign the creator of a company as its owner. The data-quality check flags a blank owner instead of trusting it.'],
+  ],
+}

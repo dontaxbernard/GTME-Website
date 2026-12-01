@@ -3,7 +3,7 @@ import Nav from './sections/Nav.jsx'
 import Stage from './sections/Stage.jsx'
 import { Guard, Learning, Lifecycle, Problem, Simulator } from './sections/Engine.jsx'
 import { Accounts, Copilot, DataQuality, Inbound, Reliability, Signals, StackIntro } from './sections/Stack.jsx'
-import { About, Boundaries, Experience, Compliance, Exit, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
+import { About, Boundaries, Debugging, Deliverability, Experience, Summary, Compliance, Exit, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -18,13 +18,15 @@ export default function App() {
   }, [])
   return (
     <>
-      <a href="#experience" className="sr-only">Skip the engine tour</a>
+      <a href="#summary" className="sr-only">Skip the engine tour</a>
       <Nav />
       <Stage />
       <main className="content">
+        <Summary />
         <Experience />
         <Skills />
         <Walkthrough />
+        <Debugging />
         <Problem />
         <Lifecycle />
         <Simulator />
@@ -40,6 +42,7 @@ export default function App() {
         <Boundaries />
         <Compliance />
         <Exit />
+        <Deliverability />
         <Results />
         <Status />
         <Projects />
