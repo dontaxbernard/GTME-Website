@@ -522,3 +522,6 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .xp__head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 18px; }
 .tags li { font-size: 13.5px; padding: 5px 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); color: var(--text); background: var(--bg); }
+.stage__skip { position: absolute; top: 76px; right: 16px; z-index: 5; transition: opacity .3s; background: rgba(27,26,24,0.6); }
+.fold > summary { cursor: pointer; font-weight: 500; padding: 10px 0; }
+.fold[open] > summary { margin-bottom: 12px; }

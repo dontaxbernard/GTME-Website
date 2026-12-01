@@ -367,14 +367,16 @@ export const EXPERIENCE = {
     },
     {
       title: 'Account Executive',
-      org: '',
-      when: 'Earlier',
-      what: 'Closed $1.7M as an Account Executive.',
+      org: 'Allied Nationwide Security',
+      when: 'Before Vanta',
+      what: 'Full-cycle sales. Closed $1.7M.',
     },
   ],
   sellingStack: ['LinkedIn Sales Navigator', 'Gong', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
   // Each item is backed by code in Donta's public repositories.
   buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
+  coreSkills: ['Outbound automation', 'Signal-based prospecting', 'Lead scoring and routing', 'Inbound qualification', 'CRM data quality and dedupe', 'Data enrichment', 'A/B testing and experiment design', 'API integrations', 'Workflow automation', 'AI agents and LLM evals', 'Deliverability guardrails', 'Sequencing'],
+  paidAccounts: ['Smartlead', 'Apollo', 'HubSpot', 'Claude'],
   openTo: 'GTM Engineer, Growth Engineer, RevOps Engineer and GTM automation roles at B2B SaaS companies.',
   work: [
     { name: 'GTM Engine', note: 'Outbound changes planned and measured as experiments', href: '#lifecycle', code: 'https://github.com/dontaxbernard/gtm-platform' },

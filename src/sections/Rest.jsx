@@ -186,10 +186,15 @@ export function Experience() {
           ))}
         </div>
         <div className="card">
-          <h3 style={{ marginTop: 0 }}>Tools I sell with every day</h3>
+          <h3 style={{ marginTop: 0 }}>Core GTM skills</h3>
+          <ul className="tags">{E.coreSkills.map((t) => <li key={t}>{t}</li>)}</ul>
+          <h3>Tools I sell with every day</h3>
           <ul className="tags">{E.sellingStack.map((t) => <li key={t}>{t}</li>)}</ul>
           <h3>What I build with</h3>
           <ul className="tags">{E.buildStack.map((t) => <li key={t}>{t}</li>)}</ul>
+          <h3>Paid accounts I stress-test on</h3>
+          <ul className="tags">{E.paidAccounts.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="small muted" style={{ margin: 0 }}>I pay for these myself to test my systems against real tools and real limits.</p>
         </div>
       </div>
       <div className="grid g3" style={{ marginTop: 16 }}>
@@ -266,6 +271,8 @@ export function Compliance() {
         </div>
       </div>
       <p className="lead">Each row is a requirement from US, EU, UK or Canadian outreach rules, how the system handles it, and whether that is fully built, partly built or left to the company.</p>
+      <details className="fold">
+      <summary>See the rule-by-rule table</summary>
       <div className="table-scroll">
         <table className="tbl attest">
           <thead><tr><th>Requirement</th><th>Rules</th><th>How it’s handled</th><th>Status</th></tr></thead>
@@ -281,6 +288,7 @@ export function Compliance() {
           </tbody>
         </table>
       </div>
+      </details>
       <p className="small muted" style={{ marginTop: 14 }}>
         This is a self-attestation of engineering controls, not a legal certification, an audit or legal advice. Each company confirms its own legal basis with its own counsel.
       </p>

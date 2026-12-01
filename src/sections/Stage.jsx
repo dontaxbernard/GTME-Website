@@ -5,7 +5,7 @@ import StillCar from './StillCar.jsx'
 
 const Scene = lazy(() => import('../three/Scene.jsx'))
 
-const SEG_VH = 75 // scroll length per stop
+const SEG_VH = 42 // scroll length per stop
 
 function hasWebGL() {
   try {
@@ -103,23 +103,21 @@ export default function Stage() {
         </div>
         <div className="stage__vignette" />
 
+        <a className="btn btn--ghost btn--sm stage__skip" href="#experience" style={{ opacity: stop === 0 ? 0 : 1, pointerEvents: stop === 0 ? 'none' : 'auto' }}>Skip the tour ↓</a>
+
         <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0 }} aria-hidden="true">
           Scroll to open the engine
         </div>
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
           <div>
-            <span className="hero-name">Donta Wade · GTM engineer · Growth SDR at Vanta</span>
+            <span className="hero-name">Donta Wade · GTM Engineer · Growth SDR at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
             <h1>Outbound, run like an experiment.</h1>
           </div>
           <div className="hero-copy__right">
-            <p className="hero-sub">I built a system that finds out what actually works before you scale it, and keeps the lesson when people leave.</p>
-            <p>
-              My GTM Engine turns outbound into a disciplined testing program. Every campaign change is planned as an experiment
-              before it launches, measured with the same statistics every time, and written down as a lesson so the team stops
-              repeating what doesn’t work. Each company’s data stays with that company.
-            </p>
+            <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
+            <p>Growth segment SDR at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M. Open to GTM Engineer, Growth Engineer and RevOps roles.</p>
             <div className="chips">
               {HERO_STATS.map((s) => (
                 <span className="chip" key={s.label} title={s.title}>
@@ -129,7 +127,7 @@ export default function Stage() {
             </div>
             <div className="btns">
               <a className="btn btn--light" href="#experience">About me</a>
-              <a className="btn btn--ghost" href="#simulator">Run a test</a>
+              <a className="btn btn--ghost" href="#simulator">Run a demo</a>
             </div>
           </div>
         </div>
