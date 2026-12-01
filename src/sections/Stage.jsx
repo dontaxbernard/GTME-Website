@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
 
 const PARTS = ALL_PARTS.filter((p) => TOUR_IDS.includes(p.id))
@@ -6,6 +6,15 @@ import { INTRO_STOPS, STOPS } from '../three/stops.js'
 import StillCar from './StillCar.jsx'
 
 const Scene = lazy(() => import('../three/Scene.jsx'))
+
+// If the 3D scene fails (a blocked decoder, a lost GPU), keep the page up and
+// show the still car instead of letting the error blank the whole site.
+class SceneGuard extends Component {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(e) { console.error('3D scene failed', e) }
+  render() { return this.state.failed ? this.props.fallback : this.props.children }
+}
 
 const SEG_VH = 42 // scroll length per stop
 
@@ -96,9 +105,11 @@ export default function Stage() {
       <div className="stage__sticky">
         <div className="stage__canvas" aria-hidden="true">
           {mode === '3d' ? (
-            <Suspense fallback={<StillCar />}>
-              <Scene progressRef={progressRef} active={active} lowPower={lowPower} still={still} paused={!inView} />
-            </Suspense>
+            <SceneGuard fallback={<StillCar />}>
+              <Suspense fallback={<StillCar />}>
+                <Scene progressRef={progressRef} active={active} lowPower={lowPower} still={still} paused={!inView} />
+              </Suspense>
+            </SceneGuard>
           ) : mode === 'still' ? (
             <StillCar />
           ) : null}
