@@ -248,8 +248,10 @@ export function Experience() {
             <div className="xp" key={r.title}>
               <div className="xp__head"><b>{r.title}{r.org && <> · {r.org}</>}</b><span className="muted small">{r.when}</span></div>
               <p className="small muted" style={{ margin: 0 }}>{r.what}</p>
+              {r.points && <ul className="xp__points small">{r.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>}
             </div>
           ))}
+          {E.education && <div className="xp"><div className="xp__head"><b>Education</b></div><p className="small muted" style={{ margin: 0 }}>{E.education}</p></div>}
         </div>
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Core GTM skills</h3>

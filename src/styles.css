@@ -540,3 +540,5 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .story dt { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); margin-top: 12px; }
 .story dd { margin: 4px 0 0; font-size: 15px; line-height: 1.55; }
 #summary, #debugging, #deliverability { scroll-margin-top: 70px; }
+.xp__points{margin:6px 0 0;padding-left:18px;color:inherit}
+.xp__points li{margin:2px 0}

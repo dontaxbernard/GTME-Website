@@ -366,12 +366,35 @@ export const EXPERIENCE = {
       what: 'Growth segment: fast-growing companies with 51 to 400 employees. I sell to some of the most guarded buyers in software: CISOs, CTOs and CIOs.',
     },
     {
-      title: 'Account Executive',
+      title: 'Account Executive, government contracts',
       org: 'Allied Nationwide Security',
-      when: 'Before Vanta',
-      what: 'Full-cycle sales. Closed $1.7M.',
+      when: 'Jun 2025 – Dec 2025',
+      what: 'Full-cycle sales to local, state and government agencies.',
+      points: [
+        'Closed $1.7M in new contracts with local, state and government agencies.',
+        'Protected $350K in at-risk revenue by tracking renewals and rate changes in Salesforce, keeping CRM records at 100% data integrity.',
+      ],
+    },
+    {
+      title: 'Marketing Development Representative',
+      org: 'StandardAero',
+      when: 'Apr 2024 – Apr 2025',
+      what: 'Account-based campaigns for Tier 1 accounts.',
+      points: [
+        'Lifted campaign engagement 37% across 55 Tier 1 ICP accounts by building targeted account lists with Clay and Apollo enrichment and segmentation.',
+      ],
+    },
+    {
+      title: 'Independent creator',
+      org: 'TikTok, Twitch, Instagram',
+      when: 'Sep 2020 – present',
+      what: 'Testing hooks every day, the same skill as an opening line that earns the next 30 seconds of a cold call.',
+      points: [
+        'Grew a 190K-follower TikTok audience with $0 paid spend.',
+      ],
     },
   ],
+  education: 'B.A., Cinema and Television Arts · California State University, Northridge · GPA 3.9, Dean\u2019s List · Dec 2024',
   sellingStack: ['LinkedIn Sales Navigator', 'Gong', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
   // Each item is backed by code in Donta's public repositories.
   buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
