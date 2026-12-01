@@ -478,3 +478,6 @@ export const DELIVERABILITY = {
     ['HubSpot owner quirk', 'HubSpot doesn\u2019t assign the creator of a company as its owner. The data-quality check flags a blank owner instead of trusting it.'],
   ],
 }
+
+// What CI really runs, read from .github/workflows in gtm-platform and GTM-Stack (2026-12-01).
+export const CI_LINE = 'What runs, straight from the workflow files: every pull request gets lint, type checks, the full test suite at 100% coverage and security scans (Bandit, Semgrep, pip-audit, CodeQL, gitleaks). A merge to main runs all of it again, and in GTM Stack a passing main build becomes a tagged GitHub release. Nothing deploys to a hosted app, because there isn\u2019t one yet.'

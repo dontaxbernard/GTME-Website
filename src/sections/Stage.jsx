@@ -141,6 +141,7 @@ export default function Stage() {
             <p className="hero-why">{SIM_FIRST}</p>
             <div className="btns">
               <a className="btn btn--light" href="#summary">2-minute summary</a>
+              <a className="btn btn--ghost" href="#experience">Experience</a>
               <a className="btn btn--ghost" href="#simulator">Try a demo</a>
               <a className="btn btn--ghost" href="#limits">Known limits</a>
             </div>
