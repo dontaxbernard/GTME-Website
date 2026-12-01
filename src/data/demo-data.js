@@ -439,7 +439,7 @@ export const DEBUG_STORIES = [
   },
   {
     title: 'A safety check guarding a file that had moved',
-    before: 'I reorganized the engine\u2019s code into eight folders by job. Every test still passed at 100% coverage.',
+    before: 'I reorganized the engine\u2019s code into eight folders by job. All 1,170 tests still passed at 100% coverage.',
     tried: 'The final review found that one safety check still pointed at a file\u2019s old location, so it was no longer guarding anything. Tests didn\u2019t catch it because the check looked fine on its own.',
     fix: 'I pointed the check at the new path and re-ran the full suite and the review.',
     lesson: 'After any big file move, check every safety rule that refers to a file path, not just whether the tests pass.',
