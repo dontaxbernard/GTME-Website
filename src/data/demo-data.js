@@ -394,7 +394,7 @@ export const SKILLS = [
     role: 'Growth segment SDR',
     summary: 'I sell security and compliance automation to CISOs, CTOs, CIOs, COOs and engineering leads. The conversation is how they stop chasing evidence by hand and automate the work behind their audits.',
     points: ['Selling to CISOs, CTOs, CIOs, COOs and engineering leads', 'Security and compliance automation', 'Mapping the frameworks a company needs to the people who own them'],
-    frameworks: ['SOC 2', 'ISO 27001', 'ISO 42001', 'ISO 27701', 'GDPR', 'CCPA', 'HIPAA', 'HITRUST', 'PCI DSS', 'NIST CSF', 'NIST AI RMF', 'DORA', 'NIS 2', 'EU AI Act'],
+    frameworks: ['SOC 2', 'HIPAA', 'ISO 27001', 'GDPR'],
   },
   {
     id: 'creator',
