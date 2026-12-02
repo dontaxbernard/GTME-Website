@@ -122,12 +122,15 @@ function StudioDome({ level = 0.22 }) {
 
 const ease = (t) => t * t * (3 - 2 * t)
 
-function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
+function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef, carRef }) {
   const { camera, size, scene } = useThree()
   const pos = useRef(new THREE.Vector3(...STOPS[0].pos))
   const tgt = useRef(new THREE.Vector3(...STOPS[0].target))
   const tmpP = new THREE.Vector3()
   const tmpT = new THREE.Vector3()
+  // Hero framing: keep the whole car between the nav and the hero copy, on
+  // any screen height. Measured, not tuned per screen size.
+  const fr = useMemo(() => ({ box: null, corners: Array.from({ length: 8 }, () => new THREE.Vector3()), cam: new THREE.PerspectiveCamera(), heroTop: 0, n: 0, lift: 0 }), [])
   useFrame((_, dt) => {
     const p = Math.max(0, Math.min(STOPS.length - 1, progressRef.current))
     const i = Math.min(STOPS.length - 2, Math.floor(p))
@@ -148,6 +151,48 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
       const dir = tmpP.clone().sub(tmpT)
       tmpP.copy(tmpT).add(dir.multiplyScalar(1 + (fit - 1) * 0.45))
     }
+    // Measure the car once it has loaded, and the hero copy's top edge now and then.
+    if (fr.n++ % 30 === 0) {
+      if (!fr.box && carRef.current && p < 0.3) {
+        const b = new THREE.Box3().setFromObject(carRef.current)
+        if (!b.isEmpty() && b.max.x - b.min.x > 1) fr.box = b
+      }
+      const hc = document.querySelector('.hero-copy')
+      fr.heroTop = hc ? hc.getBoundingClientRect().top : 0
+    }
+    const heroW = 1 - Math.min(1, Math.max(0, p / 0.8))
+    let liftPx = 0
+    if (fr.box && heroW > 0 && fr.heroTop > 0) {
+      const top = 76
+      const bottom = fr.heroTop - 18
+      const room = bottom - top
+      if (room > 160) {
+        const project = () => {
+          const c = fr.cam
+          c.fov = camera.fov; c.aspect = size.width / size.height; c.near = camera.near; c.far = camera.far
+          c.position.copy(tmpP); c.lookAt(tmpT); c.updateMatrixWorld(); c.updateProjectionMatrix()
+          const { min, max } = fr.box
+          let y0 = Infinity, y1 = -Infinity
+          fr.corners.forEach((v, j) => {
+            v.set(j & 1 ? max.x : min.x, j & 2 ? max.y : min.y, j & 4 ? max.z : min.z).project(c)
+            const y = (1 - v.y) / 2 * size.height
+            y0 = Math.min(y0, y); y1 = Math.max(y1, y)
+          })
+          return [y0, y1]
+        }
+        let [y0, y1] = project()
+        // Too tall for the space: pull the camera back until it fits.
+        if (y1 - y0 > room) {
+          const k = 1 + ((y1 - y0) / room - 1) * heroW
+          tmpP.copy(tmpT).add(tmpP.clone().sub(tmpT).multiplyScalar(k * 1.04))
+          ;[y0, y1] = project()
+        }
+        // Then raise the picture so the car's lowest point clears the copy.
+        if (y1 > bottom) liftPx = Math.min(y1 - bottom, Math.max(0, y0 - top)) * heroW
+      }
+    }
+    fr.lift += (liftPx - fr.lift) * (snap ? 1 : Math.min(1, dt * 6))
+
     // A slow, gentle drift on the hero so the car never sits dead still.
     if (!snap) {
       const t = performance.now() / 1000
@@ -170,7 +215,7 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef }) {
     // Shift the picture right on wide screens so the part clears the caption card.
     const partZone = Math.min(1, Math.max(0, p - (INTRO_STOPS - 0.7))) * (1 - Math.max(0, p - (STOPS.length - 2)))
     const shift = aspect > 1.2 ? partZone * 0.13 * size.width : 0
-    camera.setViewOffset(size.width, size.height, -shift, 0, size.width, size.height)
+    camera.setViewOffset(size.width, size.height, -shift, fr.lift, size.width, size.height)
 
     // Cover lift between stop 1 and 2 (three-quarter view to overview).
     const lift = Math.min(1, Math.max(0, p - 1.15) / 0.75)
@@ -208,6 +253,7 @@ export default function Scene({ progressRef, active, lowPower, still, paused }) 
   const airRef = useRef(1)
   const keyRef = useRef()
   const dofRef = useRef()
+  const carRef = useRef()
   const focus = useMemo(() => new THREE.Vector3(), [])
   const keyTarget = useMemo(() => {
     const o = new THREE.Object3D()
@@ -248,7 +294,9 @@ export default function Scene({ progressRef, active, lowPower, still, paused }) 
         <Lightformer form="rect" intensity={1.1} position={[0, 2.4, 6]} rotation={[0, Math.PI, 0]} scale={[12, 0.5, 1]} />
       </Environment>
       <group position={[0, 0, 0]}>
-        <Car active={active} coverRef={coverRef} lowPower={lowPower} still={still} />
+        <group ref={carRef}>
+          <Car active={active} coverRef={coverRef} lowPower={lowPower} still={still} />
+        </group>
         <Airflow count={lowPower ? 5 : 11} still={still} opacityRef={airRef} />
       </group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
@@ -261,7 +309,7 @@ export default function Scene({ progressRef, active, lowPower, still, paused }) 
       </mesh>
       {heavy && <SoftShadows size={22} samples={12} focus={0.55} />}
       <GroundShadow />
-      <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} focus={focus} keyRef={keyRef} dofRef={dofRef} />
+      <Rig progressRef={progressRef} coverRef={coverRef} airRef={airRef} snap={still} focus={focus} keyRef={keyRef} dofRef={dofRef} carRef={carRef} />
       {fx && (
         <EffectComposer multisampling={2}>
           {heavy && <N8AO halfRes aoRadius={0.35} distanceFalloff={0.6} intensity={2.2} color="#000000" />}

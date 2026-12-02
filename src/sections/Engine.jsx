@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { GUARD_ACTIONS, LEARNING, LIFECYCLE, RULES, SIMULATOR } from '../data/demo-data.js'
 import { analyze, betaPdf } from '../lib/stats.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat, signedPct } from './ui.jsx'
@@ -103,9 +103,24 @@ function ArmInput({ k, arm, onChange, label }) {
   )
 }
 
+// True when the screen is phone-width, so charts can redraw with fewer units
+// per pixel and keep their labels readable.
+function useNarrow(q = '(max-width: 560px)') {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
+  useEffect(() => {
+    const m = window.matchMedia(q)
+    const on = () => setNarrow(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [q])
+  return narrow
+}
+
 function Curves({ post, keys }) {
-  const W = 560
-  const H = 200
+  const narrow = useNarrow()
+  const W = narrow ? 340 : 560
+  const H = narrow ? 180 : 200
+  const fs = narrow ? 13 : 11
   // Plot range: around the posteriors' bulk.
   const means = post.map((p) => p.a / (p.a + p.b))
   const hi = Math.min(1, Math.max(...means) * 2.4 + 0.01)
@@ -118,7 +133,7 @@ function Curves({ post, keys }) {
     <svg className="curves" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Posterior curves of the positive reply rate for each arm">
       <line x1="30" x2={W - 10} y1={H - 24} y2={H - 24} stroke="var(--line-strong)" />
       {ticks.map((t) => (
-        <text key={t} x={30 + (t / hi) * (W - 40)} y={H - 6} fontSize="11" textAnchor={t === hi ? 'end' : t === 0 ? 'start' : 'middle'} fill="var(--text-2)" fontFamily="var(--mono)">{pct(t, 1)}</text>
+        <text key={t} x={30 + (t / hi) * (W - 40)} y={H - 6} fontSize={fs} textAnchor={t === hi ? 'end' : t === 0 ? 'start' : 'middle'} fill="var(--text-2)" fontFamily="var(--mono)">{pct(t, 1)}</text>
       ))}
       {ys.map((arr, j) => (
         <g key={keys[j]}>
@@ -127,9 +142,9 @@ function Curves({ post, keys }) {
         </g>
       ))}
       {keys.map((k, j) => (
-        <g key={k} transform={`translate(${W - 10 - (keys.length - j) * 70}, 6)`}>
+        <g key={k} transform={`translate(${W - 10 - (keys.length - j) * (narrow ? 64 : 70)}, 6)`}>
           <rect width="10" height="10" rx="2" fill={ARM_COLORS[k]} />
-          <text x="15" y="9" fontSize="11.5" fill="var(--text-2)">Arm {k}</text>
+          <text x="15" y="9" fontSize={narrow ? 13 : 11.5} fill="var(--text-2)">Arm {k}</text>
         </g>
       ))}
     </svg>

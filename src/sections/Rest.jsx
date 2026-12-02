@@ -21,7 +21,7 @@ export function Boundaries() {
       <p className="lead">Only anonymized lessons cross between companies, and only for companies that opt in. Company names, prospect data and keys never do.</p>
       <details className="fold">
       <summary>Show how the data is kept apart</summary>
-      <div className="card" style={{ overflowX: 'auto' }}>
+      <div className="card bound-wide" style={{ overflowX: 'auto' }}>
         <svg viewBox="0 0 900 330" style={{ minWidth: 640, width: '100%' }} role="img" aria-label="Three company workspaces around a shared brain; only anonymized lessons from opted-in companies cross">
           <defs>
             <marker id="bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)" /></marker>
@@ -43,6 +43,18 @@ export function Boundaries() {
           <path d="M450 216 V172" stroke="var(--bad)" strokeWidth="1.5" strokeDasharray="4 4" />
           <text x="462" y="200" fontSize="11" fill="var(--bad)">blocked</text>
         </svg>
+      </div>
+      {/* Phone layout of the same picture. */}
+      <div className="card bound-list">
+        <div className="bound-list__brain"><b>Shared brain</b><span>Anonymized lessons, codes only. No names, no prospect data.</span></div>
+        {[['Company A', 'C-01', true], ['Company B', 'C-02', true], ['Company C', 'C-03', false]].map(([label, code, opt]) => (
+          <div className={`bound-list__co ${opt ? '' : 'is-off'}`} key={code}>
+            <div className="bound-list__arrow" style={{ color: opt ? 'var(--accent)' : 'var(--bad)' }}>{opt ? '↑ lessons' : '✕ blocked'}</div>
+            <b>{label}</b> <span className="mono muted">{code}</span>
+            <p>Plans, results, snapshots on the company’s own GitHub</p>
+            <span style={{ color: opt ? 'var(--good)' : 'var(--text-2)' }}>{opt ? 'Opted in to sharing' : 'Not sharing: nothing crosses'}</span>
+          </div>
+        ))}
       </div>
       <div className="grid g3" style={{ marginTop: 16 }}>
         {[

@@ -40,7 +40,7 @@ export function StackIntro() {
       </p>
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         <div className="demo__bar"><span className="demo__title">How data moves</span><span className="small muted">Click a module to open its demo</span></div>
-        <div style={{ padding: 16, overflowX: 'auto' }}>
+        <div className="arch-wrap" style={{ padding: 16, overflowX: 'auto' }}>
           <svg className="arch" viewBox="0 0 900 250" style={{ minWidth: 640 }} role="img" aria-label="CRM to read-only connector to warehouse to five modules">
             <defs>
               <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -72,6 +72,23 @@ export function StackIntro() {
             ))}
             <text x="20" y="236" fontSize="11.5" fill="var(--text-2)">G = the guard on every arrow that leaves the stack. Writes wait for a person’s yes.</text>
           </svg>
+        </div>
+        {/* Phone layout: the same flow as a vertical list, so nothing is cut off. */}
+        <div className="arch-list">
+          <ol className="arch-list__chain">
+            {nodes.map((n) => (
+              <li key={n.label}><b>{n.label}</b><span>{n.sub}</span></li>
+            ))}
+          </ol>
+          <ol className="arch-list__mods">
+            {mods.map((m) => (
+              <li key={m.n}>
+                <a href={`#${m.anchor}`}>{m.n}. {m.name.split(' with')[0].split(' and')[0]}</a>
+                <span className="arch-list__out"><i>G</i> {['merges', 'leads', 'events', 'briefs', 'routing'][m.n - 1]}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="small muted">G = the guard on every arrow that leaves the stack. Writes wait for a person’s yes.</p>
         </div>
       </div>
     </Section>

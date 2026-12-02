@@ -544,3 +544,78 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .xp__points li{margin:2px 0}
 .footer__credit{margin:14px 0 0;font-size:12px;opacity:.7}
 .footer__credit a{color:inherit;text-decoration:underline}
+
+/* ---------- Phone and short-screen readability pass ---------- */
+.arch-list { display: none; }
+@media (max-width: 700px) {
+  .arch-wrap { display: none; }
+  .arch-list { display: block; padding: 18px; }
+  .arch-list ol { list-style: none; margin: 0; padding: 0; }
+  .arch-list__chain { display: grid; gap: 22px; margin-bottom: 22px !important; }
+  .arch-list__chain li { position: relative; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); display: flex; flex-direction: column; gap: 2px; }
+  .arch-list__chain li b { font-weight: 500; font-size: 15px; }
+  .arch-list__chain li span { font-size: 13px; color: var(--text-2); }
+  .arch-list__chain li + li::before { content: '↓'; position: absolute; top: -21px; left: 50%; transform: translateX(-50%); color: var(--text-2); font-size: 14px; }
+  .arch-list__chain li:last-child::after { content: '↓'; position: absolute; bottom: -21px; left: 50%; transform: translateX(-50%); color: var(--text-2); font-size: 14px; }
+  .arch-list__mods { display: grid; gap: 8px; margin-bottom: 14px !important; }
+  .arch-list__mods li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface-2); }
+  .arch-list__mods a { color: var(--text); text-decoration: none; font-size: 14px; min-height: 24px; display: inline-flex; align-items: center; }
+  .arch-list__out { font-size: 13px; color: var(--text-2); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .arch-list__out i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 4px; width: 18px; height: 18px; display: inline-grid; place-items: center; }
+}
+
+/* Nav: keep the name and the button on one line on narrow phones. */
+.nav__mark, .nav__cta, .menu__btn { white-space: nowrap; }
+@media (max-width: 400px) {
+  .nav { gap: 8px; }
+  .nav__cta { padding: 7px 9px; }
+}
+@media (max-width: 374px) {
+  .nav__dot { display: none; }
+}
+
+/* Hero on phones: fit between the nav and the bottom edge, even with the
+   browser toolbars showing. Less important lines drop out as height shrinks. */
+@media (max-width: 760px) {
+  .scroll-hint { display: none; }
+  .hero-copy { bottom: 18px; gap: 12px; }
+  .hero-name { font-size: 13px; margin-bottom: 8px; }
+  .hero-copy h1 { font-size: clamp(32px, 9.6vw, 44px); margin-top: 10px; letter-spacing: -0.04em; }
+  .hero-sub { font-size: 16px; margin-bottom: 10px; }
+  .hero-copy__right p { margin-bottom: 12px; font-size: 14.5px; line-height: 1.45; }
+  .chips { gap: 6px; margin-bottom: 14px; }
+  .chip { padding: 5px 9px; font-size: 12.5px; }
+  .chip b { font-size: 13.5px; }
+  .hero-copy .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hero-copy .btn { font-size: 14px; padding: 10px 8px; min-height: 44px; }
+  .stage__skip { top: 70px; }
+}
+@media (max-width: 760px) and (max-height: 880px) { .hero-why { display: none; } }
+@media (max-width: 760px) and (max-height: 700px) {
+  .hero-copy__right p:not(.hero-sub) { display: none; }
+  .hero-copy .badge { display: none; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .chips { display: none; }
+  .hero-copy h1 { font-size: 30px; }
+}
+
+/* Small labels that were under 12px. */
+.story dt { font-size: 12px; }
+.cite { font-size: 12px; min-width: 20px; height: 20px; }
+
+/* Data-isolation picture: a stacked version on phones. */
+.bound-list { display: none; }
+@media (max-width: 700px) {
+  .bound-wide { display: none; }
+  .bound-list { display: grid; gap: 10px; }
+  .bound-list__brain { padding: 14px; border-radius: var(--r-sm); background: var(--accent-soft); border: 1px solid var(--accent); display: grid; gap: 4px; }
+  .bound-list__brain b { font-weight: 500; font-size: 16px; }
+  .bound-list__brain span { font-size: 14px; color: var(--text-2); }
+  .bound-list__co { padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); font-size: 14px; }
+  .bound-list__co.is-off { border-style: dashed; }
+  .bound-list__co b { font-weight: 500; font-size: 15px; }
+  .bound-list__co p { margin: 4px 0; color: var(--text-2); font-size: 14px; }
+  .bound-list__arrow { font-family: var(--mono); font-size: 12.5px; margin-bottom: 6px; }
+}
+@media (max-height: 700px) { .scroll-hint { display: none; } }
