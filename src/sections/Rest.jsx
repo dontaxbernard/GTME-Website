@@ -347,7 +347,7 @@ export function Footer() {
           <span>Copyright (c) 2026 Wade Compliance Solutions LLC. All rights reserved.</span>
           <span>{CONTACT.email && <>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · </>}All demos use simulated data.</span>
         </div>
-        <p className="footer__credit">3D car: <a href="https://sketchfab.com/3d-models/new-f1-car-2026-new-car-a5bd945a823e43ea958edb930548bd3b" rel="noopener">NEW F1 CAR 2026 NEW CAR</a> by Abu Saif, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Livery, decals and engine by me.</p>
+        <p className="footer__credit">3D car: <a href="https://sketchfab.com/3d-models/new-f1-car-2026-new-car-a5bd945a823e43ea958edb930548bd3b" rel="noopener">NEW F1 CAR 2026 NEW CAR</a> by Abu Saif. Tires: <a href="https://sketchfab.com/3d-models/f1-rims-p-zero-adfea511f2fd4b6dbac91b92c97f0282" rel="noopener">F1 Rims P Zero</a> by st.Angelo. Helmet: <a href="https://sketchfab.com/3d-models/michael-schumacher-2002-helmet-516fd8f9a9e14aa8aeb675c6f2d9bdd4" rel="noopener">F1 helmet model</a> by Flamestroke, repainted. All licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Livery, decals and engine by me.</p>
       </div>
     </footer>
   )

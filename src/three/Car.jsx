@@ -2,7 +2,7 @@ import { Fragment, Suspense, useEffect, useLayoutEffect, useMemo, useRef } from 
 import { useFrame } from '@react-three/fiber'
 import { Decal, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
-import ModelCar from './ModelCar.jsx'
+import ModelCar, { Helmet, NearTires } from './ModelCar.jsx'
 import { loft, wing, tyre, carbonTexture, heatTintTexture, noiseTexture, braidTexture } from './geometry.js'
 
 const BLUE = new THREE.Color('#3859f9')
@@ -518,6 +518,8 @@ export default function Car({ active, coverRef, lowPower, still }) {
         </group>
       )}
       {MODEL && <Suspense fallback={null}><ModelCar part="rest" M={M} decals={DECALS.rest(D)} /></Suspense>}
+      {MODEL && <Suspense fallback={null}><NearTires /></Suspense>}
+      {MODEL && <Suspense fallback={null}><Helmet /></Suspense>}
       {!MODEL && (<>
       {/* Engine cover and sidepods: fade and lift on scroll */}
       <group ref={coverRef}>

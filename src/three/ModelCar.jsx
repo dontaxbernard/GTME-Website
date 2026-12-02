@@ -22,6 +22,27 @@ const MODEL_MATRIX = new THREE.Matrix4().compose(
 const BAY = { x0: -2.0, x1: 0.15, y0: 0.4 }
 const inBay = (x, y) => x > BAY.x0 && x < BAY.x1 && y > BAY.y0
 
+// The two wheels facing the visitor (car z > 0) are replaced by the tire model,
+// so their tyre, rim and hub triangles are dropped from the car.
+const NEAR_WHEEL = /^Body(38[789]|39[123])_/
+function farSideOnly(geo) {
+  const g = geo.index ? geo.toNonIndexed() : geo
+  const pos = g.attributes.position
+  const keep = []
+  for (let t = 0; t < pos.count / 3; t++) {
+    const z = (pos.getZ(t * 3) + pos.getZ(t * 3 + 1) + pos.getZ(t * 3 + 2)) / 3
+    if (z < 0) keep.push(t)
+  }
+  const out = new THREE.BufferGeometry()
+  for (const [name, attr] of Object.entries(g.attributes)) {
+    const n = attr.itemSize
+    const arr = new attr.array.constructor(keep.length * 3 * n)
+    keep.forEach((t, i) => { for (let k = 0; k < 3 * n; k++) arr[i * 3 * n + k] = attr.array[t * 3 * n + k] })
+    out.setAttribute(name, new THREE.BufferAttribute(arr, n, attr.normalized))
+  }
+  return out
+}
+
 function split(geo) {
   const g = geo.index ? geo.toNonIndexed() : geo
   const pos = g.attributes.position
@@ -67,6 +88,7 @@ function useBaked(scene) {
         }
       }
       geo.applyMatrix4(new THREE.Matrix4().multiplyMatrices(MODEL_MATRIX, o.matrixWorld))
+      if (NEAR_WHEEL.test(o.name)) geo = farSideOnly(geo)
       const name = o.material.name || ''
       const kind = name.startsWith('Rubber') ? 'tyre' : name.includes('Plain') ? 'carbon' : 'paint'
       if (kind === 'tyre') {
@@ -154,4 +176,72 @@ export default function ModelCar({ part, M, decals }) {
   )
 }
 
+// "F1 Rims P Zero" by st.Angelo, CC BY 4.0 (public/models/CREDITS.md).
+// Model space: axle on Z, outer face at z = 0.039, centre y = 0.929, 2.046 across.
+export const TIRE_URL = '/models/f1-tire.glb'
+const TIRE_FACE = new THREE.Vector3(0, 0.929, 0.039)
+const TIRE_D = 2.046
+const TIRE_W = 0.917
+// The near-side wheels in car space: centre x, outer face z and tyre width.
+const NEAR_WHEELS = [
+  { x: 1.775, face: 0.985, width: 0.343 },
+  { x: -1.853, face: 0.985, width: 0.455 },
+]
+const WHEEL_Y = 0.3545
+const WHEEL_D = 0.709
+
+export function NearTires() {
+  const { scene } = useGLTF(TIRE_URL)
+  const tires = useMemo(() => NEAR_WHEELS.map((w) => {
+    const t = scene.clone(true)
+    const s = WHEEL_D / TIRE_D
+    const sz = w.width / TIRE_W
+    t.scale.set(s, s, sz)
+    t.position.set(w.x - TIRE_FACE.x * s, WHEEL_Y - TIRE_FACE.y * s, w.face - TIRE_FACE.z * sz)
+    t.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true
+        o.receiveShadow = true
+        o.userData = { noHighlight: true }
+      }
+    })
+    return t
+  }), [scene])
+  return tires.map((t) => <primitive key={t.uuid} object={t} />)
+}
+
+// "Michael Schumacher 2002 Helmet" by Flamestroke, CC BY 4.0, repainted in the
+// site's tangerine with a dark visor (no team, sponsor or driver marks).
+// Model space: visor faces -Z, centre (6.0, 0.18, 0.29), 0.58 wide.
+export const HELMET_URL = '/models/f1-helmet.glb'
+export const HELMET_POS = [0.02, 0.88, 0]
+export function Helmet() {
+  const { scene } = useGLTF(HELMET_URL)
+  const h = useMemo(() => {
+    const inner = scene.clone(true)
+    inner.position.set(-6.0, -0.18, -0.29)
+    inner.traverse((o) => {
+      if (o.isMesh) {
+        o.castShadow = true
+        o.userData = { noHighlight: true }
+        if (o.material) {
+          o.material = o.material.clone()
+          o.material.roughness = 0.25
+          o.material.envMapIntensity = 1.6
+        }
+      }
+    })
+    const g = new THREE.Group()
+    g.add(inner)
+    const s = 0.26 / 0.58
+    g.scale.setScalar(s)
+    g.rotation.y = -Math.PI / 2
+    g.position.set(...HELMET_POS)
+    return g
+  }, [scene])
+  return <primitive object={h} />
+}
+
 useGLTF.preload(MODEL_URL)
+useGLTF.preload(HELMET_URL)
+useGLTF.preload(TIRE_URL)
