@@ -327,7 +327,7 @@ export const PROJECTS = [
       ['Set up the call', 'Pick who you’re calling (10 buyer personas, from RevOps and GTM engineering to the CRO, CFO and security team) and their industry (19 industries). S2 builds the call around that pair.'],
       ['Read the brief', 'For that persona: their role, what they want to hear, what never to say, the best opener, discovery questions, the pains to listen for and how to bridge to a meeting.'],
       ['Scan their website', 'Paste the prospect’s site. S2 reads it and pulls out their value props and the buying signals it can see.'],
-      ['Spot the signals', '44 buying signals, such as SDR roles posted or a new funding round, each with a freshness window, so a rep knows whether a trigger is still worth calling about.'],
+      ['Spot the signals', '44 buying signals, such as sales roles posted or a new funding round, each with a freshness window, so a rep knows whether a trigger is still worth calling about.'],
       ['Match the use case', 'Maps the prospect’s pain to 6 problem areas (data coverage, targeting, rep research, GTM speed and more) and suggests the best of 10 use cases, each with the outcome it drives and a matching customer story.'],
       ['Handle objections live', '15 common objections, plus persona-specific ones, each with a ready answer, from “send me an email” to “we built this in-house”.'],
       ['Plan the account', 'An industry outreach plan: who else to call at the account, in what order, and each person’s part in the deal.'],
@@ -360,7 +360,7 @@ export const VIDEO = {
 export const EXPERIENCE = {
   roles: [
     {
-      title: 'Growth segment SDR',
+      title: 'Growth Security & Compliance Specialist (GTM)',
       org: 'Vanta',
       when: 'Past year · current',
       what: 'Growth segment: fast-growing companies with 51 to 400 employees. I sell to some of the most guarded buyers in software: CISOs, CTOs and CIOs.',
@@ -414,7 +414,7 @@ export const SKILLS = [
     id: 'security',
     area: 'Security and compliance sales',
     org: 'Vanta',
-    role: 'Growth segment SDR',
+    role: 'Growth Security & Compliance Specialist (GTM)',
     summary: 'I sell security and compliance automation to CISOs, CTOs, CIOs, COOs and engineering leads. The conversation is how they stop chasing evidence by hand and automate the work behind their audits.',
     points: ['Selling to CISOs, CTOs, CIOs, COOs and engineering leads', 'Security and compliance automation', 'Mapping the frameworks a company needs to the people who own them'],
     frameworks: ['SOC 2', 'HIPAA', 'ISO 27001', 'ISO 42001', 'GDPR'],
@@ -443,7 +443,7 @@ export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. It\u2019s ready to run the same way on your data.'
 
 export const SUMMARY = [
-  { k: 'Who', t: 'Donta Wade', d: 'Growth segment SDR at Vanta, selling security and compliance automation to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
+  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta, selling security and compliance automation to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
   { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack grades CRM data and routes signals and inbound leads.', href: '#lifecycle', link: 'How it works' },
   { k: 'Proof', t: 'Tested, guarded, measured', d: '1,170 automated tests, 100% line and branch coverage, and 14 guard rules that block anything unclear.', href: '#results', link: 'Results' },
   { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },

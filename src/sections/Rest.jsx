@@ -332,7 +332,7 @@ export function About() {
           <Eyebrow>About</Eyebrow>
           <h2>Donta Wade</h2>
           <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a growth segment SDR at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
+            I’m a Growth Security & Compliance Specialist (GTM) at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
             {CONTACT.bio && <><br />{CONTACT.bio}</>}
           </p>
         </div>
