@@ -358,7 +358,7 @@ export const VIDEO = {
 
 // Recruiter summary near the top of the page. Titles, dates and bullets from Donta's revised resume (2026-12-04).
 export const EXPERIENCE = {
-  // Donta's revised resume (2026-12-04). The Experience card is a dropdown that links to it.
+  // Donta's resume (latest version 2026-12-04, 04:30 UTC). The Experience card is a dropdown that links to it.
   resume: '/donta-wade-resume.pdf',
   roles: [
     {
@@ -376,7 +376,7 @@ export const EXPERIENCE = {
       title: 'Account Executive (GTME)',
       org: 'Allied Nationwide Security',
       when: 'Jun 2025 – Dec 2025',
-      what: 'Van Nuys, CA.',
+      what: 'Los Angeles, CA.',
       points: [
         'Built a Salesforce account-health and renewal-tracking system that flagged upcoming rate changes and contract lapses, protecting $350K in at-risk revenue.',
         'Owned Salesforce as the system of record, designing the fields and hygiene process that held data at 100% integrity. Closed $1.7M in new contracts in six months.',
@@ -386,7 +386,7 @@ export const EXPERIENCE = {
       title: 'GTM Engineer Intern',
       org: 'StandardAero',
       when: 'Apr 2024 – Apr 2025 · part-time',
-      what: 'Van Nuys, CA.',
+      what: 'California.',
       points: [
         'Built a Clay and Apollo enrichment and segmentation pipeline for 55 Tier 1 ICP accounts, feeding a multichannel campaign that lifted engagement 37%. Reported results by channel, segment and message and shifted effort to the winning plays.',
       ],
