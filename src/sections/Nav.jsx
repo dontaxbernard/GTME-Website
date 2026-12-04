@@ -9,11 +9,21 @@ const MAIN_PROJECTS = [
 const OTHER_PROJECTS = PROJECTS.map((p) => ({ href: `#project-${p.id}`, name: p.name, note: p.kind }))
 const SECTIONS = [
   ['#summary', 'Summary'],
-  ['#experience', 'Experience'],
   ['#walkthrough', 'Walkthrough'],
   ['#results', 'Results'],
   ['#about', 'About'],
 ]
+
+const RESUME = '/donta-wade-resume.pdf'
+function ResumeList() {
+  return (
+    <>
+      <a className="menu__item" href={RESUME} target="_blank" rel="noopener"><b>Open my resume</b><span>PDF, one page</span></a>
+      <a className="menu__item" href={RESUME} download="Donta Wade GTME.pdf"><b>Download</b><span>Donta Wade GTME.pdf</span></a>
+      <a className="menu__all" href="#experience">Experience on this page</a>
+    </>
+  )
+}
 
 function SkillList() {
   return (
@@ -102,12 +112,15 @@ export default function Nav() {
       <nav className="nav__links" aria-label="Sections">
         <Menu label="Projects"><ProjectList /></Menu>
         <Menu label="Skills" className="menu--skills"><SkillList /></Menu>
+        <Menu label="Experience"><ResumeList /></Menu>
         {SECTIONS.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
       </nav>
       <Menu label="Menu" className="menu--mobile">
         <ProjectList />
         <div className="menu__group">Skills</div>
         <SkillList />
+        <div className="menu__group">Experience</div>
+        <ResumeList />
         <div className="menu__group">On this page</div>
         {SECTIONS.map(([h, t]) => <a key={h} className="menu__item menu__item--plain" href={h}><b>{t}</b></a>)}
       </Menu>

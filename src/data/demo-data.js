@@ -358,6 +358,8 @@ export const VIDEO = {
 
 // Recruiter summary near the top of the page. Titles, dates and bullets from Donta's revised resume (2026-12-04).
 export const EXPERIENCE = {
+  // Donta's revised resume (2026-12-04). The Experience card is a dropdown that links to it.
+  resume: '/donta-wade-resume.pdf',
   roles: [
     {
       title: 'Growth Security & Compliance Specialist (GTM)',
@@ -399,6 +401,7 @@ export const EXPERIENCE = {
       ],
     },
     {
+      resume: false,
       title: 'Independent creator',
       org: 'TikTok, Twitch, Instagram',
       when: 'Sep 2020 – present',

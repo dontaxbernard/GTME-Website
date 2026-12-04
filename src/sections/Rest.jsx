@@ -255,17 +255,21 @@ export function Experience() {
       <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
       <p className="lead">Open to {E.openTo}</p>
       <div className="grid g2">
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Experience</h3>
-          {E.roles.map((r) => (
-            <div className="xp" key={r.title}>
-              <div className="xp__head"><b>{r.title}{r.org && <> · {r.org}</>}</b><span className="muted small">{r.when}</span></div>
-              <p className="small muted" style={{ margin: 0 }}>{r.what}</p>
-              {r.points && <ul className="xp__points small">{r.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>}
-            </div>
-          ))}
-          {E.education && <div className="xp"><div className="xp__head"><b>Education</b></div><p className="small muted" style={{ margin: 0 }}>{E.education}</p></div>}
-        </div>
+        <details className="card resume-drop">
+          <summary>
+            <span><h3 style={{ margin: 0 }}>Experience</h3><span className="small muted">My resume, with every role, date and result</span></span>
+            <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+          </summary>
+          <ul className="resume-drop__roles small">
+            {E.roles.filter((r) => r.resume !== false).map((r) => (
+              <li key={r.title}><b>{r.title}</b> · {r.org}<span className="muted"> · {r.when}</span></li>
+            ))}
+          </ul>
+          <div className="btns">
+            <a className="btn btn--ink btn--sm" href={E.resume} target="_blank" rel="noopener">Open resume (PDF)</a>
+            <a className="btn btn--line btn--sm" href={E.resume} download="Donta Wade GTME.pdf">Download</a>
+          </div>
+        </details>
         <div className="card">
           <h3 style={{ marginTop: 0 }}>Core GTM skills</h3>
           <ul className="tags">{E.coreSkills.map((t) => <li key={t}>{t}</li>)}</ul>
