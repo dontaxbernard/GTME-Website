@@ -126,7 +126,7 @@ export default function Stage() {
           <div>
             <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
-            <h1>Outbound, run like <em>an experiment.</em></h1>
+            <h1>Outbound, run like an experiment.</h1>
           </div>
           <div className="hero-copy__right">
             <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>

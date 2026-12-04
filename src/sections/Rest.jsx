@@ -187,7 +187,7 @@ export function Summary() {
   return (
     <Section id="summary">
       <Eyebrow>In 2 minutes</Eyebrow>
-      <h2>The <em>short version.</em></h2>
+      <h2>The short version.</h2>
       <div className="grid g3">
         {SUMMARY.map((s) => (
           <a className="card summary-card" href={s.href} key={s.k}>
@@ -307,7 +307,7 @@ export function Skills() {
   return (
     <Section id="skills">
       <Eyebrow>Skills</Eyebrow>
-      <h2>Where my skills <em>come from.</em></h2>
+      <h2>Where my skills come from.</h2>
       <div className="grid g3">
         {SKILLS.map((s) => (
           <div className="card" id={`skills-${s.id}`} key={s.id}>
@@ -412,7 +412,7 @@ export function Projects() {
   return (
     <Section id="projects" style={{ borderTop: '1px solid var(--line)' }}>
       <Eyebrow>Other projects</Eyebrow>
-      <h2>Other tools <em>I’ve built.</em></h2>
+      <h2>Other tools I’ve built.</h2>
       <p className="lead">Tools I made for the people doing the selling, separate from the GTM Engine and GTM Stack.</p>
       <div className="projects">
         {PROJECTS.map((p) => (

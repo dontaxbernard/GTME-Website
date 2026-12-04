@@ -527,7 +527,7 @@ export function Accounts() {
   return (
     <Section id="accounts">
       <Eyebrow part="Ignition">GTM Stack · Bring your own accounts</Eyebrow>
-      <h2>Your accounts, your keys, <em>your limits.</em></h2>
+      <h2>Your accounts, your keys, your limits.</h2>
       <SoWhat id="accounts" />
       <p className="lead">Each business connects its own providers. Only a secret reference is saved, never the key. Every provider follows the same four steps, and nothing turns on until its test passes.</p>
       <div className="grid g4">
