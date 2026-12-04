@@ -28,13 +28,16 @@ export const PARTS = [
   { id: 'wheel', plain: 'a clean exit that keeps none of your data', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
 ]
 
+// Plain-language walk-through of the six steps. One made-up test is followed
+// from start to finish so a visitor can track the same example at each step.
+export const LIFECYCLE_EXAMPLE = 'Does a shorter first email get more good replies than the one we send today?'
 export const LIFECYCLE = [
-  { step: 'Plan', does: 'Name the hypothesis, arms, primary metric, sample size and end date.', prevents: 'Moving the goalposts.' },
-  { step: 'Seal', does: 'The plan gets a fingerprint (a hash) at launch, so it can’t be quietly changed once results arrive.', prevents: 'Rewriting the hypothesis after the fact.' },
-  { step: 'Launch', does: 'A person signs off before anything goes out.', prevents: 'Nothing sends without a yes.' },
-  { step: 'Import', does: 'Campaign numbers come straight from the sending tool’s own report, as aggregate counts per arm. Nobody types a number by hand.', prevents: 'Typos and wishful thinking.' },
-  { step: 'Conclude', does: 'Same Bayesian math every time, a confidence tier assigned, guardrails checked. Reading results before the planned end date is flagged as peeking.', prevents: 'Calling winners too early.' },
-  { step: 'Learn', does: 'The result is written down as a lesson.', prevents: 'Repeating what didn’t work.' },
+  { step: 'Plan', short: 'Write it down', title: 'Write the test down first', does: 'Before anything goes out, write down the question, the two versions being compared, how a win is scored, how many people get each version, and the day the test ends.', example: 'Version A is today’s email. Version B is a shorter one. A win means more positive replies.', prevents: 'Changing what counts as a win halfway through.' },
+  { step: 'Seal', short: 'Lock it', title: 'Lock the plan', does: 'When the test starts, the plan gets a digital fingerprint. If anyone edits the plan later, the fingerprint stops matching and the change shows up.', example: 'Someone tries to switch the goal from replies to opens after a slow week. The lock flags it.', prevents: 'Rewriting the question after seeing the answer.' },
+  { step: 'Launch', short: 'Get a yes', title: 'A person says yes', does: 'Nothing goes out until a real person checks the plan and approves it. Then the list is split, and each half gets one version.', example: 'A manager reads both emails, checks the list and approves. Half the list gets A, half gets B.', prevents: 'Emails reaching prospects by accident.' },
+  { step: 'Import', short: 'Pull results', title: 'Bring the results in automatically', does: 'Results come straight from the email tool’s own report, as one total per version. Nobody types a number in by hand.', example: 'The report shows how many people got A and B, and how many of each replied positively.', prevents: 'Typos and numbers rounded up in someone’s favor.' },
+  { step: 'Conclude', short: 'Score it', title: 'Score it the same way every time', does: 'On the end date, the same math scores every test and says how sure it is: 80%, 90% or 95%. It also checks warning signs like bounces and unsubscribes, and flags anyone who looked early.', example: 'B got more positive replies, and the math is sure enough to call it real, not luck.', prevents: 'Calling a winner after a lucky first few days.' },
+  { step: 'Learn', short: 'Save the lesson', title: 'Write down the lesson', does: 'The result is saved as a short lesson the whole team can find before planning the next test.', example: 'Lesson saved: for this audience, the shorter first email won.', prevents: 'Repeating tests that already failed.' },
 ]
 
 export const SIMULATOR = {
@@ -273,7 +276,7 @@ export const GLOSSARY = [
 const ENGINE_SCOPE = 'Built and validated in simulation'
 const STACK_SCOPE = 'Fictional 2,000-account sample'
 export const BUSINESS = {
-  lifecycle: { soWhat: 'Every test is planned before launch, so nobody can move the goalposts once results come in.', atCompany: 'A team would end each quarter with tests it can compare and trust, instead of a pile of hunches.', scope: ENGINE_SCOPE },
+  lifecycle: { soWhat: 'Every test is written down and locked before it starts, so nobody can change the rules after the results come in.', atCompany: 'A sales team would end each quarter with test results it can trust and compare, instead of a pile of hunches.', scope: ENGINE_SCOPE },
   simulator: { soWhat: 'Stops you scaling a campaign that was never actually winning.', atCompany: 'Budget and send volume would go only to arms that clear the confidence tier, not to an early lucky streak.', scope: ENGINE_SCOPE },
   guard: { soWhat: 'Catches the costly mistakes, like a wrong list or an unapproved send, before they reach a prospect.', atCompany: 'No campaign would launch and no prospect data would be saved without the right rule and a person’s yes.', scope: ENGINE_SCOPE },
   learning: { soWhat: 'What one team learns doesn’t leave when the person who ran the campaign does.', atCompany: 'A new hire would start from lessons that already held up across companies, not from zero.', scope: ENGINE_SCOPE },

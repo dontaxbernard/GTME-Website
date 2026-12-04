@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
-import { GUARD_ACTIONS, LEARNING, LIFECYCLE, RULES, SIMULATOR } from '../data/demo-data.js'
+import { GUARD_ACTIONS, LEARNING, LIFECYCLE, LIFECYCLE_EXAMPLE, RULES, SIMULATOR } from '../data/demo-data.js'
 import { analyze, betaPdf } from '../lib/stats.js'
+import { StepArt } from './StepArt.jsx'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat, signedPct } from './ui.jsx'
 
 export function Problem() {
@@ -31,8 +32,9 @@ export function Problem() {
 export function Lifecycle() {
   const [i, setI] = useState(0)
   const s = LIFECYCLE[i]
+  const last = LIFECYCLE.length - 1
   const onKey = (e) => {
-    if (e.key === 'ArrowRight') setI((v) => Math.min(LIFECYCLE.length - 1, v + 1))
+    if (e.key === 'ArrowRight') setI((v) => Math.min(last, v + 1))
     if (e.key === 'ArrowLeft') setI((v) => Math.max(0, v - 1))
   }
   return (
@@ -40,24 +42,41 @@ export function Lifecycle() {
       <Eyebrow part="ECU">How it works</Eyebrow>
       <h2>Six steps, the same for every test.</h2>
       <SoWhat id="lifecycle" />
-      <p className="lead">Click through the experiment lifecycle. Each step blocks one common way outbound tests go wrong.</p>
-      <div className="stepper" role="tablist" aria-label="Experiment lifecycle" onKeyDown={onKey}>
+      <p className="lead">Follow one made-up test through all six steps. Tap a step, or use Next.</p>
+      <div className="lc-example">
+        <span>Example test</span>
+        <strong>{LIFECYCLE_EXAMPLE}</strong>
+      </div>
+      <div className="stepper" role="tablist" aria-label="The six steps of every test" onKeyDown={onKey}>
         {LIFECYCLE.map((st, k) => (
-          <button key={st.step} role="tab" aria-selected={k === i} aria-controls="step-panel" tabIndex={k === i ? 0 : -1} onClick={() => setI(k)}>
+          <button key={st.step} role="tab" aria-selected={k === i} aria-controls="step-panel" tabIndex={k === i ? 0 : -1} onClick={() => setI(k)} className={k < i ? 'is-done' : ''}>
             <span className="num">0{k + 1}</span>
             <span className="name">{st.step}</span>
+            <span className="short">{st.short}</span>
             <span className="bar" />
           </button>
         ))}
       </div>
-      <div className="card step-card" id="step-panel" role="tabpanel">
-        <div>
-          <h3>{String(i + 1).padStart(2, '0')} · {s.step}</h3>
-          <p style={{ margin: 0 }}>{s.does}</p>
-        </div>
-        <div className="prevents">
-          <span>Prevents</span>
-          <strong style={{ fontWeight: 500 }}>{s.prevents}</strong>
+      <div className="card step-card" id="step-panel" role="tabpanel" aria-live="polite">
+        <div className="step-card__art"><StepArt index={i} /></div>
+        <div className="step-card__body">
+          <h3>{String(i + 1).padStart(2, '0')} · {s.step}: {s.title}</h3>
+          <p className="step-card__does">{s.does}</p>
+          <div className="step-card__example">
+            <span>In the example</span>
+            <p>{s.example}</p>
+          </div>
+          <div className="prevents">
+            <span>What this stops</span>
+            <strong style={{ fontWeight: 500 }}>{s.prevents}</strong>
+          </div>
+          <div className="step-card__nav">
+            <button type="button" className="btn btn--line" onClick={() => setI(i - 1)} disabled={i === 0}>← Back</button>
+            <span className="mono small muted">{i + 1} of {LIFECYCLE.length}</span>
+            {i < last
+              ? <button type="button" className="btn btn--ink" onClick={() => setI(i + 1)}>Next: {LIFECYCLE[i + 1].step} →</button>
+              : <button type="button" className="btn btn--line" onClick={() => setI(0)}>Start over</button>}
+          </div>
         </div>
       </div>
       <AtCompany id="lifecycle" />
