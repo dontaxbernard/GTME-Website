@@ -40,7 +40,7 @@ export function Lifecycle() {
   return (
     <Section id="lifecycle">
       <Eyebrow part="ECU">How it works</Eyebrow>
-      <h2>Six steps, the same for every test.</h2>
+      <h2>Six steps, the same for <em>every test.</em></h2>
       <SoWhat id="lifecycle" />
       <p className="lead">Follow one made-up test through all six steps. Tap a step, or use Next.</p>
       <div className="lc-example">
@@ -192,7 +192,7 @@ export function Simulator() {
   return (
     <Section id="simulator">
       <Eyebrow part="ECU">Demo 1 · A/B test simulator</Eyebrow>
-      <h2>Play the operator. Call a winner, or don’t.</h2>
+      <h2>Play the operator. Call a winner, <em>or don’t.</em></h2>
       <SoWhat id="simulator" />
       <p className="lead">This runs the engine’s method in your browser: a Beta(1,1) prior per arm, 40,000 seeded draws, and confidence tiers at 80%, 90% and 95%. The same inputs always give the same answer.</p>
       <div className="demo">
@@ -375,7 +375,7 @@ export function Learning() {
   return (
     <Section id="learning">
       <Eyebrow part="ERS">Demo 3 · Learning across companies</Eyebrow>
-      <h2>A lesson has to earn its place.</h2>
+      <h2>A lesson has to <em>earn its place.</em></h2>
       <SoWhat id="learning" />
       <p className="lead">Turn company results on and off and watch the lesson’s status change. Only anonymized codes and aggregate numbers travel between companies; company names never do.</p>
       <div className="learn">

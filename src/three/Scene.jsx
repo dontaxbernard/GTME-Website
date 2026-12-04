@@ -273,8 +273,8 @@ export default function Scene({ progressRef, active, lowPower, still, paused }) 
       }}
     >
       <PerformanceMonitor flipflops={3} onDecline={() => setTier((v) => Math.max(0, v - 1))} onFallback={() => setTier(0)} />
-      <color attach="background" args={['#1b1a18']} />
-      <fog attach="fog" args={['#1b1a18', 9, 22]} />
+      <color attach="background" args={['#22201d']} />
+      <fog attach="fog" args={['#22201d', 9, 22]} />
       <ambientLight intensity={0.12} />
       <spotLight position={[0, 6, 1.5]} angle={0.42} penumbra={1} intensity={32} castShadow={!lowPower} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0004} shadow-normalBias={0.02} color="#fff6ea" />
       <primitive object={keyTarget} />
