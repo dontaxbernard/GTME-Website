@@ -356,32 +356,46 @@ export const VIDEO = {
   footnote: 'All companies and emails in the video are fictional sample data.',
 }
 
-// Recruiter summary near the top of the page. Facts from Donta (project thread, 30 November 2026).
+// Recruiter summary near the top of the page. Titles, dates and bullets from Donta's revised resume (2026-12-04).
 export const EXPERIENCE = {
   roles: [
     {
       title: 'Growth Security & Compliance Specialist (GTM)',
       org: 'Vanta',
-      when: 'Past year · current',
-      what: 'Growth segment: fast-growing companies with 51 to 400 employees. I sell to some of the most guarded buyers in software: CISOs, CTOs and CIOs.',
-    },
-    {
-      title: 'Account Executive, government contracts',
-      org: 'Allied Nationwide Security',
-      when: 'Jun 2025 – Dec 2025',
-      what: 'Full-cycle sales to local, state and government agencies.',
+      when: 'Jan 2026 – present',
+      what: 'San Francisco, hybrid. Prospecting founders, CTOs and security leads at 51 to 400 person SaaS, HealthTech, HR Tech and FinTech companies.',
       points: [
-        'Closed $1.7M in new contracts with local, state and government agencies.',
-        'Protected $350K in at-risk revenue by tracking renewals and rate changes in Salesforce, keeping CRM records at 100% data integrity.',
+        'Built a research agent (Dust and Claude) with Braintrust evals on every output. It maps buyer personas and drafts personalized outreach, cutting account research from 10 minutes to 3. Six reps use it daily.',
+        'Sourced $280K+ qualified pipeline and $200K+ closed-won in my first 6 months, at 105% of quota.',
+        'Increased outbound to high-ACV accounts 42% with signal-based targeting in 6sense and Sales Navigator, using compliance, funding and hiring triggers. Shipped script generators, persona playbooks and cold-call frameworks adopted by 6 reps.',
       ],
     },
     {
-      title: 'Marketing Development Representative',
-      org: 'StandardAero',
-      when: 'Apr 2024 – Apr 2025',
-      what: 'Account-based campaigns for Tier 1 accounts.',
+      title: 'Account Executive (GTME)',
+      org: 'Allied Nationwide Security',
+      when: 'Jun 2025 – Dec 2025',
+      what: 'Van Nuys, CA.',
       points: [
-        'Lifted campaign engagement 37% across 55 Tier 1 ICP accounts by building targeted account lists with Clay and Apollo enrichment and segmentation.',
+        'Built a Salesforce account-health and renewal-tracking system that flagged upcoming rate changes and contract lapses, protecting $350K in at-risk revenue.',
+        'Owned Salesforce as the system of record, designing the fields and hygiene process that held data at 100% integrity. Closed $1.7M in new contracts in six months.',
+      ],
+    },
+    {
+      title: 'GTM Engineer Intern',
+      org: 'StandardAero',
+      when: 'Apr 2024 – Apr 2025 · part-time',
+      what: 'Van Nuys, CA.',
+      points: [
+        'Built a Clay and Apollo enrichment and segmentation pipeline for 55 Tier 1 ICP accounts, feeding a multichannel campaign that lifted engagement 37%. Reported results by channel, segment and message and shifted effort to the winning plays.',
+      ],
+    },
+    {
+      title: 'Growth Operations Intern',
+      org: 'International Emmy Awards',
+      when: 'May 2024 – Nov 2024 · part-time',
+      what: 'Los Angeles, hybrid.',
+      points: [
+        'Cleaned and analyzed audience data into campaign performance reports, and ran market research that informed the marketing team\u2019s campaign decisions.',
       ],
     },
     {
@@ -429,11 +443,11 @@ export const SKILLS = [
   },
   {
     id: 'bizdev',
-    area: 'Business and marketing development',
+    area: 'Enrichment and campaign operations',
     org: 'StandardAero',
-    role: 'BDR · marketing development',
-    summary: 'I worked as a business development rep and on marketing development, finding and opening conversations with new accounts.',
-    points: ['Business development and prospecting', 'Marketing development'],
+    role: 'GTM Engineer Intern',
+    summary: 'I built a Clay and Apollo enrichment and segmentation pipeline for Tier 1 ICP accounts, then reported campaign results by channel, segment and message so effort moved to the plays that worked.',
+    points: ['Clay and Apollo enrichment', 'Account segmentation', 'Reporting by channel, segment and message'],
   },
 ]
 
@@ -443,7 +457,7 @@ export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. It\u2019s ready to run the same way on your data.'
 
 export const SUMMARY = [
-  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta, selling security and compliance automation to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
+  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline at 105% of quota in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
   { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack grades CRM data and routes signals and inbound leads.', href: '#lifecycle', link: 'How it works' },
   { k: 'Proof', t: 'Tested, guarded, measured', d: '1,170 automated tests, 100% line and branch coverage, and 14 guard rules that block anything unclear.', href: '#results', link: 'Results' },
   { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },
