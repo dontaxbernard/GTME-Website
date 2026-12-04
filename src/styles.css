@@ -663,3 +663,33 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .resume-drop__roles { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 8px; }
 .resume-drop__roles li { padding-top: 8px; border-top: 1px solid var(--line); }
 .resume-drop__roles li:first-child { border-top: 0; padding-top: 0; }
+
+/* GTM Stack: each module folds into "How data moves" (one open at a time). */
+.arch .node.is-open rect { stroke: var(--accent); fill: var(--accent-soft); }
+.folds { border-top: 1px solid var(--line); }
+.fold + .fold { border-top: 1px solid var(--line); }
+.fold { scroll-margin-top: 72px; }
+.fold__h { margin: 0; font: inherit; }
+.fold__btn { width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; padding: 16px 20px; background: none; border: 0; color: var(--text); text-align: left; cursor: pointer; transition: background .2s; }
+.fold__btn:hover { background: var(--surface-2); }
+.fold.is-open .fold__btn { background: var(--surface-2); }
+.fold__n { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; border: 1px solid var(--line-strong); }
+.fold.is-open .fold__n { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.fold__main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fold__name { font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.fold__does { font-size: 13.5px; color: var(--text-2); line-height: 1.45; }
+.fold__out { font-size: 13px; color: var(--text-2); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.fold__out i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 4px; width: 18px; height: 18px; display: inline-grid; place-items: center; }
+.fold__chev { width: 10px; height: 10px; border-right: 1.5px solid var(--text-2); border-bottom: 1.5px solid var(--text-2); transform: rotate(45deg) translateY(-3px); transition: transform .2s; }
+.fold.is-open .fold__chev { transform: rotate(-135deg) translate(-2px, -1px); }
+.fold__panel { padding: 8px 20px 24px; background: var(--surface-2); animation: fold-in .25s ease-out; }
+.fold__part { margin-bottom: 4px; }
+.fold__panel .demo { background: var(--surface); }
+@keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fold__panel { animation: none; } }
+@media (max-width: 700px) {
+  .arch-list { padding-bottom: 14px; }
+  .fold__btn { grid-template-columns: auto 1fr auto; gap: 12px; padding: 14px 16px; }
+  .fold__out { display: none; }
+  .fold__panel { padding: 6px 12px 18px; }
+}

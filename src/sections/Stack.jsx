@@ -7,22 +7,67 @@ import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 const SAMPLE = 'Sample data'
 const mod = (n) => STACK_MODULES.find((m) => m.n === n)
 
-function ModuleHead({ n }) {
-  const m = mod(n)
-  return (
-    <>
-      <Eyebrow part={m.part}>GTM Stack · Module {m.n}</Eyebrow>
-      <h2>{m.name}</h2>
-      <SoWhat id={m.anchor} />
-      <p className="lead">{m.does}</p>
-    </>
-  )
-}
 function Result({ n }) {
   return <div className="result-line">Result on a fictional 2,000-account sample: {mod(n).result}</div>
 }
 
+const DEMOS = { 1: DataQuality, 2: Signals, 3: Reliability, 4: Copilot, 5: Inbound }
+const OUT = ['merges', 'leads', 'events', 'briefs', 'routing']
+const short = (m) => m.name.split(' with')[0].split(' and')[0]
+
+// One module, folded: the header is always visible (name, what it does, the
+// headline result); the demo opens below it. Only one is open at a time.
+function ModuleFold({ m, open, onToggle }) {
+  const Demo = DEMOS[m.n]
+  return (
+    <div className={`fold ${open ? 'is-open' : ''}`} id={m.anchor}>
+      <h3 className="fold__h">
+        <button type="button" className="fold__btn" aria-expanded={open} aria-controls={`${m.anchor}-panel`} onClick={onToggle}>
+          <span className="fold__n mono">{m.n}</span>
+          <span className="fold__main">
+            <span className="fold__name">{m.name}</span>
+            <span className="fold__does">{m.does}</span>
+          </span>
+          <span className="fold__out"><i>G</i> {OUT[m.n - 1]}</span>
+          <span className="fold__chev" aria-hidden="true" />
+        </button>
+      </h3>
+      {open && (
+        <div className="fold__panel" id={`${m.anchor}-panel`} role="region" aria-label={m.name}>
+          <div className="fold__part"><Eyebrow part={m.part}>GTM Stack · Module {m.n}</Eyebrow></div>
+          <Demo />
+        </div>
+      )}
+    </div>
+  )
+}
+
 export function StackIntro() {
+  const [open, setOpen] = useState(null)
+  const openAndShow = (n) => {
+    setOpen(n)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(mod(n).anchor)
+      if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+    })
+  }
+  // Links from elsewhere on the page (the car tour's "Open the demo") still
+  // point at #stack-data and friends: open that fold when one is followed.
+  useEffect(() => {
+    const byAnchor = (h) => STACK_MODULES.find((m) => `#${m.anchor}` === h)
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#stack-"]')
+      const m = a && byAnchor(a.getAttribute('href'))
+      if (!m) return
+      e.preventDefault()
+      history.replaceState(null, '', `#${m.anchor}`)
+      openAndShow(m.n)
+    }
+    document.addEventListener('click', onClick)
+    const first = byAnchor(location.hash)
+    if (first) setTimeout(() => openAndShow(first.n), 300)
+    return () => document.removeEventListener('click', onClick)
+  }, []) // eslint-disable-line
   const nodes = [
     { x: 20, y: 70, w: 150, label: 'Your CRM', sub: 'HubSpot or Salesforce' },
     { x: 205, y: 70, w: 150, label: 'Read-only connector', sub: 'reads only, no writes' },
@@ -39,7 +84,7 @@ export function StackIntro() {
         and anything unknown is refused.
       </p>
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-        <div className="demo__bar"><span className="demo__title">How data moves</span><span className="small muted">Click a module to open its demo</span></div>
+        <div className="demo__bar"><span className="demo__title">How data moves</span><span className="small muted">Open a module below to try its demo</span></div>
         <div className="arch-wrap" style={{ padding: 16, overflowX: 'auto' }}>
           <svg className="arch" viewBox="0 0 900 250" style={{ minWidth: 640 }} role="img" aria-label="CRM to read-only connector to warehouse to five modules">
             <defs>
@@ -58,16 +103,16 @@ export function StackIntro() {
             {mods.map((m) => (
               <g key={m.n}>
                 <path d={`M540 102 C 565 102, 565 ${m.y + 19}, ${m.x} ${m.y + 19}`} fill="none" stroke="var(--line-strong)" markerEnd="url(#ar)" />
-                <a href={`#${m.anchor}`} className="node" aria-label={`Module ${m.n}: ${m.name}`}>
+                <a href={`#${m.anchor}`} className={`node ${open === m.n ? 'is-open' : ''}`} aria-label={`Module ${m.n}: ${m.name}`}>
                   <rect x={m.x} y={m.y} width="200" height="38" rx="9" fill="var(--surface-2)" stroke="var(--line-strong)" />
-                  <text x={m.x + 12} y={m.y + 24} fontSize="12.5" fill="var(--text)">{m.n}. {m.name.split(' with')[0].split(' and')[0]}</text>
+                  <text x={m.x + 12} y={m.y + 24} fontSize="12.5" fill="var(--text)">{m.n}. {short(m)}</text>
                 </a>
                 <g>
                   <path d={`M790 ${m.y + 19}H830`} stroke="var(--line-strong)" markerEnd="url(#ar)" />
                   <rect x="806" y={m.y + 11} width="16" height="16" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" />
                   <text x="814" y={m.y + 23} textAnchor="middle" fontSize="10" fill="var(--accent)" fontFamily="var(--mono)">G</text>
                 </g>
-                <text x="840" y={m.y + 23} fontSize="11.5" fill="var(--text-2)">{['merges', 'leads', 'events', 'briefs', 'routing'][m.n - 1]}</text>
+                <text x="840" y={m.y + 23} fontSize="11.5" fill="var(--text-2)">{OUT[m.n - 1]}</text>
               </g>
             ))}
             <text x="20" y="236" fontSize="11.5" fill="var(--text-2)">G = the guard on every arrow that leaves the stack. Writes wait for a person’s yes.</text>
@@ -80,22 +125,19 @@ export function StackIntro() {
               <li key={n.label}><b>{n.label}</b><span>{n.sub}</span></li>
             ))}
           </ol>
-          <ol className="arch-list__mods">
-            {mods.map((m) => (
-              <li key={m.n}>
-                <a href={`#${m.anchor}`}>{m.n}. {m.name.split(' with')[0].split(' and')[0]}</a>
-                <span className="arch-list__out"><i>G</i> {['merges', 'leads', 'events', 'briefs', 'routing'][m.n - 1]}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="small muted">G = the guard on every arrow that leaves the stack. Writes wait for a person’s yes.</p>
+          <p className="small muted" style={{ margin: 0 }}>G = the guard on every arrow that leaves the stack. Writes wait for a person’s yes.</p>
+        </div>
+        <div className="folds">
+          {STACK_MODULES.map((m) => (
+            <ModuleFold key={m.n} m={m} open={open === m.n} onToggle={() => setOpen(open === m.n ? null : m.n)} />
+          ))}
         </div>
       </div>
     </Section>
   )
 }
 
-export function DataQuality() {
+function DataQuality() {
   const [crm, setCrm] = useState(null)
   const [prog, setProg] = useState(0)
   const [blocked, setBlocked] = useState(false)
@@ -116,8 +158,8 @@ export function DataQuality() {
   // Each approved sample pair moves the rate one fifth of the way toward 1.3%.
   const rate = SCORECARD.duplicates - (SCORECARD.duplicates - SCORECARD.duplicatesAfter) * (approved / DUPLICATE_PAIRS.length)
   return (
-    <Section id="stack-data">
-      <ModuleHead n={1} />
+    <>
+      <SoWhat id="stack-data" />
       <div className="grid g2">
         <div className="demo">
           <div className="demo__bar"><span className="demo__title">CRM scorecard</span><SimBadge label={SAMPLE} /></div>
@@ -172,11 +214,11 @@ export function DataQuality() {
       </div>
       <Result n={1} />
       <AtCompany id="stack-data" />
-    </Section>
+    </>
   )
 }
 
-export function Signals() {
+function Signals() {
   const [sel, setSel] = useState(SIGNALS[0].id)
   const [stage, setStage] = useState(99)
   const s = SIGNALS.find((x) => x.id === sel)
@@ -204,8 +246,8 @@ export function Signals() {
     return () => clearInterval(id)
   }, [sel]) // eslint-disable-line
   return (
-    <Section id="stack-signals">
-      <ModuleHead n={2} />
+    <>
+      <SoWhat id="stack-signals" />
       <div className="demo">
         <div className="demo__bar">
           <div className="seg" role="group" aria-label="Pick a signal">
@@ -260,11 +302,11 @@ export function Signals() {
       </div>
       <Result n={2} />
       <AtCompany id="stack-signals" />
-    </Section>
+    </>
   )
 }
 
-export function Reliability() {
+function Reliability() {
   const [sw, setSw] = useState({ e503: true, dup: true, forged: true })
   const [run, setRun] = useState(false)
   const [dlq, setDlq] = useState(false)
@@ -272,8 +314,8 @@ export function Reliability() {
   const w = RELIABILITY.without
   const before = { lost: sw.e503 ? w.lost : 0, doubled: sw.dup ? w.doubled : 0, forged: sw.forged ? w.forged : 0 }
   return (
-    <Section id="stack-reliability">
-      <ModuleHead n={3} />
+    <>
+      <SoWhat id="stack-reliability" />
       <div className="demo">
         <div className="demo__bar">
           <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
@@ -321,17 +363,17 @@ export function Reliability() {
       </div>
       <Result n={3} />
       <AtCompany id="stack-reliability" />
-    </Section>
+    </>
   )
 }
 
-export function Copilot() {
+function Copilot() {
   const [sel, setSel] = useState(COPILOT.requests[0].id)
   const [cite, setCite] = useState(null)
   const r = COPILOT.requests.find((x) => x.id === sel)
   return (
-    <Section id="stack-copilot">
-      <ModuleHead n={4} />
+    <>
+      <SoWhat id="stack-copilot" />
       <div className="grid split-a">
         <div className="demo">
           <div className="demo__bar">
@@ -384,11 +426,11 @@ export function Copilot() {
       </div>
       <Result n={4} />
       <AtCompany id="stack-copilot" />
-    </Section>
+    </>
   )
 }
 
-export function Inbound() {
+function Inbound() {
   const [outage, setOutage] = useState(false)
   const [t, setT] = useState(null)
   const [approved, setApproved] = useState(false)
@@ -411,8 +453,8 @@ export function Inbound() {
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
   const done = t !== null && t >= 4.4
   return (
-    <Section id="stack-inbound">
-      <ModuleHead n={5} />
+    <>
+      <SoWhat id="stack-inbound" />
       <div className="grid split-b">
         <form className="demo" onSubmit={submit}>
           <div className="demo__bar"><span className="demo__title">Demo request form</span><SimBadge label={SAMPLE} /></div>
@@ -470,7 +512,7 @@ export function Inbound() {
       </div>
       <Result n={5} />
       <AtCompany id="stack-inbound" />
-    </Section>
+    </>
   )
 }
 

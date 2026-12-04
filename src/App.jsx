@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import Nav from './sections/Nav.jsx'
 import Stage from './sections/Stage.jsx'
 import { Guard, Learning, Lifecycle, Problem, Simulator } from './sections/Engine.jsx'
-import { Accounts, Copilot, DataQuality, Inbound, Reliability, Signals, StackIntro } from './sections/Stack.jsx'
+import { Accounts, StackIntro } from './sections/Stack.jsx'
 import { About, Boundaries, Debugging, Deliverability, Experience, Summary, Compliance, Exit, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
 
 export default function App() {
@@ -33,11 +33,6 @@ export default function App() {
         <Guard />
         <Learning />
         <StackIntro />
-        <DataQuality />
-        <Signals />
-        <Reliability />
-        <Copilot />
-        <Inbound />
         <Accounts />
         <Boundaries />
         <Compliance />
