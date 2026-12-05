@@ -371,7 +371,7 @@ export const EXPERIENCE = {
       what: 'San Francisco, hybrid. Prospecting founders, CTOs and security leads at 51 to 400 person SaaS, HealthTech, HR Tech and FinTech companies.',
       points: [
         'Built a research agent (Dust and Claude) with Braintrust evals on every output. It maps buyer personas and drafts personalized outreach, cutting account research from 10 minutes to 3. Six reps use it daily.',
-        'Sourced $280K+ qualified pipeline and $200K+ closed-won in my first 6 months, at 105% of quota.',
+        'Sourced $280K+ qualified pipeline and $200K+ closed-won in my first 6 months.',
         'Increased outbound to high-ACV accounts 42% with signal-based targeting in 6sense and Sales Navigator, using compliance, funding and hiring triggers. Shipped script generators, persona playbooks and cold-call frameworks adopted by 6 reps.',
       ],
     },
@@ -463,7 +463,7 @@ export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. It\u2019s ready to run the same way on your data.'
 
 export const SUMMARY = [
-  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline at 105% of quota in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
+  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
   { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack grades CRM data and routes signals and inbound leads.', href: '#lifecycle', link: 'How it works' },
   { k: 'Proof', t: 'Tested, guarded, measured', d: '1,170 automated tests, 100% line and branch coverage, and 14 guard rules that block anything unclear.', href: '#results', link: 'Results' },
   { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },
