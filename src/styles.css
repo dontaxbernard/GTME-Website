@@ -672,6 +672,9 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .resume-drop__roles { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 8px; }
 .resume-drop__roles li { padding-top: 8px; border-top: 1px solid var(--line); }
 .resume-drop__roles li:first-child { border-top: 0; padding-top: 0; }
+.skills-drop { margin-top: 18px; }
+.skills-drop h3 { font-size: 16px; margin: 18px 0 8px; }
+.skills-drop h3:first-child { margin-top: 0; }
 
 /* GTM Stack: each module folds into "How data moves" (one open at a time). */
 .arch .node.is-open rect { stroke: var(--accent); fill: var(--accent-soft); }

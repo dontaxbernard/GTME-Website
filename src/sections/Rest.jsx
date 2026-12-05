@@ -270,17 +270,23 @@ export function Experience() {
             <a className="btn btn--line btn--sm" href={E.resume} download="Donta Wade GTME.pdf">Download</a>
           </div>
         </details>
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Core GTM skills</h3>
-          <ul className="tags">{E.coreSkills.map((t) => <li key={t}>{t}</li>)}</ul>
-          <h3>Tools I sell with every day</h3>
-          <ul className="tags">{E.sellingStack.map((t) => <li key={t}>{t}</li>)}</ul>
-          <h3>What I build with</h3>
-          <ul className="tags">{E.buildStack.map((t) => <li key={t}>{t}</li>)}</ul>
-          <h3>Paid accounts I stress-test on</h3>
-          <ul className="tags">{E.paidAccounts.map((t) => <li key={t}>{t}</li>)}</ul>
-          <p className="small muted" style={{ margin: 0 }}>I pay for these myself to test my systems against real tools and real limits.</p>
-        </div>
+        <details className="card resume-drop">
+          <summary>
+            <span><h3 style={{ margin: 0 }}>Skills and tools</h3><span className="small muted">My GTM skills, selling stack and build tools</span></span>
+            <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+          </summary>
+          <div className="skills-drop">
+            <h3>Core GTM skills</h3>
+            <ul className="tags">{E.coreSkills.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3>Tools I sell with every day</h3>
+            <ul className="tags">{E.sellingStack.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3>What I build with</h3>
+            <ul className="tags">{E.buildStack.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3>Paid accounts I stress-test on</h3>
+            <ul className="tags">{E.paidAccounts.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="small muted" style={{ margin: 0 }}>I pay for these myself to test my systems against real tools and real limits.</p>
+          </div>
+        </details>
       </div>
       <div className="grid g3" style={{ marginTop: 16 }}>
         {E.work.map((w) => (
