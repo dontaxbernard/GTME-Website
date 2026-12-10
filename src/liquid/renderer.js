@@ -14,7 +14,7 @@ import { createPipeline, DEFAULT_PALETTE } from './liquid-pipeline.ts'
 
 const MAX_DPR = 2
 const LIGHT_HEIGHT = 380
-const DROP = 22
+const DROP = 34
 const DROP_LINGER = 2.5
 const TAP_LINGER = 0.9
 
@@ -58,7 +58,7 @@ export function readPalette(root = document.documentElement) {
     ink: [...line, dark ? 0.22 : 0.3],
     // What the glass adds on top of the page so its middle reads as the card surface.
     fill: surfaceColor.map((c, i) => Math.max(0, c - base[i] * 0.98)),
-    edge: [...line, dark ? 0.55 : 0.75],
+    edge: [...line, dark ? 0.6 : 1],
   }
 }
 
@@ -213,7 +213,7 @@ export function createRenderer({ canvas, container, cards }) {
     }
     gpu = nextGpu
     output = surface(gpu, canvas, { dpr: [1, MAX_DPR] })
-    dynamics = createDynamics({ smoothness: 1, reducedMotion })
+    dynamics = createDynamics({ smoothness: 1.5, reducedMotion })
     pipeline = createPipeline(gpu, output.size, output.dpr)
     pipeline.setPalette(readPalette())
     await pipeline.prewarm(output)
