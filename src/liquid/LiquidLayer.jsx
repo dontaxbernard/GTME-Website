@@ -1,6 +1,6 @@
 // Liquid glass under every text box (.card) in the page's main content. One
-// canvas, kept over the visible part of <main>, draws only the boxes on
-// screen. Boxes keep their normal look until the glass is ready; browsers
+// canvas, held over the viewport by CSS position: sticky (so it never leaves
+// <main> and never needs moving from script), draws only the boxes on screen. Boxes keep their normal look until the glass is ready; browsers
 // without WebGPU, or where setup fails, keep the plain boxes. The GPU code is
 // loaded only when the browser can use it.
 
@@ -28,15 +28,6 @@ export function LiquidLayer() {
       setFailed(true)
     }
 
-    // Keep the canvas over the viewport, but never past <main>'s edges, so it
-    // can't cover the car stage above or the footer below.
-    const place = () => {
-      const box = main.getBoundingClientRect()
-      const vh = window.innerHeight
-      const top = Math.max(0, Math.min(-box.top, box.height - vh))
-      canvas.style.transform = `translate3d(0, ${Math.round(top)}px, 0)`
-    }
-    place()
 
     import('./renderer.js')
       .then(({ createRenderer }) => {
@@ -45,7 +36,6 @@ export function LiquidLayer() {
           canvas,
           container: main,
           cards: () => Array.from(main.querySelectorAll('.card')).filter(isTopCard),
-          place,
         })
         renderer.onFail = fail
         return Promise.resolve(renderer.ready).then(() => {
