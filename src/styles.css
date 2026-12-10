@@ -685,6 +685,8 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .fold__btn { width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; padding: 16px 20px; background: none; border: 0; color: var(--text); text-align: left; cursor: pointer; transition: background .2s; }
 .fold__btn:hover { background: var(--surface-2); }
 .fold.is-open .fold__btn { background: var(--surface-2); }
+.fold__btn--static { cursor: default; }
+.fold__btn--static:hover { background: none; }
 .fold__n { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; border: 1px solid var(--line-strong); }
 .fold.is-open .fold__n { border-color: var(--accent); color: var(--accent-ink); background: var(--accent-soft); }
 .fold__main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }

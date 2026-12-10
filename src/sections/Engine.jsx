@@ -260,7 +260,7 @@ export function Simulator() {
             </div>
             <Curves post={res.post} keys={keys} />
             <p className="small muted" style={{ margin: 0 }}>
-              Guardrail limits here are example settings (bounce {pct(SIMULATOR.guardrails.bounce, 1)}, spam {pct(SIMULATOR.guardrails.spam, 1)}, unsubscribe {pct(SIMULATOR.guardrails.unsub, 1)}). The real engine tunes them per company, and needs at least 100 delivered per arm before an alarm can stop a test; severe spikes stop a test at any size.
+              Guardrail limits here are example settings (bounce {pct(SIMULATOR.guardrails.bounce, 1)}, spam {pct(SIMULATOR.guardrails.spam, 1)}, unsubscribe {pct(SIMULATOR.guardrails.unsub, 1)}); the engine’s defaults are 3%, 0.1% and 1%. The real engine tunes them per company, and needs at least 100 delivered per arm before an alarm can stop a test; severe spikes stop a test at any size.
             </p>
           </div>
         </div>
@@ -282,7 +282,7 @@ export function Guard() {
       <Eyebrow part="Rev limiter">Demo 2 · Guard explorer</Eyebrow>
       <h2>Try to get an unsafe action past the guard.</h2>
       <SoWhat id="guard" />
-      <p className="lead">Every action is checked against 14 rules before it runs. Rules run in order and the first deny wins. The guard fails closed: if anything looks wrong, the action is blocked.</p>
+      <p className="lead">Every action is checked against 14 rules before it runs, plus a catch-all that blocks the action if the guard itself errors or the input is malformed. Rules run in order and the first deny wins. The guard fails closed: if anything looks wrong, the action is blocked.</p>
       <div className="demo">
         <div className="demo__bar">
           <div className="seg" role="group" aria-label="Session mode">

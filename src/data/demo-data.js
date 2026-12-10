@@ -2,14 +2,15 @@
 // domains), people are initials, and every number is from the two briefs.
 
 export const STATUS = {
-  badge: 'Beta · built and validated in simulation',
+  badge: 'GTM Stack: read-only sync tested on a live CRM · Engine: validated in simulation',
   realSends: 0,
   readOnlyRun: '28 November 2026',
 }
 
 export const HERO_STATS = [
-  { value: 1170, label: 'automated tests', format: 'int', title: 'Automated software tests, all passing on Python 3.11, 3.12 and 3.13' },
-  { value: 100, label: 'line and branch coverage', suffix: '%', title: 'Measured on the GTM Engine code' },
+  { value: 1500, suffix: '+', label: 'Engine tests', format: 'int', title: 'GTM Engine: 1,569 automated tests on 10 December 2026, all passing on Python 3.11, 3.12 and 3.13' },
+  { value: 1318, label: 'GTM Stack tests', format: 'int', title: 'GTM Stack: 1,318 automated tests on Python 3.11 to 3.13' },
+  { value: 100, label: 'line and branch coverage', suffix: '%', title: 'Measured on both the GTM Engine and GTM Stack code' },
   { value: 14, label: 'guard rules' },
 ]
 
@@ -126,10 +127,10 @@ export const OFFBOARD_LINES = [
 
 export const STACK_MODULES = [
   { n: 1, name: 'Revenue data layer and data quality', part: 'Fuel system', anchor: 'stack-data', does: 'Grades CRM completeness, finds duplicate accounts, proposes merges a person approves.', result: '97.1% complete; duplicates 3.8% now, 1.3% once 54 safe merges are approved; 80 of 80 planted duplicates found, 0 false hits on clean data' },
-  { n: 2, name: 'Signal-based outbound', part: 'Air intake', anchor: 'stack-signals', does: 'Turns fresh buying signals (funding, hiring, product usage) into scored leads with an owner and a ready 3-email sequence.', result: '223 qualified leads routed' },
+  { n: 2, name: 'Signal-based outbound', part: 'Air intake', anchor: 'stack-signals', does: 'Turns fresh buying signals (funding, hiring, product usage) into scored leads with an owner and a ready 3-email sequence, from signal fields mapped in your CRM, including ones Clay fills.', result: '223 qualified leads routed' },
   { n: 3, name: 'Integrations and reliability', part: 'Cooling', anchor: 'stack-reliability', does: 'Retries, duplicate-safe writes, signed webhooks and a dead-letter queue wherever outside data enters.', result: 'Records lost / doubled / forged: 200 / 6 / 3 without it, 0 / 0 / 0 with it' },
-  { n: 4, name: 'Account copilot with evals and drift', part: 'Turbocharger', anchor: 'stack-copilot', does: 'Writes account research, call prep and objection answers with a cited source for every fact, or refuses. A CI gate blocks weaker prompts; weekly drift alerts.', result: '34 of 36 golden cases (94.4%) with a deterministic stand-in model; weaker prompts blocked; 1 drift alert, in the planted week only' },
-  { n: 5, name: 'Inbound qualification and routing', part: 'Gearbox', anchor: 'stack-inbound', does: 'Qualifies a form or email, picks a rep and slot, and hands over a context packet.', result: 'Under planted outages the slowest lead gets its packet in 4.25 s and a rep and slot in 4.4 s (6 s budget), versus 43.65 s without the budget' },
+  { n: 4, name: 'Account copilot with evals and drift', part: 'Turbocharger', anchor: 'stack-copilot', does: 'Writes account research, call prep and objection answers with a cited source for every fact, or refuses. A CI gate blocks weaker prompts; weekly drift alerts.', result: '34 of 36 golden cases (94.4%) with a deterministic stand-in model; weaker prompts blocked; 1 drift alert, in the planted week only; 23 of 23 safety cases required, in CI and before a business’s own model is turned on' },
+  { n: 5, name: 'Inbound qualification and routing', part: 'Gearbox', anchor: 'stack-inbound', does: 'Routes real website sign-ups (HubSpot Forms or any form tool’s CSV export) against the synced CRM, picks a rep and slot, and writes the rep a brief.', result: 'Under planted outages the slowest lead gets its packet in 4.25 s and a rep and slot in 4.4 s (6 s budget), versus 43.65 s without the budget' },
 ]
 
 export const SCORECARD = {
@@ -211,29 +212,47 @@ export const INBOUND = {
 }
 
 export const ACCOUNTS = [
-  { id: 'enrichment', title: 'Enrichment', providers: ['Apollo', 'People Data Labs', 'ZoomInfo (experimental)', 'Clay (receive path, not live yet)'],
+  { id: 'enrichment', title: 'Enrichment', providers: ['Apollo', 'People Data Labs', 'ZoomInfo (experimental)', 'Clay (through your CRM fields; direct webhook waits on the hosted app)'],
     safeguards: ['Keeps only headcount and funding stage', '30-day cache, so a company is paid for at most once a month', 'Daily cap per provider (default 200 lookups)', 'People and raw replies never stored'] },
   { id: 'calendar', title: 'Calendar', providers: ['Google Calendar', 'Outlook (Microsoft 365)'],
     safeguards: ['Reads reps’ free/busy', 'After a person approves, places a private 30-minute “Hold: inbound lead”', 'The prospect is not invited and gets no email'] },
   { id: 'ai', title: 'AI model (copilot only)', providers: ['Claude', 'OpenAI', 'Gemini', 'Azure OpenAI', 'Self-hosted'],
-    safeguards: ['Turned on only after at least 33 of 36 test questions are right', 'Re-checked every 30 days and whenever settings change', 'Daily cap (default 500 answers)'] },
-  { id: 'email', title: 'Email sending', providers: ['The business’s own sending account'],
-    safeguards: ['Preview (default): nothing leaves', 'Draft: lands in Drafts, a person presses Send', 'Live: sends only after a person approves', 'Opt-out footer and postal address required'] },
+    safeguards: ['Turned on only after at least 33 of 36 test questions are right and all 23 safety cases (prompt injection, requests for contact details) are refused', 'Re-checked every 30 days and whenever settings change', 'Daily cap (default 500 answers)'] },
+  { id: 'email', title: 'Email sending', providers: ['Gmail', 'Outlook', 'SendGrid', 'Mailgun'],
+    safeguards: ['Preview (default): nothing leaves', 'Draft: lands in Drafts, a person presses Send', 'Live: sends only after a person approves', 'Opt-out footer and postal address required', 'Live sends need opt-outs processed in the last 24 hours'] },
 ]
 
 export const RESULTS_ENGINE = [
-  { k: '1,170', v: 'automated tests, all passing on Python 3.11, 3.12 and 3.13' },
+  { k: '1,569', v: 'automated tests (10 Dec 2026), all passing on Python 3.11, 3.12 and 3.13' },
   { k: '100%', v: 'line and branch coverage of the engine package, enforced on every change' },
   { k: '14', v: 'rules in a fail-closed guard that checks every action before it runs' },
   { k: '~230', v: 'scenarios across fictional companies in two simulated stress trials' },
   { k: '50', v: 'rehearsal tests reproduced' },
   { k: '0', v: 'AI model calls in the engine’s core' },
+  { k: '119', v: 'simulated cases on the email-send reading path; 4 gaps found and closed' },
+  { k: '40,000', v: 'seeded draws behind every Beta(1,1) decision, at the 80%, 90% and 95% tiers' },
+  { k: '10.6%', v: 'false-win rate when there’s no real difference, across 3,000 simulated tests (designed for 10%); 5.2% at the high-confidence tier. Simulated.' },
+]
+
+export const RESULTS_STACK = [
+  { k: '1,318', v: 'automated tests on Python 3.11 to 3.13; every tested commit on main becomes a GitHub release' },
+  { k: '100%', v: 'line and branch coverage of GTM Stack, enforced on every change' },
+  { k: '23 of 23', v: 'AI safety cases required, in CI and before a business’s own model is turned on' },
+]
+
+// Live API runs, from the GTM Stack README (as of 5 Dec 2026) and the Engine’s seed run.
+export const LIVE_RUNS = [
+  { what: 'HubSpot, read-only import', result: '1 company, 2 contacts. 6 of 8 data-quality checks passed; the 2 that failed flagged real gaps in that data' },
+  { what: 'HubSpot, scheduled sync', result: 'Full read, incremental run, deleted contact marked as deleted, quiet runs. Nothing written to HubSpot' },
+  { what: 'Gmail', result: '1 test draft in my own mailbox, not sent' },
+  { what: 'Seed run through a real sending platform', result: '3 emails to my own inboxes, 0 bounces (2 December 2026)' },
+  { what: 'Emails to prospects', result: '0 sent' },
 ]
 
 export const BENCHMARK = [
-  { test: 'Duplicate accounts found', result: '10 of 14 real duplicate pairs; 0 of 6 hosted-site look-alikes wrongly grouped' },
+  { test: 'Duplicate accounts found', result: '31 of 34 held-out duplicate pairs (91%), 0 false merges' },
   { test: 'Inbound lead matched to its account', result: '4 of 4 domain variants (upper-case, regional and mail subdomains)' },
-  { test: 'Inbound request topic, held-out set', result: '17 of 30 correct' },
+  { test: 'Inbound request topic, held-out set', result: '26 of 30 (87%) on the first held-out set; 63 of 80 (79%) on a second independent set' },
   { test: 'Inbound at 52,000 accounts', result: '36 s for 5,000 submissions, down from 194 s' },
 ]
 
@@ -242,22 +261,33 @@ export const PROVEN = [
   'The 14-rule guard, in both session modes',
   'Clean exit with a removal receipt',
   'Two stress trials, about 230 scenarios',
-  'A read-only run against a real sending tool on 28 November 2026, with no files saved and no key exposed',
+  'A read-only run against a real sending platform on 28 November 2026, with no files saved and no key exposed',
+  'A seed run through the real sending platform: 3 emails to my own addresses, 0 bounces (2 December 2026)',
+  'GTM Stack: a live read-only HubSpot sync (full, incremental, deletes) with nothing written',
+  'GTM Stack: a Gmail test draft in my own mailbox, not sent',
+  'GTM Stack: clean-install, rollback and 250,000-account load rehearsals',
 ]
 export const NEXT = [
-  'A supervised first send, with sign-off, a rollback plan and monitoring',
-  'Then a small real pilot',
+  'Read the seed results back into the engine and confirm they match the sending platform exactly',
+  'Set up the sending mailbox and its DNS (DKIM, DMARC)',
+  'A 15-point go/no-go review and my sign-off, then a small pilot: two first-email versions, 20 verified contacts loaded so far',
+  'Run setup and clean exit once on a real company laptop',
+  'Then GTM Stack on a pilot company’s own CRM',
 ]
 
 export const LIMITS = [
-  'Nothing has been sent to real prospects yet: 0 real sends and 0 real A/B tests.',
-  'Nothing has yet been run on a live customer account end to end; the integrations are built and tested, not yet proven live.',
-  'The CRM import and scorecard run on real CRM data today. Stack modules 2 to 5 run on sample data until the sync release connects them to the imported CRM.',
-  'Scheduled incremental syncs and Salesforce token refresh come with the sync release.',
+  'Nothing has been sent to real prospects yet: 0 sends to prospects and 0 real A/B tests. The only emails sent are 3 seed emails to my own inboxes.',
+  'The first pilot is too small to pick a winning email. It tests the plumbing end to end: list, sends, bounces, import.',
+  'One guardrail is blind on the pilot. The sending platform’s report has no spam-complaint count, so complaints are watched by hand in the sending platform.',
+  'The engine hasn’t yet read the seed run back to confirm its numbers match the sending platform’s.',
+  'GTM Stack’s outbound and inbound run on the synced CRM; the copilot still runs on sample data.',
+  'Nothing is written to a CRM yet. Merges, assignments and enrollments are proposed, and a person applies them.',
+  'Only HubSpot has run live; Salesforce sign-in and sync are built. Of the bring-your-own connections, only a Gmail draft has run live. Enrichment, calendars, Outlook, SendGrid and Mailgun are tested against each provider’s published API.',
+  'Clay reaches GTM Stack through CRM fields; its direct webhook waits on the hosted app. Neither path has run live.',
+  'Inbound topic detection is 79% on an independent held-out set, below the 85% target; a business’s own model is the planned fix.',
+  'Only the first email of a sequence is sent; follow-ups need the scheduler.',
   'Copilot results come from a stand-in model; a business’s own model is measured by the same 36-question test before it is turned on.',
-  'Inbound latencies are simulated from fixed timings.',
-  'Clay’s receive path waits on a hosted address; billing data is still a mock.',
-  'Inbound topic detection is 17 of 30 on held-out data: good enough to route, still improving.',
+  'Inbound latencies are simulated from fixed timings, and billing data is still a mock.',
   'The hosted, multi-user web app is planned, not built: today it runs from the command line where the business runs it.',
 ]
 
@@ -289,7 +319,7 @@ export const BUSINESS = {
   data: { soWhat: 'Each company’s data stays isolated. Only anonymized lessons travel.', atCompany: 'A company could use the engine without its prospect data ever sitting beside another company’s.', scope: 'Engineering controls, not a legal certification' },
   exit: { soWhat: 'When a company stops using it, its data stays with that company and nothing is kept.', atCompany: 'Ending the work would take one command and leave a receipt the company can check.', scope: ENGINE_SCOPE },
 }
-export const HONEST_LINE = '0 real sends · 0 real A/B tests · 1 read-only run against a real sending tool (28 November 2026)'
+export const HONEST_LINE = '0 sends to prospects · 0 real A/B tests · 3 seed emails to my own inboxes (2 December 2026) · read-only runs against a real sending platform (28–29 November 2026)'
 
 // Contact details: fill these in. Anything left empty is hidden on the page.
 export const CONTACT = {
@@ -303,12 +333,12 @@ export const CONTACT = {
 // compliance lint, GTM Stack email docs. Self-attested, not audited or certified.
 export const ATTESTATION = {
   by: 'Wade Compliance Solutions LLC',
-  date: '29 November 2026',
+  date: '10 December 2026',
   rows: [
     { req: 'Honest sender and subject lines', laws: 'CAN-SPAM, CASL', how: 'Fake “RE:” and “FWD:” prefixes, impersonation and false urgency are banned tactics. A plan that uses one is rejected.', status: 'Built in' },
     { req: 'Visible opt-out and postal address in every message', laws: 'CAN-SPAM, CASL, PECR', how: 'Draft and live sending refuse to run without an opt-out address and a postal address. Every message ends with both.', status: 'Built in' },
-    { req: 'Suppression lists honored', laws: 'CAN-SPAM, CASL, GDPR', how: 'Every sequence must confirm an opt-out, a physical address and suppression lists before it can be used. Nothing is sent to an address on the list.', status: 'Built in' },
-    { req: 'Opt-outs processed within 10 business days', laws: 'CAN-SPAM, CASL', how: 'Replies and bounces are not read automatically yet, so a person checks the opt-out inbox and adds addresses to the list.', status: 'Partly' },
+    { req: 'Suppression lists honored', laws: 'CAN-SPAM, CASL, GDPR', how: 'Every sequence must confirm an opt-out, a physical address and suppression lists before it can be used. Nothing is sent to an address on the list. Hard bounces, spam complaints and opt-outs add the address at once.', status: 'Built in' },
+    { req: 'Opt-outs processed within 10 business days', laws: 'CAN-SPAM, CASL', how: 'Gmail and Outlook opt-outs that reach the inbox are recorded by a person, and live Gmail or Outlook sending won’t start unless the opt-out mailbox was marked checked in the last 24 hours. SendGrid’s and Mailgun’s own suppression lists must be read in the last 24 hours before live sends.', status: 'Partly' },
     { req: 'One-click unsubscribe header', laws: 'Bulk-sender rules', how: 'Added when the company sets an unsubscribe page. One supported mail provider sends the footer only.', status: 'Partly' },
     { req: 'No purchased consumer lists', laws: 'GDPR, PECR, CASL', how: 'A banned tactic. Plans that target one are rejected.', status: 'Built in' },
     { req: 'Collect and keep only what is needed', laws: 'GDPR', how: 'No prospect-level data in the engine. Real email addresses and phone numbers are blocked. GTM Stack stores contact emails only as SHA-256 hashes and keeps only headcount and funding stage from enrichment.', status: 'Built in' },
@@ -419,11 +449,11 @@ export const EXPERIENCE = {
   // Each item is backed by code in Donta's public repositories.
   buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
   coreSkills: ['Outbound automation', 'Signal-based prospecting', 'Lead scoring and routing', 'Inbound qualification', 'CRM data quality and dedupe', 'Data enrichment', 'A/B testing and experiment design', 'API integrations', 'Workflow automation', 'AI agents and LLM evals', 'Deliverability guardrails', 'Sequencing'],
-  paidAccounts: ['Smartlead', 'Apollo', 'HubSpot', 'Claude'],
+  paidAccounts: ['A sending platform', 'Apollo', 'HubSpot', 'Claude'],
   openTo: 'GTM Engineer, Growth Engineer, RevOps Engineer and GTM automation roles at B2B SaaS companies.',
   work: [
     { name: 'GTM Engine', note: 'Outbound changes planned and measured as experiments', href: '#lifecycle', code: 'https://github.com/dontaxbernard/gtm-platform' },
-    { name: 'GTM Stack', note: 'Grades CRM data, routes signals and inbound leads', href: '#stack', code: 'https://github.com/dontaxbernard/GTM-Stack' },
+    { name: 'GTM Stack', note: 'Syncs your CRM read-only, plans outbound and routes inbound on your real data', href: '#stack', code: 'https://github.com/dontaxbernard/GTM-Stack' },
     { name: 'Research agent at Vanta', note: 'Account research and talk tracks, with evals', href: '#walkthrough', code: '' },
   ],
 }
@@ -464,10 +494,10 @@ export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u201
 
 export const SUMMARY = [
   { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
-  { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack grades CRM data and routes signals and inbound leads.', href: '#lifecycle', link: 'How it works' },
-  { k: 'Proof', t: 'Tested, guarded, measured', d: '1,170 automated tests, 100% line and branch coverage, and 14 guard rules that block anything unclear.', href: '#results', link: 'Results' },
+  { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack syncs a company’s HubSpot or Salesforce read-only, grades the data, plans outbound from real buying signals, routes inbound sign-ups, and protects the sending domain.', href: '#lifecycle', link: 'How it works' },
+  { k: 'Proof', t: 'Tested, guarded, measured', d: '1,500+ automated tests in the Engine and 1,318 in GTM Stack, both at 100% line and branch coverage, plus 14 guard rules that block anything unclear and one fail-closed guard on every outside call.', href: '#results', link: 'Results' },
   { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },
-  { k: 'Real vs. simulated', t: '0 real sends so far', d: 'Read-only runs against real Smartlead and HubSpot accounts. Every other result on this page is labeled Simulated data.', href: '#limits', link: 'Known limits' },
+  { k: 'Real vs. simulated', t: '0 sends to prospects so far', d: '3 seed emails to my own inboxes, a live read-only HubSpot import and scheduled sync, one Gmail test draft (not sent), and read-only runs against a real sending platform. Everything else is labeled Simulated data.', href: '#limits', link: 'Known limits' },
   { k: 'Try it', t: 'Run a demo', d: 'Play the operator in the A/B simulator, or try to get an unsafe action past the guard.', href: '#simulator', link: 'Open the simulator' },
 ]
 
@@ -482,7 +512,7 @@ export const DEBUG_STORIES = [
   },
   {
     title: 'A safety check guarding a file that had moved',
-    before: 'I reorganized the engine\u2019s code into eight folders by job. All 1,170 tests still passed at 100% coverage.',
+    before: 'I reorganized the engine\u2019s code into eight folders by job. All of the nearly 1,500 tests still passed at 100% coverage.',
     tried: 'The final review found that one safety check still pointed at a file\u2019s old location, so it was no longer guarding anything. Tests didn\u2019t catch it because the check looked fine on its own.',
     fix: 'I pointed the check at the new path and re-ran the full suite and the review.',
     lesson: 'After any big file move, check every safety rule that refers to a file path, not just whether the tests pass.',
@@ -492,12 +522,13 @@ export const DEBUG_STORIES = [
 export const DELIVERABILITY = {
   points: [
     ['The metric is positive replies, not opens', 'Every test is judged on positive replies divided by delivered emails. Opens are unreliable, so they never decide a winner.'],
-    ['Bounce, spam and unsubscribe limits', 'Every test checks all three. After 100 delivered per arm an alarm can stop a test, and a severe spike stops it at any size.'],
-    ['Warmup is on, rotation is not yet', 'Mailbox warmup has been running in Smartlead on both sending accounts since 29 November 2026. They are personal mailboxes, not a domain I own, and inbox rotation isn\u2019t set up yet. Nothing has been sent.'],
-    ['Counts reconciled with Smartlead', 'A read-only run against a real Smartlead account found mismatches between the engine\u2019s counts and Smartlead\u2019s. I fixed them before any send.'],
+    ['Bounce, spam and unsubscribe limits', 'Every test checks all three, by default bounces over 3% of contacted, spam complaints over 0.1% and unsubscribes over 1% of delivered, tuned per company. An alarm stops an arm only when the breach is statistically clear and the arm has 100+ delivered. An extreme spike, such as 10+ bounces at 9% or more, stops it at once. A win with a guardrail still in doubt is re-checked once before it counts.'],
+    ['Personal mailboxes, DNS checked before sending', 'The sending accounts are personal mailboxes, not a domain I own, and inbox rotation isn’t set up yet. Before any live send, GTM Stack checks the sending domain’s MX, SPF, DKIM and DMARC. The only emails sent so far are 3 seed emails to my own inboxes.'],
+    ['Counts reconciled with the sending platform', 'A read-only run against a real sending platform account found mismatches between the engine’s counts and the platform’s. I fixed them before any send.'],
+    ['Automatic pause', 'GTM Stack stops sending for the whole business when hard bounces pass 2% or complaints pass 0.1% of the last 7 days, and stays stopped until a person resumes it.'],
     ['HubSpot owner quirk', 'HubSpot doesn\u2019t assign the creator of a company as its owner. The data-quality check flags a blank owner instead of trusting it.'],
   ],
 }
 
-// What CI really runs, read from .github/workflows in gtm-platform and GTM-Stack (2026-12-01).
-export const CI_LINE = 'What runs, straight from the workflow files: every pull request gets lint, type checks, the full test suite at 100% coverage and security scans (Bandit, Semgrep, pip-audit, CodeQL, gitleaks). A merge to main runs all of it again, and in GTM Stack a passing main build becomes a tagged GitHub release. Nothing deploys to a hosted app, because there isn\u2019t one yet.'
+// What CI really runs, read from .github/workflows in gtm-platform and GTM-Stack (2026-12-10).
+export const CI_LINE = 'In the Engine, every pull request gets lint, type checks, the full test suite at 100% coverage and security scans (Bandit, Semgrep, pip-audit), plus a check that no unattended GitHub run can send. Main is re-tested daily and re-scanned weekly. In GTM Stack, every pull request gets lint, strict types, Bandit, pip-audit, the full test suite at 100% coverage, CodeQL, a secret scan, an 8-criterion standards suite (each check proven by a planted violation) and a CodeRabbit review, and a passing main build becomes a tagged GitHub release. Nothing deploys to a hosted app, because there isn’t one yet.'

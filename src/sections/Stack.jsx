@@ -70,7 +70,7 @@ export function StackIntro() {
   }, []) // eslint-disable-line
   const nodes = [
     { x: 20, y: 70, w: 150, label: 'Your CRM', sub: 'HubSpot or Salesforce' },
-    { x: 205, y: 70, w: 150, label: 'Read-only connector', sub: 'reads only, no writes' },
+    { x: 205, y: 70, w: 150, label: 'Read-only connector', sub: 'scheduled sync, no writes' },
     { x: 390, y: 70, w: 150, label: '9-table warehouse', sub: 'joined on account_id' },
   ]
   const mods = STACK_MODULES.map((m, i) => ({ ...m, x: 590, y: 14 + i * 46 }))
@@ -131,6 +131,17 @@ export function StackIntro() {
           {STACK_MODULES.map((m) => (
             <ModuleFold key={m.n} m={m} open={open === m.n} onToggle={() => setOpen(open === m.n ? null : m.n)} />
           ))}
+          <div className="fold" id="stack-domain">
+            <h3 className="fold__h">
+              <div className="fold__btn fold__btn--static">
+                <span className="fold__n mono">+</span>
+                <span className="fold__main">
+                  <span className="fold__name">Domain protection</span>
+                  <span className="fold__does">Do-not-email list, bounce and complaint handling, auto-pause at 2% bounces or 0.1% complaints, 3 messages per company per day, domain blocks, and a DNS check before live sends.</span>
+                </span>
+              </div>
+            </h3>
+          </div>
         </div>
       </div>
     </Section>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -60,7 +60,7 @@ export function Boundaries() {
         {[
           ['The company owns its data', 'Plans and results live in a private repository on the company’s own GitHub.'],
           ['No prospect-level data', 'Only segment descriptions and aggregate numbers. Email addresses and phone numbers are blocked automatically. Stack stores contact emails only as SHA-256 hashes.'],
-          ['Lead lists stay local', 'The lead-list check prints only counts and row numbers, and saves nothing.'],
+          ['Lead lists stay local', 'The lead-list check prints only counts and row numbers, and saves nothing. It also checks the list against do-not-contact lists and flags too many contacts at one company.'],
           ['Outreach rules built in', 'Fake “RE:” subjects, false urgency, impersonation, hidden opt-outs and purchased consumer lists are banned. Every sequence must confirm an opt-out, a physical address and suppression lists.'],
           ['Keys stay in the keychain', 'Loaded only for that company’s session, never written to a file, log or repository.'],
           ['Locked supply chain', 'Every dependency pinned by hash, every GitHub Action pinned by commit. An automated check keeps the code free of any vendor’s name.'],
@@ -136,6 +136,19 @@ export function Results() {
           <div key={r.v}><div className="k">{r.k}</div><div className="l">{r.v}</div></div>
         ))}
       </div>
+      <div className="sowhat__labels" style={{ margin: '24px 0 12px' }}><span className="scope-label">GTM Stack · real test suite</span></div>
+      <div className="stats-band">
+        {RESULTS_STACK.map((r) => (
+          <div key={r.v}><div className="k">{r.k}</div><div className="l">{r.v}</div></div>
+        ))}
+      </div>
+      <h3 style={{ marginTop: 40 }}>Live runs</h3>
+      <div className="table-scroll">
+        <table className="tbl">
+          <thead><tr><th>What ran on a real account</th><th>Result</th></tr></thead>
+          <tbody>{LIVE_RUNS.map((r) => <tr key={r.what}><td>{r.what}</td><td className="num">{r.result}</td></tr>)}</tbody>
+        </table>
+      </div>
       <h3 style={{ marginTop: 40 }}>GTM Stack modules</h3>
       <div className="table-scroll">
         <table className="tbl">
@@ -148,7 +161,7 @@ export function Results() {
         </table>
       </div>
       <h3 style={{ marginTop: 40 }}>Benchmark against Clay-class tools</h3>
-      <p className="small muted">November 2026, independent answer keys, results after fixes.</p>
+      <p className="small muted">December 2026, independent answer keys, never tuned on.</p>
       <div className="table-scroll">
         <table className="tbl">
           <thead><tr><th>Test</th><th>Result</th></tr></thead>
@@ -165,7 +178,7 @@ export function Status() {
       <Eyebrow>Status</Eyebrow>
       <h2>Exactly what has and hasn’t been proven yet.</h2>
       <p className="honest-line">{HONEST_LINE.split(' · ').map((t) => <span key={t}>{t}</span>)}</p>
-      <p className="lead">Beta. Every build phase is complete. Nothing has been sent to real prospects as of 29 November 2026.</p>
+      <p className="lead">Beta. The build is complete; the launch checks are not. Nothing has been sent to real prospects as of 10 December 2026.</p>
       <div className="cols2">
         <div className="card">
           <h3>Proven, in simulation and read-only</h3>
@@ -342,7 +355,7 @@ export function About() {
           <Eyebrow>About</Eyebrow>
           <h2>Donta Wade</h2>
           <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a Growth Security & Compliance Specialist (GTM) at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
+            I’m a Growth Security & Compliance Specialist (GTM) at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I build GTM Stack, which companies run on their own CRM: read-only by default, with every write and send waiting for a person’s yes. The GTM Engine underneath plans outbound as experiments, validated in simulation before it touches a real prospect.
             {CONTACT.bio && <><br />{CONTACT.bio}</>}
           </p>
         </div>
