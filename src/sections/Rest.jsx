@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
+import { LiquidGrid } from '../liquid/LiquidGrid.jsx'
 
 export function Boundaries() {
   const box = (x, label, code, opt) => (
@@ -188,16 +189,16 @@ export function Summary() {
     <Section id="summary">
       <Eyebrow>In 2 minutes</Eyebrow>
       <h2>The short version.</h2>
-      <div className="grid g3">
+      <LiquidGrid className="grid g3">
         {SUMMARY.map((s) => (
-          <a className="card summary-card" href={s.href} key={s.k}>
+          <a className="card summary-card" href={s.href} key={s.k} data-liquid={s.k}>
             <span className="muted small">{s.k}</span>
             <h3>{s.t}</h3>
             <p className="small muted">{s.d}</p>
             <span className="summary-card__link">{s.link} →</span>
           </a>
         ))}
-      </div>
+      </LiquidGrid>
       <div className="btns" style={{ marginTop: 20 }}>
         {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
         {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}

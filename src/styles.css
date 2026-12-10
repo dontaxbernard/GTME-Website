@@ -705,3 +705,13 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
   .fold__out { display: none; }
   .fold__panel { padding: 6px 12px 18px; }
 }
+
+/* Liquid glass under the summary cards (WebGPU only; plain cards elsewhere) */
+.liquid { position: relative; }
+.liquid { --bleed-x: min(28px, var(--gutter)); }
+.liquid__canvas { position: absolute; z-index: -1; top: -28px; left: calc(-1 * var(--bleed-x)); width: calc(100% + 2 * var(--bleed-x)); height: calc(100% + 56px); display: block; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.liquid.is-on .liquid__canvas { opacity: 1; }
+.liquid.is-on [data-liquid] { background: transparent; border-color: transparent; }
+.liquid.is-on [data-liquid]:hover { border-color: transparent; }
+.liquid.is-on [data-liquid]:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .liquid__canvas { transition: none; } }
