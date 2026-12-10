@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Nav from './sections/Nav.jsx'
 import Stage from './sections/Stage.jsx'
+import { LiquidLayer } from './liquid/LiquidLayer.jsx'
 import { Guard, Learning, Lifecycle, Problem, Simulator } from './sections/Engine.jsx'
 import { Accounts, StackIntro } from './sections/Stack.jsx'
 import { About, Boundaries, Debugging, Deliverability, Experience, Summary, Compliance, Exit, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
@@ -22,6 +23,7 @@ export default function App() {
       <Nav />
       <Stage />
       <main className="content">
+        <LiquidLayer />
         <Summary />
         <Experience />
         <Skills />
