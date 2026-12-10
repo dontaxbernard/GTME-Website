@@ -28,13 +28,16 @@ export const PARTS = [
   { id: 'wheel', plain: 'a clean exit that keeps none of your data', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
 ]
 
+// Plain-language walk-through of the six steps. One made-up test is followed
+// from start to finish so a visitor can track the same example at each step.
+export const LIFECYCLE_EXAMPLE = 'Does a shorter first email get more good replies than the one we send today?'
 export const LIFECYCLE = [
-  { step: 'Plan', does: 'Name the hypothesis, arms, primary metric, sample size and end date.', prevents: 'Moving the goalposts.' },
-  { step: 'Seal', does: 'The plan gets a fingerprint (a hash) at launch, so it can’t be quietly changed once results arrive.', prevents: 'Rewriting the hypothesis after the fact.' },
-  { step: 'Launch', does: 'A person signs off before anything goes out.', prevents: 'Nothing sends without a yes.' },
-  { step: 'Import', does: 'Campaign numbers come straight from the sending tool’s own report, as aggregate counts per arm. Nobody types a number by hand.', prevents: 'Typos and wishful thinking.' },
-  { step: 'Conclude', does: 'Same Bayesian math every time, a confidence tier assigned, guardrails checked. Reading results before the planned end date is flagged as peeking.', prevents: 'Calling winners too early.' },
-  { step: 'Learn', does: 'The result is written down as a lesson.', prevents: 'Repeating what didn’t work.' },
+  { step: 'Plan', short: 'Write it down', title: 'Write the test down first', does: 'Before anything goes out, write down the question, the two versions being compared, how a win is scored, how many people get each version, and the day the test ends.', example: 'Version A is today’s email. Version B is a shorter one. A win means more positive replies.', prevents: 'Changing what counts as a win halfway through.' },
+  { step: 'Seal', short: 'Lock it', title: 'Lock the plan', does: 'When the test starts, the plan gets a digital fingerprint. If anyone edits the plan later, the fingerprint stops matching and the change shows up.', example: 'Someone tries to switch the goal from replies to opens after a slow week. The lock flags it.', prevents: 'Rewriting the question after seeing the answer.' },
+  { step: 'Launch', short: 'Get a yes', title: 'A person says yes', does: 'Nothing goes out until a real person checks the plan and approves it. Then the list is split, and each half gets one version.', example: 'A manager reads both emails, checks the list and approves. Half the list gets A, half gets B.', prevents: 'Emails reaching prospects by accident.' },
+  { step: 'Import', short: 'Pull results', title: 'Bring the results in automatically', does: 'Results come straight from the email tool’s own report, as one total per version. Nobody types a number in by hand.', example: 'The report shows how many people got A and B, and how many of each replied positively.', prevents: 'Typos and numbers rounded up in someone’s favor.' },
+  { step: 'Conclude', short: 'Score it', title: 'Score it the same way every time', does: 'On the end date, the same math scores every test and says how sure it is: 80%, 90% or 95%. It also checks warning signs like bounces and unsubscribes, and flags anyone who looked early.', example: 'B got more positive replies, and the math is sure enough to call it real, not luck.', prevents: 'Calling a winner after a lucky first few days.' },
+  { step: 'Learn', short: 'Save the lesson', title: 'Write down the lesson', does: 'The result is saved as a short lesson the whole team can find before planning the next test.', example: 'Lesson saved: for this audience, the shorter first email won.', prevents: 'Repeating tests that already failed.' },
 ]
 
 export const SIMULATOR = {
@@ -273,7 +276,7 @@ export const GLOSSARY = [
 const ENGINE_SCOPE = 'Built and validated in simulation'
 const STACK_SCOPE = 'Fictional 2,000-account sample'
 export const BUSINESS = {
-  lifecycle: { soWhat: 'Every test is planned before launch, so nobody can move the goalposts once results come in.', atCompany: 'A team would end each quarter with tests it can compare and trust, instead of a pile of hunches.', scope: ENGINE_SCOPE },
+  lifecycle: { soWhat: 'Every test is written down and locked before it starts, so nobody can change the rules after the results come in.', atCompany: 'A sales team would end each quarter with test results it can trust and compare, instead of a pile of hunches.', scope: ENGINE_SCOPE },
   simulator: { soWhat: 'Stops you scaling a campaign that was never actually winning.', atCompany: 'Budget and send volume would go only to arms that clear the confidence tier, not to an early lucky streak.', scope: ENGINE_SCOPE },
   guard: { soWhat: 'Catches the costly mistakes, like a wrong list or an unapproved send, before they reach a prospect.', atCompany: 'No campaign would launch and no prospect data would be saved without the right rule and a person’s yes.', scope: ENGINE_SCOPE },
   learning: { soWhat: 'What one team learns doesn’t leave when the person who ran the campaign does.', atCompany: 'A new hire would start from lessons that already held up across companies, not from zero.', scope: ENGINE_SCOPE },
@@ -327,7 +330,7 @@ export const PROJECTS = [
       ['Set up the call', 'Pick who you’re calling (10 buyer personas, from RevOps and GTM engineering to the CRO, CFO and security team) and their industry (19 industries). S2 builds the call around that pair.'],
       ['Read the brief', 'For that persona: their role, what they want to hear, what never to say, the best opener, discovery questions, the pains to listen for and how to bridge to a meeting.'],
       ['Scan their website', 'Paste the prospect’s site. S2 reads it and pulls out their value props and the buying signals it can see.'],
-      ['Spot the signals', '44 buying signals, such as SDR roles posted or a new funding round, each with a freshness window, so a rep knows whether a trigger is still worth calling about.'],
+      ['Spot the signals', '44 buying signals, such as sales roles posted or a new funding round, each with a freshness window, so a rep knows whether a trigger is still worth calling about.'],
       ['Match the use case', 'Maps the prospect’s pain to 6 problem areas (data coverage, targeting, rep research, GTM speed and more) and suggests the best of 10 use cases, each with the outcome it drives and a matching customer story.'],
       ['Handle objections live', '15 common objections, plus persona-specific ones, each with a ready answer, from “send me an email” to “we built this in-house”.'],
       ['Plan the account', 'An industry outreach plan: who else to call at the account, in what order, and each person’s part in the deal.'],
@@ -356,35 +359,52 @@ export const VIDEO = {
   footnote: 'All companies and emails in the video are fictional sample data.',
 }
 
-// Recruiter summary near the top of the page. Facts from Donta (project thread, 30 November 2026).
+// Recruiter summary near the top of the page. Titles, dates and bullets from Donta's revised resume (2026-12-04).
 export const EXPERIENCE = {
+  // Donta's resume (latest version 2026-12-04, 04:30 UTC). The Experience card is a dropdown that links to it.
+  resume: '/donta-wade-resume.pdf',
   roles: [
     {
-      title: 'Growth segment SDR',
+      title: 'Growth Security & Compliance Specialist (GTM)',
       org: 'Vanta',
-      when: 'Past year · current',
-      what: 'Growth segment: fast-growing companies with 51 to 400 employees. I sell to some of the most guarded buyers in software: CISOs, CTOs and CIOs.',
+      when: 'Jan 2026 – present',
+      what: 'San Francisco, hybrid. Prospecting founders, CTOs and security leads at 51 to 400 person SaaS, HealthTech, HR Tech and FinTech companies.',
+      points: [
+        'Built a research agent (Dust and Claude) with Braintrust evals on every output. It maps buyer personas and drafts personalized outreach, cutting account research from 10 minutes to 3. Six reps use it daily.',
+        'Sourced $280K+ qualified pipeline and $200K+ closed-won in my first 6 months, at 105% of quota.',
+        'Increased outbound to high-ACV accounts 42% with signal-based targeting in 6sense and Sales Navigator, using compliance, funding and hiring triggers. Shipped script generators, persona playbooks and cold-call frameworks adopted by 6 reps.',
+      ],
     },
     {
-      title: 'Account Executive, government contracts',
+      title: 'Account Executive (GTME)',
       org: 'Allied Nationwide Security',
       when: 'Jun 2025 – Dec 2025',
-      what: 'Full-cycle sales to local, state and government agencies.',
+      what: 'Los Angeles, CA.',
       points: [
-        'Closed $1.7M in new contracts with local, state and government agencies.',
-        'Protected $350K in at-risk revenue by tracking renewals and rate changes in Salesforce, keeping CRM records at 100% data integrity.',
+        'Built a Salesforce account-health and renewal-tracking system that flagged upcoming rate changes and contract lapses, protecting $350K in at-risk revenue.',
+        'Owned Salesforce as the system of record, designing the fields and hygiene process that held data at 100% integrity. Closed $1.7M in new contracts in six months.',
       ],
     },
     {
-      title: 'Marketing Development Representative',
+      title: 'GTM Engineer Intern',
       org: 'StandardAero',
-      when: 'Apr 2024 – Apr 2025',
-      what: 'Account-based campaigns for Tier 1 accounts.',
+      when: 'Apr 2024 – Apr 2025 · part-time',
+      what: 'California.',
       points: [
-        'Lifted campaign engagement 37% across 55 Tier 1 ICP accounts by building targeted account lists with Clay and Apollo enrichment and segmentation.',
+        'Built a Clay and Apollo enrichment and segmentation pipeline for 55 Tier 1 ICP accounts, feeding a multichannel campaign that lifted engagement 37%. Reported results by channel, segment and message and shifted effort to the winning plays.',
       ],
     },
     {
+      title: 'Growth Operations Intern',
+      org: 'International Emmy Awards',
+      when: 'May 2024 – Nov 2024 · part-time',
+      what: 'Los Angeles, hybrid.',
+      points: [
+        'Cleaned and analyzed audience data into campaign performance reports, and ran market research that informed the marketing team\u2019s campaign decisions.',
+      ],
+    },
+    {
+      resume: false,
       title: 'Independent creator',
       org: 'TikTok, Twitch, Instagram',
       when: 'Sep 2020 – present',
@@ -414,7 +434,7 @@ export const SKILLS = [
     id: 'security',
     area: 'Security and compliance sales',
     org: 'Vanta',
-    role: 'Growth segment SDR',
+    role: 'Growth Security & Compliance Specialist (GTM)',
     summary: 'I sell security and compliance automation to CISOs, CTOs, CIOs, COOs and engineering leads. The conversation is how they stop chasing evidence by hand and automate the work behind their audits.',
     points: ['Selling to CISOs, CTOs, CIOs, COOs and engineering leads', 'Security and compliance automation', 'Mapping the frameworks a company needs to the people who own them'],
     frameworks: ['SOC 2', 'HIPAA', 'ISO 27001', 'ISO 42001', 'GDPR'],
@@ -429,11 +449,11 @@ export const SKILLS = [
   },
   {
     id: 'bizdev',
-    area: 'Business and marketing development',
+    area: 'Enrichment and campaign operations',
     org: 'StandardAero',
-    role: 'BDR · marketing development',
-    summary: 'I worked as a business development rep and on marketing development, finding and opening conversations with new accounts.',
-    points: ['Business development and prospecting', 'Marketing development'],
+    role: 'GTM Engineer Intern',
+    summary: 'I built a Clay and Apollo enrichment and segmentation pipeline for Tier 1 ICP accounts, then reported campaign results by channel, segment and message so effort moved to the plays that worked.',
+    points: ['Clay and Apollo enrichment', 'Account segmentation', 'Reporting by channel, segment and message'],
   },
 ]
 
@@ -443,7 +463,7 @@ export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. It\u2019s ready to run the same way on your data.'
 
 export const SUMMARY = [
-  { k: 'Who', t: 'Donta Wade', d: 'Growth segment SDR at Vanta, selling security and compliance automation to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
+  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline at 105% of quota in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
   { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack grades CRM data and routes signals and inbound leads.', href: '#lifecycle', link: 'How it works' },
   { k: 'Proof', t: 'Tested, guarded, measured', d: '1,170 automated tests, 100% line and branch coverage, and 14 guard rules that block anything unclear.', href: '#results', link: 'Results' },
   { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },

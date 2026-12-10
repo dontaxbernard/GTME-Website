@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
-import { GUARD_ACTIONS, LEARNING, LIFECYCLE, RULES, SIMULATOR } from '../data/demo-data.js'
+import { useEffect, useMemo, useState } from 'react'
+import { GUARD_ACTIONS, LEARNING, LIFECYCLE, LIFECYCLE_EXAMPLE, RULES, SIMULATOR } from '../data/demo-data.js'
 import { analyze, betaPdf } from '../lib/stats.js'
+import { StepArt } from './StepArt.jsx'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat, signedPct } from './ui.jsx'
 
 export function Problem() {
@@ -31,8 +32,9 @@ export function Problem() {
 export function Lifecycle() {
   const [i, setI] = useState(0)
   const s = LIFECYCLE[i]
+  const last = LIFECYCLE.length - 1
   const onKey = (e) => {
-    if (e.key === 'ArrowRight') setI((v) => Math.min(LIFECYCLE.length - 1, v + 1))
+    if (e.key === 'ArrowRight') setI((v) => Math.min(last, v + 1))
     if (e.key === 'ArrowLeft') setI((v) => Math.max(0, v - 1))
   }
   return (
@@ -40,24 +42,41 @@ export function Lifecycle() {
       <Eyebrow part="ECU">How it works</Eyebrow>
       <h2>Six steps, the same for every test.</h2>
       <SoWhat id="lifecycle" />
-      <p className="lead">Click through the experiment lifecycle. Each step blocks one common way outbound tests go wrong.</p>
-      <div className="stepper" role="tablist" aria-label="Experiment lifecycle" onKeyDown={onKey}>
+      <p className="lead">Follow one made-up test through all six steps. Tap a step, or use Next.</p>
+      <div className="lc-example">
+        <span>Example test</span>
+        <strong>{LIFECYCLE_EXAMPLE}</strong>
+      </div>
+      <div className="stepper" role="tablist" aria-label="The six steps of every test" onKeyDown={onKey}>
         {LIFECYCLE.map((st, k) => (
-          <button key={st.step} role="tab" aria-selected={k === i} aria-controls="step-panel" tabIndex={k === i ? 0 : -1} onClick={() => setI(k)}>
+          <button key={st.step} role="tab" aria-selected={k === i} aria-controls="step-panel" tabIndex={k === i ? 0 : -1} onClick={() => setI(k)} className={k < i ? 'is-done' : ''}>
             <span className="num">0{k + 1}</span>
             <span className="name">{st.step}</span>
+            <span className="short">{st.short}</span>
             <span className="bar" />
           </button>
         ))}
       </div>
-      <div className="card step-card" id="step-panel" role="tabpanel">
-        <div>
-          <h3>{String(i + 1).padStart(2, '0')} · {s.step}</h3>
-          <p style={{ margin: 0 }}>{s.does}</p>
-        </div>
-        <div className="prevents">
-          <span>Prevents</span>
-          <strong style={{ fontWeight: 500 }}>{s.prevents}</strong>
+      <div className="card step-card" id="step-panel" role="tabpanel" aria-live="polite">
+        <div className="step-card__art"><StepArt index={i} /></div>
+        <div className="step-card__body">
+          <h3>{String(i + 1).padStart(2, '0')} · {s.step}: {s.title}</h3>
+          <p className="step-card__does">{s.does}</p>
+          <div className="step-card__example">
+            <span>In the example</span>
+            <p>{s.example}</p>
+          </div>
+          <div className="prevents">
+            <span>What this stops</span>
+            <strong style={{ fontWeight: 500 }}>{s.prevents}</strong>
+          </div>
+          <div className="step-card__nav">
+            <button type="button" className="btn btn--line" onClick={() => setI(i - 1)} disabled={i === 0}>← Back</button>
+            <span className="mono small muted">{i + 1} of {LIFECYCLE.length}</span>
+            {i < last
+              ? <button type="button" className="btn btn--ink" onClick={() => setI(i + 1)}>Next: {LIFECYCLE[i + 1].step} →</button>
+              : <button type="button" className="btn btn--line" onClick={() => setI(0)}>Start over</button>}
+          </div>
         </div>
       </div>
       <AtCompany id="lifecycle" />
@@ -103,9 +122,24 @@ function ArmInput({ k, arm, onChange, label }) {
   )
 }
 
+// True when the screen is phone-width, so charts can redraw with fewer units
+// per pixel and keep their labels readable.
+function useNarrow(q = '(max-width: 560px)') {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches)
+  useEffect(() => {
+    const m = window.matchMedia(q)
+    const on = () => setNarrow(m.matches)
+    m.addEventListener('change', on)
+    return () => m.removeEventListener('change', on)
+  }, [q])
+  return narrow
+}
+
 function Curves({ post, keys }) {
-  const W = 560
-  const H = 200
+  const narrow = useNarrow()
+  const W = narrow ? 340 : 560
+  const H = narrow ? 180 : 200
+  const fs = narrow ? 13 : 11
   // Plot range: around the posteriors' bulk.
   const means = post.map((p) => p.a / (p.a + p.b))
   const hi = Math.min(1, Math.max(...means) * 2.4 + 0.01)
@@ -118,7 +152,7 @@ function Curves({ post, keys }) {
     <svg className="curves" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Posterior curves of the positive reply rate for each arm">
       <line x1="30" x2={W - 10} y1={H - 24} y2={H - 24} stroke="var(--line-strong)" />
       {ticks.map((t) => (
-        <text key={t} x={30 + (t / hi) * (W - 40)} y={H - 6} fontSize="11" textAnchor={t === hi ? 'end' : t === 0 ? 'start' : 'middle'} fill="var(--text-2)" fontFamily="var(--mono)">{pct(t, 1)}</text>
+        <text key={t} x={30 + (t / hi) * (W - 40)} y={H - 6} fontSize={fs} textAnchor={t === hi ? 'end' : t === 0 ? 'start' : 'middle'} fill="var(--text-2)" fontFamily="var(--mono)">{pct(t, 1)}</text>
       ))}
       {ys.map((arr, j) => (
         <g key={keys[j]}>
@@ -127,9 +161,9 @@ function Curves({ post, keys }) {
         </g>
       ))}
       {keys.map((k, j) => (
-        <g key={k} transform={`translate(${W - 10 - (keys.length - j) * 70}, 6)`}>
+        <g key={k} transform={`translate(${W - 10 - (keys.length - j) * (narrow ? 64 : 70)}, 6)`}>
           <rect width="10" height="10" rx="2" fill={ARM_COLORS[k]} />
-          <text x="15" y="9" fontSize="11.5" fill="var(--text-2)">Arm {k}</text>
+          <text x="15" y="9" fontSize={narrow ? 13 : 11.5} fill="var(--text-2)">Arm {k}</text>
         </g>
       ))}
     </svg>

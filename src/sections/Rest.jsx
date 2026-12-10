@@ -21,7 +21,7 @@ export function Boundaries() {
       <p className="lead">Only anonymized lessons cross between companies, and only for companies that opt in. Company names, prospect data and keys never do.</p>
       <details className="fold">
       <summary>Show how the data is kept apart</summary>
-      <div className="card" style={{ overflowX: 'auto' }}>
+      <div className="card bound-wide" style={{ overflowX: 'auto' }}>
         <svg viewBox="0 0 900 330" style={{ minWidth: 640, width: '100%' }} role="img" aria-label="Three company workspaces around a shared brain; only anonymized lessons from opted-in companies cross">
           <defs>
             <marker id="bd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)" /></marker>
@@ -43,6 +43,18 @@ export function Boundaries() {
           <path d="M450 216 V172" stroke="var(--bad)" strokeWidth="1.5" strokeDasharray="4 4" />
           <text x="462" y="200" fontSize="11" fill="var(--bad)">blocked</text>
         </svg>
+      </div>
+      {/* Phone layout of the same picture. */}
+      <div className="card bound-list">
+        <div className="bound-list__brain"><b>Shared brain</b><span>Anonymized lessons, codes only. No names, no prospect data.</span></div>
+        {[['Company A', 'C-01', true], ['Company B', 'C-02', true], ['Company C', 'C-03', false]].map(([label, code, opt]) => (
+          <div className={`bound-list__co ${opt ? '' : 'is-off'}`} key={code}>
+            <div className="bound-list__arrow" style={{ color: opt ? 'var(--accent)' : 'var(--bad)' }}>{opt ? '↑ lessons' : '✕ blocked'}</div>
+            <b>{label}</b> <span className="mono muted">{code}</span>
+            <p>Plans, results, snapshots on the company’s own GitHub</p>
+            <span style={{ color: opt ? 'var(--good)' : 'var(--text-2)' }}>{opt ? 'Opted in to sharing' : 'Not sharing: nothing crosses'}</span>
+          </div>
+        ))}
       </div>
       <div className="grid g3" style={{ marginTop: 16 }}>
         {[
@@ -243,28 +255,38 @@ export function Experience() {
       <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
       <p className="lead">Open to {E.openTo}</p>
       <div className="grid g2">
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Experience</h3>
-          {E.roles.map((r) => (
-            <div className="xp" key={r.title}>
-              <div className="xp__head"><b>{r.title}{r.org && <> · {r.org}</>}</b><span className="muted small">{r.when}</span></div>
-              <p className="small muted" style={{ margin: 0 }}>{r.what}</p>
-              {r.points && <ul className="xp__points small">{r.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>}
-            </div>
-          ))}
-          {E.education && <div className="xp"><div className="xp__head"><b>Education</b></div><p className="small muted" style={{ margin: 0 }}>{E.education}</p></div>}
-        </div>
-        <div className="card">
-          <h3 style={{ marginTop: 0 }}>Core GTM skills</h3>
-          <ul className="tags">{E.coreSkills.map((t) => <li key={t}>{t}</li>)}</ul>
-          <h3>Tools I sell with every day</h3>
-          <ul className="tags">{E.sellingStack.map((t) => <li key={t}>{t}</li>)}</ul>
-          <h3>What I build with</h3>
-          <ul className="tags">{E.buildStack.map((t) => <li key={t}>{t}</li>)}</ul>
-          <h3>Paid accounts I stress-test on</h3>
-          <ul className="tags">{E.paidAccounts.map((t) => <li key={t}>{t}</li>)}</ul>
-          <p className="small muted" style={{ margin: 0 }}>I pay for these myself to test my systems against real tools and real limits.</p>
-        </div>
+        <details className="card resume-drop">
+          <summary>
+            <span><h3 style={{ margin: 0 }}>Experience</h3><span className="small muted">My resume, with every role, date and result</span></span>
+            <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+          </summary>
+          <ul className="resume-drop__roles small">
+            {E.roles.filter((r) => r.resume !== false).map((r) => (
+              <li key={r.title}><b>{r.title}</b> · {r.org}<span className="muted"> · {r.when}</span></li>
+            ))}
+          </ul>
+          <div className="btns">
+            <a className="btn btn--ink btn--sm" href={E.resume} target="_blank" rel="noopener">Open resume (PDF)</a>
+            <a className="btn btn--line btn--sm" href={E.resume} download="Donta Wade GTME.pdf">Download</a>
+          </div>
+        </details>
+        <details className="card resume-drop">
+          <summary>
+            <span><h3 style={{ margin: 0 }}>Skills and tools</h3><span className="small muted">My GTM skills, selling stack and build tools</span></span>
+            <svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+          </summary>
+          <div className="skills-drop">
+            <h3>Core GTM skills</h3>
+            <ul className="tags">{E.coreSkills.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3>Tools I sell with every day</h3>
+            <ul className="tags">{E.sellingStack.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3>What I build with</h3>
+            <ul className="tags">{E.buildStack.map((t) => <li key={t}>{t}</li>)}</ul>
+            <h3>Paid accounts I stress-test on</h3>
+            <ul className="tags">{E.paidAccounts.map((t) => <li key={t}>{t}</li>)}</ul>
+            <p className="small muted" style={{ margin: 0 }}>I pay for these myself to test my systems against real tools and real limits.</p>
+          </div>
+        </details>
       </div>
       <div className="grid g3" style={{ marginTop: 16 }}>
         {E.work.map((w) => (
@@ -320,7 +342,7 @@ export function About() {
           <Eyebrow>About</Eyebrow>
           <h2>Donta Wade</h2>
           <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a growth segment SDR at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
+            I’m a Growth Security & Compliance Specialist (GTM) at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I built the GTM Engine and GTM Stack to show how I think outbound should be run, validated in simulation before it touches a real prospect.
             {CONTACT.bio && <><br />{CONTACT.bio}</>}
           </p>
         </div>

@@ -124,13 +124,13 @@ export default function Stage() {
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
           <div>
-            <span className="hero-name">Donta Wade · GTM Engineer · Growth SDR at Vanta</span>
+            <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
             <h1>Outbound, run like an experiment.</h1>
           </div>
           <div className="hero-copy__right">
             <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
-            <p>Growth segment SDR at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M. Open to GTM Engineer, Growth Engineer and RevOps roles.</p>
+            <p>Growth Security & Compliance Specialist (GTM) at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M. Open to GTM Engineer, Growth Engineer and RevOps roles.</p>
             <div className="chips">
               {HERO_STATS.map((s) => (
                 <span className="chip" key={s.label} title={s.title}>
