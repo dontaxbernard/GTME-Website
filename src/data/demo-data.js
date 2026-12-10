@@ -450,7 +450,6 @@ export const EXPERIENCE = {
   buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
   coreSkills: ['Outbound automation', 'Signal-based prospecting', 'Lead scoring and routing', 'Inbound qualification', 'CRM data quality and dedupe', 'Data enrichment', 'A/B testing and experiment design', 'API integrations', 'Workflow automation', 'AI agents and LLM evals', 'Deliverability guardrails', 'Sequencing'],
   paidAccounts: ['A sending platform', 'Apollo', 'HubSpot', 'Claude'],
-  openTo: 'GTM Engineer, Growth Engineer, RevOps Engineer and GTM automation roles at B2B SaaS companies.',
   work: [
     { name: 'GTM Engine', note: 'Outbound changes planned and measured as experiments', href: '#lifecycle', code: 'https://github.com/dontaxbernard/gtm-platform' },
     { name: 'GTM Stack', note: 'Syncs your CRM read-only, plans outbound and routes inbound on your real data', href: '#stack', code: 'https://github.com/dontaxbernard/GTM-Stack' },

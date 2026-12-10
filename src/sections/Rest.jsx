@@ -266,7 +266,6 @@ export function Experience() {
     <Section id="experience">
       <Eyebrow>At a glance</Eyebrow>
       <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
-      <p className="lead">Open to {E.openTo}</p>
       <div className="grid g2">
         <details className="card resume-drop">
           <summary>

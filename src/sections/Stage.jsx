@@ -130,7 +130,7 @@ export default function Stage() {
           </div>
           <div className="hero-copy__right">
             <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
-            <p>Growth Security & Compliance Specialist (GTM) at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M. Open to GTM Engineer, Growth Engineer and RevOps roles.</p>
+            <p>Growth Security & Compliance Specialist (GTM) at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.</p>
             <div className="chips">
               {HERO_STATS.map((s) => (
                 <span className="chip" key={s.label} title={s.title}>
