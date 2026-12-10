@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { GUARD_ACTIONS, LEARNING, LIFECYCLE, LIFECYCLE_EXAMPLE, RULES, SIMULATOR } from '../data/demo-data.js'
-import { analyze, betaPdf } from '../lib/stats.js'
+import { GUARDRAIL_NAMES, RULES as STATS_RULES, analyze, betaPdf, readArms } from '../lib/stats.js'
 import { StepArt } from './StepArt.jsx'
-import { AtCompany, Eyebrow, Section, SimBadge, SoWhat, signedPct } from './ui.jsx'
+import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Problem() {
   const items = [
@@ -86,35 +86,68 @@ export function Lifecycle() {
 
 const ARM_COLORS = { A: '#85817a', B: '#3859f9', C: '#c2410c' }
 const pct = (x, d = 0) => `${(x * 100).toFixed(d)}%`
+// A probability for display: never rounds up to 100% or down to 0% unless it is exactly that.
+const prob = (x, d = 1) => {
+  const s = (x * 100).toFixed(d)
+  if (x < 1 && Number(s) >= 100) return `>${(100 - 10 ** -d).toFixed(d)}%`
+  if (x > 0 && Number(s) <= 0) return `<${(10 ** -d).toFixed(d)}%`
+  return `${s}%`
+}
+// A probability next to the bar it is judged against: one more decimal when one decimal would blur the two.
+const probVs = (x, bar) => prob(x, Math.abs(x - bar) < 0.0005 ? 2 : 1)
+const lift = (x) => {
+  if (!Number.isFinite(x)) return 'no upper limit'
+  const v = x * 100
+  // One decimal for small lifts, and near −100% so a lift that isn't a total loss never reads as one.
+  const d = Math.abs(v) < 10 || (v < -99 && v > -100) ? 1 : 0
+  const s = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d })
+  return `${v >= 0 ? '+' : '−'}${s}%`
+}
+const count = (n) => n.toLocaleString('en-US')
+const list = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`)
+const gname = (ns) => list(ns.map((n) => GUARDRAIL_NAMES[n]))
 
-function ArmInput({ k, arm, onChange, label }) {
-  const set = (field) => (e) => {
-    const v = Math.max(0, Math.round(Number(e.target.value) || 0))
-    onChange({ ...arm, [field]: field === 'replies' ? Math.min(v, arm.delivered) : v })
+const FIELDS = [['delivered', 'Delivered'], ['replies', 'Positive replies']]
+const GUARD_FIELDS = [['bounces', 'Bounces'], ['spam', 'Spam complaints'], ['unsubs', 'Unsubscribes']]
+
+function ArmInput({ k, arm, onChange, label, errors, rate }) {
+  const set = (field) => (e) => onChange({ ...arm, [field]: e.target.value })
+  const num = (v) => {
+    const n = Number(String(v).replace(/,/g, ''))
+    return Number.isFinite(n) && n > 0 ? n : 0
   }
+  const del = num(arm.delivered)
+  const sliderMax = { delivered: Math.max(3000, del), replies: Math.max(20, Math.min(del, 300)) }
+  const measured = GUARD_FIELDS.filter(([f]) => String(arm[f]).trim() !== '')
+  const gsum = measured.length
+    ? GUARD_FIELDS.map(([f, l]) => (String(arm[f]).trim() === '' ? `${l.toLowerCase()} not measured` : `${arm[f]} ${l.toLowerCase()}`)).join(' · ')
+    : 'not measured'
   return (
     <div className="arm">
       <div className="arm__head">
         <span className="arm__name"><span className="swatch" style={{ background: ARM_COLORS[k] }} />{label}</span>
-        <span className="mono small muted">{pct(arm.replies / Math.max(1, arm.delivered), 1)} positive</span>
+        <span className="mono small muted">{rate == null ? '–' : `${pct(rate, rate < 0.001 && rate > 0 ? 2 : 1)} positive`}</span>
       </div>
-      <div className="field">
-        <label htmlFor={`${k}-del`}>Delivered</label>
-        <input type="range" min="0" max="3000" step="10" value={arm.delivered} onChange={set('delivered')} aria-label={`${label} delivered`} />
-        <input id={`${k}-del`} type="number" min="0" max="100000" value={arm.delivered} onChange={set('delivered')} />
-      </div>
-      <div className="field">
-        <label htmlFor={`${k}-rep`}>Positive replies</label>
-        <input type="range" min="0" max="120" step="1" value={arm.replies} onChange={set('replies')} aria-label={`${label} positive replies`} />
-        <input id={`${k}-rep`} type="number" min="0" value={arm.replies} onChange={set('replies')} />
-      </div>
-      <details className="guardrails">
-        <summary>Guardrail inputs</summary>
-        {[['bounces', 'Bounces'], ['spam', 'Spam complaints'], ['unsubs', 'Unsubscribes']].map(([f, l]) => (
-          <div className="field" key={f} style={{ marginTop: 8 }}>
+      {FIELDS.map(([f, l]) => (
+        <div key={f}>
+          <div className="field">
             <label htmlFor={`${k}-${f}`}>{l}</label>
-            <span className="mono small muted">{pct(arm[f] / Math.max(1, arm.delivered), 2)}</span>
-            <input id={`${k}-${f}`} type="number" min="0" value={arm[f]} onChange={set(f)} />
+            <input type="range" min="0" max={sliderMax[f]} step={f === 'delivered' ? 10 : 1} value={Math.min(num(arm[f]), sliderMax[f])} onChange={set(f)} aria-label={`${label} ${l.toLowerCase()}`} />
+            <input id={`${k}-${f}`} type="text" inputMode="numeric" autoComplete="off" value={arm[f]} onChange={set(f)} aria-invalid={!!errors[`${k}.${f}`]} aria-describedby={errors[`${k}.${f}`] ? `${k}-${f}-err` : undefined} />
+          </div>
+          {errors[`${k}.${f}`] && <p className="field__err" id={`${k}-${f}-err`}>{errors[`${k}.${f}`]}</p>}
+        </div>
+      ))}
+      <details className="guardrails">
+        <summary>Guardrails: {gsum}</summary>
+        <p className="small muted" style={{ margin: '8px 0 0' }}>Leave a box empty if you don’t track it. An empty box counts as not measured, never as zero.</p>
+        {GUARD_FIELDS.map(([f, l]) => (
+          <div key={f}>
+            <div className="field field--short" style={{ marginTop: 8 }}>
+              <label htmlFor={`${k}-${f}`}>{l}</label>
+              <input id={`${k}-${f}`} type="text" inputMode="numeric" autoComplete="off" placeholder="not measured" value={arm[f]} onChange={set(f)} aria-invalid={!!errors[`${k}.${f}`]} />
+            </div>
+            {errors[`${k}.${f}`] && <p className="field__err">{errors[`${k}.${f}`]}</p>}
           </div>
         ))}
       </details>
@@ -170,31 +203,95 @@ function Curves({ post, keys }) {
   )
 }
 
+const TIER_NEXT = { insufficient: 'low', low: 'medium', medium: 'high' }
+
+// Plain-language reading of the result. Every number comes from the analysis, nothing is typed here.
+function explain(res, arms) {
+  const t = res.treatments.find((x) => x.key === res.chosen)
+  const bar = res.bars.medium
+  const k = res.k
+  const barText = `the ${pct(bar, k > 1 ? 1 : 0)} a win needs${k > 1 ? ` with ${k} challengers` : ''}`
+  const range = `${lift(t.lift.lo)} to ${lift(t.lift.hi)}`
+  const parts = []
+
+  if (res.status === 'too-early' || res.callable === false) {
+    const why = res.blockers.map((b) => (b.kind === 'days' ? 'the planned 7 days haven’t passed' : `arm ${b.key} has ${count(b.got)} delivered and every arm needs ${count(STATS_RULES.minDeliveredToCall)}`))
+    parts.push(`Too early to call: ${list(why)}. Calling a test before then makes false wins more likely.`)
+    parts.push(`So far, ${t.key} beats A with ${probVs(t.pBeat, bar)} probability (a win will need ${pct(bar, k > 1 ? 1 : 0)}).`)
+    return parts
+  }
+  if (!res.guardrailsOk) {
+    const who = res.treatments.map((x) => `${x.key}’s ${gname(x.breaches)} rate`)
+    parts.push(`${list(who)} ${who.length > 1 ? 'are' : 'is'} clearly over the limit, so the test is a loss whatever the replies say.`)
+    if (res.callable && res.blockers.length) parts.push('A clear breach like this may stop a test early.')
+    return parts
+  }
+  if (res.outcome === 'win') {
+    parts.push(`${t.key} beats A with ${probVs(t.pBeat, bar)} probability, above ${barText}.`)
+    const wide = (1 + t.lift.hi) / Math.max(1e-12, 1 + t.lift.lo) > 2 || !Number.isFinite(t.lift.hi)
+    if (t.lift.lo <= 0) parts.push(`${t.key} is probably better, but the 95% interval for its reply rate relative to A, ${range}, still includes no gain or a loss.`)
+    else if (wide) parts.push(`The direction is clear, but the size isn’t: ${t.key}’s reply rate is likely ${range} relative to A (95% interval).`)
+    else parts.push(`${t.key}’s reply rate is likely ${range} relative to A (95% interval).`)
+  } else if (res.outcome === 'loss') {
+    parts.push(`${t.key} beats A with only ${probVs(t.pBeat, 1 - bar)} probability, at or below ${pct(1 - bar, k > 1 ? 1 : 0)}. A is better.`)
+  } else {
+    parts.push(`${t.key} beats A with ${probVs(t.pBeat, bar)} probability. That is between ${pct(1 - bar, k > 1 ? 1 : 0)} and ${pct(bar, k > 1 ? 1 : 0)}, so neither arm wins. Keep the test running or stop it as inconclusive.`)
+  }
+  // Why the confidence is what it is.
+  const [ca, cb] = res.compared
+  const conf = res.confidence
+  if (res.minPositive < STATS_RULES.minPositive) {
+    const low = [ca, cb].filter((key) => arms.find((a) => a.key === key).replies < STATS_RULES.minPositive)
+    parts.push(`${list(low.map((key) => `${key} has ${arms.find((a) => a.key === key).replies} positive replies`))}, and each compared arm needs at least ${STATS_RULES.minPositive} for any confidence.`)
+  } else if (res.caps.length) {
+    const why = []
+    if (res.caps.includes('watch')) why.push(`${t.key}’s ${gname(t.watch)} rate is over its limit, though not clearly (it could still be chance), so the engine allows one re-check after complaints have had 7 more days to arrive`)
+    if (res.caps.includes('unmeasured')) why.push('some guardrails weren’t measured, so the win isn’t proven safe')
+    parts.push(`Confidence is capped at low: ${list(why)}.`)
+  } else if (conf === 'high') {
+    // nothing to add: high is the top tier
+  } else {
+    const next = TIER_NEXT[conf]
+    const need = []
+    if (Math.max(t.pBeat, 1 - t.pBeat) < res.bars[next]) need.push(`${pct(res.bars[next], k > 1 ? 1 : 0)} certainty`)
+    if (res.minDelivered < STATS_RULES.tiers[next].minDelivered) need.push(`${count(STATS_RULES.tiers[next].minDelivered)} delivered in each compared arm (the smaller has ${count(res.minDelivered)})`)
+    parts.push(`${next[0].toUpperCase() + next.slice(1)} confidence would need ${list(need)}.`)
+  }
+  if (res.outcome === 'win' && (conf === 'insufficient' || conf === 'low')) parts.push('A win below medium confidence is recorded, but isn’t strong enough to reuse as a lesson.')
+  return parts
+}
+
 export function Simulator() {
-  const [arms, setArms] = useState(SIMULATOR.defaults)
+  const [raw, setRaw] = useState(() => Object.fromEntries(Object.entries(SIMULATOR.defaults).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([f, n]) => [f, String(n)]))])))
   const [useC, setUseC] = useState(false)
   const [ended, setEnded] = useState(true)
 
   const keys = useC ? ['A', 'B', 'C'] : ['A', 'B']
-  const list = keys.map((k) => ({ key: k, ...arms[k] }))
-  const res = useMemo(() => analyze(list, SIMULATOR, ended), [JSON.stringify(list), ended]) // eslint-disable-line
+  const { arms, errors } = useMemo(() => readArms(keys.map((k) => ({ key: k, ...raw[k] }))), [JSON.stringify(raw), useC]) // eslint-disable-line
+  const valid = Object.keys(errors).length === 0
+  const rateOf = (k, i) => (errors[`${k}.delivered`] || errors[`${k}.replies`] || !arms[i].delivered ? null : arms[i].replies / arms[i].delivered)
+  const res = useMemo(() => (valid ? analyze(arms, { ended }) : null), [valid, JSON.stringify(arms), ended]) // eslint-disable-line
 
-  // Headline: the best treatment's result.
-  const lead = [...res.treatments].sort((a, b) => b.p - a.p)[0]
-  const overall = res.controlFails.length ? 'inconclusive' : res.treatments.some((t) => t.outcome === 'win') ? 'win' : res.treatments.every((t) => t.outcome === 'loss') ? 'loss' : 'inconclusive'
-  const tierWord = lead.tier ? `${lead.tier} bar (${pct(res.bars[lead.tier], lead.tier === 'high' || res.k > 1 ? 1 : 0)})` : 'no bar'
-  let reason
-  if (lead.fails.length) reason = `${lead.key} fails a guardrail (${lead.fails.join(', ')} rate above the example setting), so it counts as a loss.`
-  else if (lead.outcome === 'win') reason = `${lead.key} beats A with ${pct(lead.p)} probability. That clears the ${tierWord}. Guardrails pass.`
-  else if (lead.outcome === 'loss') reason = `${lead.key} beats A with only ${pct(lead.p)} probability, at or below ${pct(1 - res.bars.medium, 1)}. A is better.`
-  else reason = `${lead.key} beats A with ${pct(lead.p)} probability. That is short of the medium bar (${pct(res.bars.medium, 1)}), so keep the test running.`
+  const word = !res ? 'Check the inputs' : { win: 'Win', loss: 'Loss', inconclusive: 'Inconclusive', 'too-early': 'Too early' }[res.status]
+  const cls = !res ? 'inconclusive' : res.status === 'too-early' ? 'inconclusive' : res.status
+  const reason = res ? explain(res, arms) : ['Fix the highlighted boxes. Nothing is calculated from numbers that can’t be real.']
+
+  const warnings = []
+  if (res) {
+    const unmeasured = arms.filter((a) => a.bounces == null || a.spam == null || a.unsubs == null).map((a) => a.key)
+    if (unmeasured.length) warnings.push(['Guardrails not measured', `for arm ${list(unmeasured)}. Enter bounces, spam complaints and unsubscribes to check them.`])
+    if (res.controlNoReplies) warnings.push(['No control replies', 'Arm A has no positive replies, so relative lift has a very wide or open upper end. Read it as a direction only.'])
+    if (res.controlBreaches.length) warnings.push(['Control guardrail', `Arm A’s ${gname(res.controlBreaches)} rate is clearly over its limit. That doesn’t end the test, but check the list and the setup.`])
+    for (const t of res.treatments) if (t.key !== res.chosen && t.watch.length) warnings.push(['Watch', `Arm ${t.key}’s ${gname(t.watch)} rate is over its limit, but on too few events to tell from chance.`])
+    if (res.split?.uneven) warnings.push(['Uneven arms', `The largest arm has ${res.split.ratio.toFixed(1)}× the delivered of the smallest. That’s fine if the split was planned. If you meant an even split, sends aren’t being assigned evenly and the comparison may be biased.`])
+  }
 
   return (
     <Section id="simulator">
       <Eyebrow part="ECU">Demo 1 · A/B test simulator</Eyebrow>
       <h2>Play the operator. Call a winner, or don’t.</h2>
       <SoWhat id="simulator" />
-      <p className="lead">This runs the engine’s method in your browser: a Beta(1,1) prior per arm, 40,000 seeded draws, and confidence tiers at 80%, 90% and 95%. The same inputs always give the same answer.</p>
+      <p className="lead">Enter your own counts. It uses the engine’s model and rules: a Beta(1,1) prior per arm, a win only at 90% probability of beating the control, and confidence tiers that also need enough sends and replies. Every probability is computed exactly, with no random draws, so the same inputs always give the same answer.</p>
       <div className="demo">
         <div className="demo__bar">
           <span className="demo__title">Subject-line test · campaign 1042</span>
@@ -202,12 +299,12 @@ export function Simulator() {
         </div>
         <div className="sim">
           <div className="sim__inputs">
-            <ArmInput k="A" label="Arm A · control" arm={arms.A} onChange={(v) => setArms({ ...arms, A: v })} />
-            <ArmInput k="B" label="Arm B · treatment" arm={arms.B} onChange={(v) => setArms({ ...arms, B: v })} />
-            {useC && <ArmInput k="C" label="Arm C · treatment" arm={arms.C} onChange={(v) => setArms({ ...arms, C: v })} />}
+            <ArmInput k="A" label="Arm A · control" arm={raw.A} errors={errors} rate={rateOf('A', 0)} onChange={(v) => setRaw({ ...raw, A: v })} />
+            <ArmInput k="B" label="Arm B · treatment" arm={raw.B} errors={errors} rate={rateOf('B', 1)} onChange={(v) => setRaw({ ...raw, B: v })} />
+            {useC && <ArmInput k="C" label="Arm C · treatment" arm={raw.C} errors={errors} rate={rateOf('C', 2)} onChange={(v) => setRaw({ ...raw, C: v })} />}
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
               <label className="toggle"><input type="checkbox" checked={useC} onChange={(e) => setUseC(e.target.checked)} /> Add a third arm</label>
-              <label className="toggle"><input type="checkbox" checked={ended} onChange={(e) => setEnded(e.target.checked)} /> Planned end date reached</label>
+              <label className="toggle"><input type="checkbox" checked={ended} onChange={(e) => setEnded(e.target.checked)} /> Planned 7 days have passed</label>
             </div>
             <p className="small muted" style={{ margin: 0 }}>
               Primary metric: positive replies ÷ delivered.{' '}
@@ -222,45 +319,44 @@ export function Simulator() {
                 <span className="small muted">Result</span>
                 <SimBadge />
               </div>
-              <div className={`verdict__word ${overall}`}>{overall === 'win' ? 'Win' : overall === 'loss' ? 'Loss' : 'Inconclusive'}</div>
-              <p>{reason}</p>
+              <div className={`verdict__word ${cls}`}>{word}</div>
+              {res && res.status !== 'too-early' && res.guardrailsOk && <div className="verdict__conf">Confidence: <b>{res.confidence}</b></div>}
+              {reason.map((r) => <p key={r}>{r}</p>)}
             </div>
-            {(res.lowData || res.peeking || res.controlFails.length > 0) && (
+            {warnings.length > 0 && (
               <div className="warnings">
-                {res.lowData && <div className="warn"><b>Not enough data</b> for a normal result: every arm needs at least {SIMULATOR.sampleFloor} delivered.</div>}
-                {res.peeking && <div className="warn"><b>Peeking</b> The planned end date hasn’t been reached. Reading results early makes false wins more likely.</div>}
-                {res.controlFails.length > 0 && <div className="warn"><b>Control guardrail</b> Arm A’s {res.controlFails.join(', ')} rate is above the example setting.</div>}
+                {warnings.map(([b, t]) => <div className="warn" key={b + t}><b>{b}</b> {t}</div>)}
               </div>
             )}
-            <div className="stat-row">
-              {res.treatments.map((t) => (
-                <div key={t.key}>
-                  <div className="k">{pct(t.p, 1)}</div>
-                  <div className="l">P({t.key} beats A)</div>
-                </div>
-              ))}
-              {res.treatments.map((t) => (
-                <div key={`${t.key}-l`}>
-                  <div className="k">{signedPct(t.lift.lo)} to {signedPct(t.lift.hi)}</div>
-                  <div className="l">95% interval, relative lift of {t.key}</div>
-                </div>
-              ))}
-              {useC && (
+            {res && (
+              <div className="stat-row">
+                {res.treatments.map((t) => (
+                  <div key={t.key}>
+                    <div className="k">{prob(t.pBeat)}</div>
+                    <div className="l">P({t.key} beats A)</div>
+                  </div>
+                ))}
+                {res.treatments.map((t) => (
+                  <div key={`${t.key}-l`}>
+                    <div className="k">{lift(t.lift.lo)} to {lift(t.lift.hi)}</div>
+                    <div className="l">95% interval, relative lift of {t.key}</div>
+                  </div>
+                ))}
+                {res.pBest && (
+                  <div>
+                    <div className="k">{keys.map((k, j) => `${k} ${prob(res.pBest[j])}`).join(' · ')}</div>
+                    <div className="l">Probability each arm is best</div>
+                  </div>
+                )}
                 <div>
-                  <div className="k">{keys.map((k, j) => `${k} ${pct(res.pBest[j])}`).join(' · ')}</div>
-                  <div className="l">Probability each arm is best</div>
+                  <div className="k">{pct(res.bars.medium, res.k > 1 ? 1 : 0)}</div>
+                  <div className="l">{res.k > 1 ? `Win bar for ${res.k} challengers: 1 − (1 − 90%) ÷ ${res.k}` : 'Win bar: P(beats A) needed'}</div>
                 </div>
-              )}
-              {useC && (
-                <div>
-                  <div className="k">{pct(res.bars.medium, 1)}</div>
-                  <div className="l">Adjusted medium bar for 2 treatments: 1 − (1 − 90%) ÷ 2</div>
-                </div>
-              )}
-            </div>
-            <Curves post={res.post} keys={keys} />
+              </div>
+            )}
+            {res && <Curves post={res.posts} keys={keys} />}
             <p className="small muted" style={{ margin: 0 }}>
-              Guardrail limits here are example settings (bounce {pct(SIMULATOR.guardrails.bounce, 1)}, spam {pct(SIMULATOR.guardrails.spam, 1)}, unsubscribe {pct(SIMULATOR.guardrails.unsub, 1)}); the engine’s defaults are 3%, 0.1% and 1%. The real engine tunes them per company, and needs at least 100 delivered per arm before an alarm can stop a test; severe spikes stop a test at any size.
+              How it decides: confidence is low at 80% certainty and 300 delivered per compared arm, medium at 90% and 500, high at 95% and 1,000 (bars adjusted when there are more challengers), and every tier needs at least 5 positive replies per compared arm. Guardrail limits are the engine’s defaults: bounces 3% of sent, spam complaints 0.1% and unsubscribes 1% of delivered. A rate over its limit counts as a breach only when chance can’t explain it (exact binomial test at 5%). A test can’t be called before 7 days and 300 delivered per arm, except as a loss on a clear guardrail breach. A real company tunes these limits. Every probability here is checked against independent high-precision math in each build.
             </p>
           </div>
         </div>

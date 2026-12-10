@@ -1,0 +1,2648 @@
+{
+ "_note": "Written by scripts/stats-reference.py. Do not edit by hand.",
+ "cases": [
+  {
+   "name": "site defaults, two arms",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 600,
+     "replies": 12,
+     "bounces": 6,
+     "spam": 0,
+     "unsubs": 3
+    },
+    {
+     "key": "B",
+     "delivered": 600,
+     "replies": 21,
+     "bounces": 7,
+     "spam": 0,
+     "unsubs": 4
+    }
+   ],
+   "p_beat": {
+    "B": 0.9419148081942056
+   },
+   "lift95": {
+    "B": [
+     -0.12286182223659947,
+     2.480667160613148
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "medium",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "medium",
+    "p_beat": {
+     "B": 0.941
+    },
+    "ci95_relative": {
+     "B": [
+      -0.1215,
+      2.4772
+     ]
+    }
+   }
+  },
+  {
+   "name": "site defaults, three arms",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 600,
+     "replies": 12,
+     "bounces": 6,
+     "spam": 0,
+     "unsubs": 3
+    },
+    {
+     "key": "B",
+     "delivered": 600,
+     "replies": 21,
+     "bounces": 7,
+     "spam": 0,
+     "unsubs": 4
+    },
+    {
+     "key": "C",
+     "delivered": 600,
+     "replies": 15,
+     "bounces": 6,
+     "spam": 0,
+     "unsubs": 3
+    }
+   ],
+   "p_beat": {
+    "B": 0.9419148081942056,
+    "C": 0.7165041666036823
+   },
+   "lift95": {
+    "B": [
+     -0.12286182223659947,
+     2.480667160613148
+    ],
+    "C": [
+     -0.4029789809694706,
+     1.6129060965276025
+    ]
+   },
+   "p_best": [
+    0.04130448865434631,
+    0.810869041396555,
+    0.1478264699490981
+   ],
+   "expected": {
+    "bars": {
+     "low": 0.9,
+     "medium": 0.95,
+     "high": 0.975
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "low",
+    "caps": [],
+    "status": "inconclusive",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "low",
+    "p_beat": {
+     "B": 0.941,
+     "C": 0.7167
+    },
+    "ci95_relative": {
+     "B": [
+      -0.1215,
+      2.4772
+     ],
+     "C": [
+      -0.4034,
+      1.6212
+     ]
+    }
+   }
+  },
+  {
+   "name": "Donta's screenshot 10 Dec",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 3000,
+     "replies": 30,
+     "bounces": 6,
+     "spam": 0,
+     "unsubs": 3
+    },
+    {
+     "key": "B",
+     "delivered": 1210,
+     "replies": 0,
+     "bounces": 7,
+     "spam": 0,
+     "unsubs": 4
+    },
+    {
+     "key": "C",
+     "delivered": 600,
+     "replies": 15,
+     "bounces": 6,
+     "spam": 0,
+     "unsubs": 3
+    }
+   ],
+   "p_beat": {
+    "B": 2.6100332074637215e-05,
+    "C": 0.9978814452713768
+   },
+   "lift95": {
+    "B": [
+     -0.997974642288605,
+     -0.6873980517764385
+    ],
+    "C": [
+     0.3630614132432093,
+     3.5791301388650014
+    ]
+   },
+   "p_best": [
+    0.0021185527377105854,
+    7.470439394785688e-09,
+    0.9978814397918495
+   ],
+   "expected": {
+    "bars": {
+     "low": 0.9,
+     "medium": 0.95,
+     "high": 0.975
+    },
+    "chosen": "C",
+    "outcome": "win",
+    "confidence": "medium",
+    "caps": [],
+    "status": "win",
+    "split_uneven": true,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.0,
+     "C": 0.9979
+    },
+    "ci95_relative": {
+     "B": [
+      -0.998,
+      -0.6871
+     ],
+     "C": [
+      0.3709,
+      3.5825
+     ]
+    }
+   }
+  },
+  {
+   "name": "identical arms",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.5
+   },
+   "lift95": {
+    "B": [
+     -0.45495012713274363,
+     0.83469449270664
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "inconclusive",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.5017
+    },
+    "ci95_relative": {
+     "B": [
+      -0.4554,
+      0.8219
+     ]
+    }
+   }
+  },
+  {
+   "name": "nothing sent yet",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 0,
+     "replies": 0,
+     "bounces": null,
+     "spam": null,
+     "unsubs": null
+    },
+    {
+     "key": "B",
+     "delivered": 0,
+     "replies": 0,
+     "bounces": null,
+     "spam": null,
+     "unsubs": null
+    }
+   ],
+   "p_beat": {
+    "B": 0.5
+   },
+   "lift95": {
+    "B": [
+     -0.9499999999999998,
+     18.999999999980936
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "too-early",
+    "split_uneven": null,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.4984
+    },
+    "ci95_relative": {
+     "B": [
+      -0.9504,
+      18.1523
+     ]
+    }
+   }
+  },
+  {
+   "name": "control has no replies",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 800,
+     "replies": 0,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 800,
+     "replies": 9,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9990506465905974
+   },
+   "lift95": {
+    "B": [
+     1.2482334677413878,
+     393.00089984552653
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.9991
+    },
+    "ci95_relative": {
+     "B": [
+      1.2383,
+      397.1546
+     ]
+    }
+   }
+  },
+  {
+   "name": "both zero replies",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 900,
+     "replies": 0,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 900,
+     "replies": 0,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.5
+   },
+   "lift95": {
+    "B": [
+     -0.9743319381608416,
+     37.95892125655212
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "inconclusive",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.5003
+    },
+    "ci95_relative": {
+     "B": [
+      -0.9749,
+      38.41
+     ]
+    }
+   }
+  },
+  {
+   "name": "every email got a reply",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 40,
+     "replies": 40,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 40,
+     "replies": 38,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.12037037037037036
+   },
+   "lift95": {
+    "B": [
+     -0.14983047864653076,
+     0.039078317897140114
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "too-early",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.1226
+    },
+    "ci95_relative": {
+     "B": [
+      -0.1506,
+      0.0397
+     ]
+    }
+   }
+  },
+  {
+   "name": "tiny counts",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 3,
+     "replies": 1,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 4,
+     "replies": 3,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.8333333333333334
+   },
+   "lift95": {
+    "B": [
+     -0.43767770796742056,
+     9.166971428537149
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "too-early",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.8347
+    },
+    "ci95_relative": {
+     "B": [
+      -0.4331,
+      9.2937
+     ]
+    }
+   }
+  },
+  {
+   "name": "huge counts",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 10000000,
+     "replies": 101000,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 10000000,
+     "replies": 102500,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9995843926388105
+   },
+   "lift95": {
+    "B": [
+     0.006115482539835737,
+     0.023663335220132087
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "high",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9996
+    },
+    "ci95_relative": {
+     "B": [
+      0.0062,
+      0.0236
+     ]
+    }
+   }
+  },
+  {
+   "name": "huge vs small",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 2000000,
+     "replies": 20000,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 400,
+     "replies": 9,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9920577156558983
+   },
+   "lift95": {
+    "B": [
+     0.2020054104903628,
+     3.2183172097283537
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "low",
+    "caps": [],
+    "status": "win",
+    "split_uneven": true,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "low",
+    "p_beat": {
+     "B": 0.9923
+    },
+    "ci95_relative": {
+     "B": [
+      0.2081,
+      3.2133
+     ]
+    }
+   }
+  },
+  {
+   "name": "high confidence win",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 2000,
+     "replies": 30,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 2000,
+     "replies": 60,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9993308666626656
+   },
+   "lift95": {
+    "B": [
+     0.29893238858014093,
+     2.0765363332289803
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "high",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9992
+    },
+    "ci95_relative": {
+     "B": [
+      0.2966,
+      2.0777
+     ]
+    }
+   }
+  },
+  {
+   "name": "medium win, 500 per arm",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 520,
+     "replies": 8,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 520,
+     "replies": 19,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9833617635264597
+   },
+   "lift95": {
+    "B": [
+     0.06525403597622548,
+     4.253519727205134
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "medium",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "medium",
+    "p_beat": {
+     "B": 0.9827
+    },
+    "ci95_relative": {
+     "B": [
+      0.0654,
+      4.2425
+     ]
+    }
+   }
+  },
+  {
+   "name": "near the 90% bar",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1500,
+     "replies": 30,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 1500,
+     "replies": 39,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.8618518152699929
+   },
+   "lift95": {
+    "B": [
+     -0.1856101297626941,
+     1.0742417667598465
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "low",
+    "caps": [],
+    "status": "inconclusive",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "low",
+    "p_beat": {
+     "B": 0.8611
+    },
+    "ci95_relative": {
+     "B": [
+      -0.1814,
+      1.0656
+     ]
+    }
+   }
+  },
+  {
+   "name": "clear loss",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1200,
+     "replies": 40,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 1200,
+     "replies": 18,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.001692701739462051
+   },
+   "lift95": {
+    "B": [
+     -0.7387198202754004,
+     -0.22331567232448213
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "loss",
+    "confidence": "high",
+    "caps": [],
+    "status": "loss",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "loss",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.0016
+    },
+    "ci95_relative": {
+     "B": [
+      -0.7393,
+      -0.2237
+     ]
+    }
+   }
+  },
+  {
+   "name": "too early: days",
+   "ended": false,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 2000,
+     "replies": 30,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 2000,
+     "replies": 60,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9993308666626656
+   },
+   "lift95": {
+    "B": [
+     0.29893238858014093,
+     2.0765363332289803
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "high",
+    "caps": [],
+    "status": "too-early",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9992
+    },
+    "ci95_relative": {
+     "B": [
+      0.2966,
+      2.0777
+     ]
+    }
+   }
+  },
+  {
+   "name": "too early: 250 delivered",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 250,
+     "replies": 5,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 250,
+     "replies": 15,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9882141815845304
+   },
+   "lift95": {
+    "B": [
+     0.14005412930075245,
+     6.75467482926277
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "too-early",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.9888
+    },
+    "ci95_relative": {
+     "B": [
+      0.1492,
+      6.7684
+     ]
+    }
+   }
+  },
+  {
+   "name": "spam breach, clear",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 10,
+     "spam": 0,
+     "unsubs": 5
+    },
+    {
+     "key": "B",
+     "delivered": 1000,
+     "replies": 40,
+     "bounces": 10,
+     "spam": 6,
+     "unsubs": 5
+    }
+   ],
+   "p_beat": {
+    "B": 0.9956119611317142
+   },
+   "lift95": {
+    "B": [
+     0.18273971791372579,
+     2.376773958863455
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "loss",
+    "confidence": "high",
+    "caps": [],
+    "status": "loss",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": true,
+       "watch": false,
+       "tail": 0.0005880701017629785
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "loss",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9956
+    },
+    "ci95_relative": {
+     "B": [
+      0.1849,
+      2.3703
+     ]
+    }
+   }
+  },
+  {
+   "name": "unsubscribe on watch",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 10,
+     "spam": 0,
+     "unsubs": 5
+    },
+    {
+     "key": "B",
+     "delivered": 1000,
+     "replies": 45,
+     "bounces": 10,
+     "spam": 0,
+     "unsubs": 13
+    }
+   ],
+   "p_beat": {
+    "B": 0.9992207785221356
+   },
+   "lift95": {
+    "B": [
+     0.3440243107657204,
+     2.7604661285897953
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "low",
+    "caps": [
+     "watch"
+    ],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": true,
+       "tail": 0.20748839809027542
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "low",
+    "p_beat": {
+     "B": 0.9991
+    },
+    "ci95_relative": {
+     "B": [
+      0.3437,
+      2.7558
+     ]
+    }
+   }
+  },
+  {
+   "name": "extreme spam stops early",
+   "ended": false,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 80,
+     "replies": 2,
+     "bounces": 1,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 80,
+     "replies": 3,
+     "bounces": 1,
+     "spam": 3,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.6592170076309211
+   },
+   "lift95": {
+    "B": [
+     -0.7045706513001226,
+     6.268524399936109
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "loss",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "loss",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": true,
+       "watch": false,
+       "tail": 7.755654214244213e-05
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "loss",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.6579
+    },
+    "ci95_relative": {
+     "B": [
+      -0.7074,
+      6.2662
+     ]
+    }
+   }
+  },
+  {
+   "name": "guardrails not measured",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1500,
+     "replies": 20,
+     "bounces": null,
+     "spam": null,
+     "unsubs": null
+    },
+    {
+     "key": "B",
+     "delivered": 1500,
+     "replies": 45,
+     "bounces": null,
+     "spam": null,
+     "unsubs": null
+    }
+   ],
+   "p_beat": {
+    "B": 0.9991726960956359
+   },
+   "lift95": {
+    "B": [
+     0.3405358592391552,
+     2.7693225145108755
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "low",
+    "caps": [
+     "unmeasured"
+    ],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": null
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9991
+    },
+    "ci95_relative": {
+     "B": [
+      0.3407,
+      2.7623
+     ]
+    }
+   }
+  },
+  {
+   "name": "control breaches, treatment fine",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 60,
+     "spam": 0,
+     "unsubs": 5
+    },
+    {
+     "key": "B",
+     "delivered": 1000,
+     "replies": 35,
+     "bounces": 10,
+     "spam": 0,
+     "unsubs": 5
+    }
+   ],
+   "p_beat": {
+    "B": 0.9794360287033516
+   },
+   "lift95": {
+    "B": [
+     0.02194688239160536,
+     1.9926016112522116
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "high",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": true,
+       "watch": false,
+       "tail": 3.6147578871081732e-06
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.98
+    },
+    "ci95_relative": {
+     "B": [
+      0.0229,
+      1.9825
+     ]
+    }
+   }
+  },
+  {
+   "name": "three arms, one breaches",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 1000,
+     "replies": 45,
+     "bounces": 10,
+     "spam": 8,
+     "unsubs": 2
+    },
+    {
+     "key": "C",
+     "delivered": 1000,
+     "replies": 38,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9992207785221356,
+    "C": 0.9916653983758023
+   },
+   "lift95": {
+    "B": [
+     0.3440243107657204,
+     2.7604661285897953
+    ],
+    "C": [
+     0.11835487596891192,
+     2.2231712172004885
+    ]
+   },
+   "p_best": [
+    0.00021907100145724154,
+    0.7821665725238091,
+    0.21761435647473346
+   ],
+   "expected": {
+    "bars": {
+     "low": 0.9,
+     "medium": 0.95,
+     "high": 0.975
+    },
+    "chosen": "C",
+    "outcome": "win",
+    "confidence": "high",
+    "caps": [],
+    "status": "win",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": true,
+       "watch": false,
+       "tail": 1.003187061475638e-05
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9991,
+     "C": 0.9916
+    },
+    "ci95_relative": {
+     "B": [
+      0.3437,
+      2.7558
+     ],
+     "C": [
+      0.1178,
+      2.2262
+     ]
+    }
+   }
+  },
+  {
+   "name": "three arms, both breach",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1000,
+     "replies": 20,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 1000,
+     "replies": 45,
+     "bounces": 10,
+     "spam": 8,
+     "unsubs": 2
+    },
+    {
+     "key": "C",
+     "delivered": 1000,
+     "replies": 38,
+     "bounces": 80,
+     "spam": 0,
+     "unsubs": 2
+    }
+   ],
+   "p_beat": {
+    "B": 0.9992207785221356,
+    "C": 0.9916653983758023
+   },
+   "lift95": {
+    "B": [
+     0.3440243107657204,
+     2.7604661285897953
+    ],
+    "C": [
+     0.11835487596891192,
+     2.2231712172004885
+    ]
+   },
+   "p_best": [
+    0.00021907100145724154,
+    0.7821665725238091,
+    0.21761435647473346
+   ],
+   "expected": {
+    "bars": {
+     "low": 0.9,
+     "medium": 0.95,
+     "high": 0.975
+    },
+    "chosen": "B",
+    "outcome": "loss",
+    "confidence": "high",
+    "caps": [],
+    "status": "loss",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": true,
+       "watch": false,
+       "tail": 1.003187061475638e-05
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": true,
+       "watch": false,
+       "tail": 4.616428860271488e-13
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "loss",
+    "confidence": "high",
+    "p_beat": {
+     "B": 0.9991,
+     "C": 0.9916
+    },
+    "ci95_relative": {
+     "B": [
+      0.3437,
+      2.7558
+     ],
+     "C": [
+      0.1178,
+      2.2262
+     ]
+    }
+   }
+  },
+  {
+   "name": "uneven split",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 3000,
+     "replies": 45,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 900,
+     "replies": 20,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.9358002438584245
+   },
+   "lift95": {
+    "B": [
+     -0.11634692176195971,
+     1.4826227560743432
+    ]
+   },
+   "p_best": null,
+   "expected": {
+    "bars": {
+     "low": 0.8,
+     "medium": 0.9,
+     "high": 0.95
+    },
+    "chosen": "B",
+    "outcome": "win",
+    "confidence": "medium",
+    "caps": [],
+    "status": "win",
+    "split_uneven": true,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "win",
+    "confidence": "medium",
+    "p_beat": {
+     "B": 0.9389
+    },
+    "ci95_relative": {
+     "B": [
+      -0.1125,
+      1.4743
+     ]
+    }
+   }
+  },
+  {
+   "name": "three arms close together",
+   "ended": true,
+   "arms": [
+    {
+     "key": "A",
+     "delivered": 1500,
+     "replies": 30,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "B",
+     "delivered": 1500,
+     "replies": 33,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    },
+    {
+     "key": "C",
+     "delivered": 1500,
+     "replies": 31,
+     "bounces": 0,
+     "spam": 0,
+     "unsubs": 0
+    }
+   ],
+   "p_beat": {
+    "B": 0.6475248451944056,
+    "C": 0.5509910582895411
+   },
+   "lift95": {
+    "B": [
+     -0.3233449954409301,
+     0.7878720129131462
+    ],
+    "C": [
+     -0.3690461680672945,
+     0.6922075905186138
+    ]
+   },
+   "p_best": [
+    0.23654370717218567,
+    0.4632276364393609,
+    0.3002286563884502
+   ],
+   "expected": {
+    "bars": {
+     "low": 0.9,
+     "medium": 0.95,
+     "high": 0.975
+    },
+    "chosen": "B",
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "caps": [],
+    "status": "inconclusive",
+    "split_uneven": false,
+    "guardrails": [
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     },
+     {
+      "bounce": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "spam": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      },
+      "unsub": {
+       "breach": false,
+       "watch": false,
+       "tail": 1.0
+      }
+     }
+    ]
+   },
+   "engine": {
+    "outcome": "inconclusive",
+    "confidence": "insufficient",
+    "p_beat": {
+     "B": 0.6476,
+     "C": 0.5458
+    },
+    "ci95_relative": {
+     "B": [
+      -0.3221,
+      0.7744
+     ],
+     "C": [
+      -0.3706,
+      0.6894
+     ]
+    }
+   }
+  }
+ ]
+}

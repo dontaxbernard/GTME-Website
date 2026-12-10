@@ -107,7 +107,10 @@
     "91%": "same",
     "250,000": "GTM-Stack main 97dc5c9 (6 Dec 2026) docs/implementation.md: load rehearsal at 250,000 accounts (3 Dec 2026)",
     "2": "Donta's 10 Dec report: seed emails sent 2 December 2026; Stack: 2 contacts in the live HubSpot import",
-    "4": "Engine PR 36: 4 gaps found and closed; Stack benchmark 4 of 4 domain variants"
+    "4": "Engine PR 36: 4 gaps found and closed; Stack benchmark 4 of 4 domain variants",
+    "300": "Engine config (gtm-platform main c46b143, gtm/core/config.py): min_delivered_per_arm 300 and low tier 300 delivered",
+    "500,": "Engine brief §2 sample floor (500 delivered per arm); Stack brief AI daily cap default 500 answers",
+    "5%": "Engine stats (gtm/experiments/stats.py): GUARDRAIL_ALPHA = 0.05"
   },
   "demo": {
     "_why": "Fictional demo inputs, outputs, step numbers and axis ticks. Each sits beside a Simulated data badge.",
@@ -126,16 +129,17 @@
       "2.0%",
       "3.5%",
       "94%",
-      "94.1%",
-      "-13%",
-      "+247%",
       "0.0%",
       "2.4%",
       "4.9%",
       "7.3%",
       "9.8%",
       "0.00s",
-      "350"
+      "350",
+      "600",
+      "94.2%",
+      "-12%",
+      "+248%"
     ]
   }
 }
