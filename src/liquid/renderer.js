@@ -14,6 +14,9 @@ import { createPipeline, DEFAULT_PALETTE } from './liquid-pipeline.ts'
 
 const MAX_DPR = 2
 const LIGHT_HEIGHT = 380
+const DROP = 22
+const DROP_LINGER = 2.5
+const TAP_LINGER = 0.9
 
 function bestEffort(cleanup) {
   try {
@@ -75,6 +78,9 @@ export function createRenderer({ canvas, container, cards }) {
   let origin = { left: 0, top: 0, width: 0, height: 0 }
   let pointer = null
   let pointerIdle = Infinity
+  // A liquid droplet that trails the mouse (or a tapped finger) and fuses with
+  // the cards it touches: the part of the effect that reads as liquid.
+  const drop = { x: 0, y: 0, placed: false, until: 0 }
   const light = { x: 0, y: 0, placed: false }
   const cleanups = []
 
@@ -97,13 +103,19 @@ export function createRenderer({ canvas, container, cards }) {
         rotation: 0,
         offsetX: 0,
         offsetY: 0,
-        scale: 1,
+        scale: el.matches(':hover, :focus-visible') ? 1.025 : 1,
         hue: i % 2 ? 1 : 0,
         present: true,
         hovered: el.matches(':hover, :focus-visible'),
         lifted: false,
       })
       i++
+    }
+    if (pointer && time < drop.until) {
+      samples.push({
+        id: 'drop', layer: 'grid', cx: drop.x, cy: drop.y, hw: DROP, hh: DROP, rotation: 0,
+        offsetX: 0, offsetY: 0, scale: 1, hue: 0, present: true, hovered: false, lifted: false,
+      })
     }
     return samples
   }
@@ -136,6 +148,16 @@ export function createRenderer({ canvas, container, cards }) {
     origin = { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
     if (origin.width < 1 || origin.height < 1) return
     updateLight(dt)
+    if (pointer) {
+      if (!drop.placed) {
+        drop.x = pointer.x
+        drop.y = pointer.y
+        drop.placed = true
+      }
+      const follow = 1 - Math.exp(-dt / (reducedMotion ? 0.02 : 0.11))
+      drop.x += (pointer.x - drop.x) * follow
+      drop.y += (pointer.y - drop.y) * follow
+    }
     const liquid = dynamics.update(sample(), dt, [origin.width, origin.height], resized)
     pipeline.update({ liquid, light: [light.x, light.y, LIGHT_HEIGHT], dim: 0 })
     const target = output
@@ -219,9 +241,22 @@ export function createRenderer({ canvas, container, cards }) {
       if (event.pointerType === 'touch') return
       pointer = { x: event.clientX - origin.left, y: event.clientY - origin.top }
       pointerIdle = 0
+      drop.until = time + DROP_LINGER
     })
-    listen(container, 'pointerleave', () => {
+    listen(container, 'pointerdown', (event) => {
+      pointer = { x: event.clientX - origin.left, y: event.clientY - origin.top }
+      pointerIdle = 0
+      if (event.pointerType === 'touch') {
+        drop.placed = false
+        drop.until = time + TAP_LINGER
+      } else {
+        drop.until = time + DROP_LINGER
+      }
+    })
+    listen(container, 'pointerleave', (event) => {
+      if (event.pointerType === 'touch') return
       pointer = null
+      drop.placed = false
     })
 
     // Only draw while the cards are on screen.
