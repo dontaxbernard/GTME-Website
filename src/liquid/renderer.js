@@ -1,18 +1,24 @@
 // Liquid glass under real page cards. Adapted from the vgpu Liquid Layout
 // example (MIT, Vercel; see LICENSE-vgpu.txt). The example's own cards, its
 // Motion frameloop, autoplay script and settings panel are left out: here the
-// cards are the site's own links, laid out by CSS, and this module only reads
-// where they are each frame and pours glass under them.
+// cards are the site's own boxes, laid out by CSS, and this module only reads
+// where the ones on screen are each frame and pours glass under them.
+//
+// The liquid moves in page coordinates, so scrolling does not shake it: only
+// real motion (hover, the droplet, a box changing size) does. Each frame the
+// prims are shifted into the canvas, which `place` keeps over the viewport.
 //
 // Safe to dispose at any point, including before `ready` settles: every await
 // checks `disposed` and releases what it made.
 
 import { clock, frame, init, surface } from 'vgpu'
 
-import { clamp, createDynamics } from './liquid-dynamics.ts'
+import { clamp, createDynamics, PRIM_FLOATS } from './liquid-dynamics.ts'
 import { createPipeline, DEFAULT_PALETTE } from './liquid-pipeline.ts'
 
-const MAX_DPR = 2
+const MAX_DPR = 1.5
+const MAX_CARDS = 24
+const VIEW_MARGIN = 80
 const LIGHT_HEIGHT = 380
 const DROP = 34
 const DROP_LINGER = 2.5
@@ -55,7 +61,7 @@ export function readPalette(root = document.documentElement) {
   const dark = base[0] + base[1] + base[2] < 1
   return {
     base,
-    ink: [...line, dark ? 0.22 : 0.3],
+    ink: [...line, dark ? 0.4 : 0.55],
     // What the glass adds on top of the page so its middle reads as the card surface.
     fill: surfaceColor.map((c, i) => Math.max(0, c - base[i] * 0.98)),
     edge: [...line, dark ? 0.6 : 1],
@@ -63,9 +69,9 @@ export function readPalette(root = document.documentElement) {
 }
 
 /**
- * @param {{ canvas: HTMLCanvasElement, container: HTMLElement, cards: () => Iterable<Element> }} options
+ * @param {{ canvas: HTMLCanvasElement, container: HTMLElement, cards: () => Iterable<Element>, place?: () => void }} options
  */
-export function createRenderer({ canvas, container, cards }) {
+export function createRenderer({ canvas, container, cards, place }) {
   let disposed = false
   let gpu
   let output
@@ -83,30 +89,39 @@ export function createRenderer({ canvas, container, cards }) {
   const drop = { x: 0, y: 0, placed: false, until: 0 }
   const light = { x: 0, y: 0, placed: false }
   const cleanups = []
+  let uid = 0
+  let idle = false
 
   const motionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)')
   let reducedMotion = motionQuery?.matches ?? false
 
+  // Page position of the canvas's top-left corner, updated each frame.
+  let page = { x: 0, y: 0 }
+
   const sample = () => {
     const samples = []
+    const vh = window.innerHeight
     let i = 0
     for (const el of cards()) {
+      if (samples.length >= MAX_CARDS) break
       const rect = el.getBoundingClientRect()
       if (rect.width < 1 || rect.height < 1) continue
+      if (rect.bottom < -VIEW_MARGIN || rect.top > vh + VIEW_MARGIN) continue
+      const hovered = el.matches(':hover, :focus-visible, :focus-within')
       samples.push({
-        id: el.dataset.liquid || String(i),
+        id: el.dataset.liquidId || (el.dataset.liquidId = `c${++uid}`),
         layer: 'grid',
-        cx: rect.left - origin.left + rect.width / 2,
-        cy: rect.top - origin.top + rect.height / 2,
+        cx: rect.left + window.scrollX + rect.width / 2,
+        cy: rect.top + window.scrollY + rect.height / 2,
         hw: rect.width / 2,
         hh: rect.height / 2,
         rotation: 0,
         offsetX: 0,
         offsetY: 0,
-        scale: el.matches(':hover, :focus-visible') ? 1.025 : 1,
+        scale: hovered && rect.height < 600 ? 1.02 : 1,
         hue: i % 2 ? 1 : 0,
         present: true,
-        hovered: el.matches(':hover, :focus-visible'),
+        hovered,
         lifted: false,
       })
       i++
@@ -127,8 +142,8 @@ export function createRenderer({ canvas, container, cards }) {
     let tx = width * (0.5 + 0.34 * Math.cos(orbit))
     let ty = height * (0.24 + 0.12 * Math.sin(orbit * 1.7))
     if (pointer && pointerIdle < 4) {
-      tx = pointer.x
-      ty = pointer.y
+      tx = pointer.x - origin.left
+      ty = pointer.y - origin.top
     }
     if (!light.placed) {
       light.x = tx
@@ -143,26 +158,38 @@ export function createRenderer({ canvas, container, cards }) {
   const render = (dt) => {
     clock(gpu).advance(dt)
     time += dt
+    place?.()
     const rect = canvas.getBoundingClientRect()
     const resized = rect.width !== origin.width || rect.height !== origin.height
     origin = { left: rect.left, top: rect.top, width: rect.width, height: rect.height }
     if (origin.width < 1 || origin.height < 1) return
+    page = { x: rect.left + window.scrollX, y: rect.top + window.scrollY }
     updateLight(dt)
     if (pointer) {
+      const px = pointer.x + window.scrollX
+      const py = pointer.y + window.scrollY
       if (!drop.placed) {
-        drop.x = pointer.x
-        drop.y = pointer.y
+        drop.x = px
+        drop.y = py
         drop.placed = true
       }
       const follow = 1 - Math.exp(-dt / (reducedMotion ? 0.02 : 0.11))
-      drop.x += (pointer.x - drop.x) * follow
-      drop.y += (pointer.y - drop.y) * follow
+      drop.x += (px - drop.x) * follow
+      drop.y += (py - drop.y) * follow
     }
-    const liquid = dynamics.update(sample(), dt, [origin.width, origin.height], resized)
+    const samples = sample()
+    const liquid = dynamics.update(samples, dt, [origin.width, origin.height], resized)
+    // Page space -> canvas space.
+    for (let i = 0; i < liquid.count; i++) {
+      liquid.data[i * PRIM_FLOATS] -= page.x
+      liquid.data[i * PRIM_FLOATS + 1] -= page.y
+    }
     pipeline.update({ liquid, light: [light.x, light.y, LIGHT_HEIGHT], dim: 0 })
     const target = output
     const chain = pipeline
     frame(gpu, (current) => chain.encode(current, target))
+    // Nothing on screen and nothing still melting away: rest until the page moves.
+    idle = samples.length === 0 && liquid.count === 0
   }
 
   const loop = (now) => {
@@ -178,11 +205,13 @@ export function createRenderer({ canvas, container, cards }) {
       onFail?.(error)
       return
     }
+    if (idle) return
     raf = requestAnimationFrame(loop)
   }
 
   const start = () => {
     if (!raf && !disposed && visible && pipeline) {
+      idle = false
       last = 0
       raf = requestAnimationFrame(loop)
     }
@@ -239,13 +268,15 @@ export function createRenderer({ canvas, container, cards }) {
     // Light follows a mouse; touch leaves it drifting.
     listen(container, 'pointermove', (event) => {
       if (event.pointerType === 'touch') return
-      pointer = { x: event.clientX - origin.left, y: event.clientY - origin.top }
+      pointer = { x: event.clientX, y: event.clientY }
       pointerIdle = 0
       drop.until = time + DROP_LINGER
+      start()
     })
     listen(container, 'pointerdown', (event) => {
-      pointer = { x: event.clientX - origin.left, y: event.clientY - origin.top }
+      pointer = { x: event.clientX, y: event.clientY }
       pointerIdle = 0
+      start()
       if (event.pointerType === 'touch') {
         drop.placed = false
         drop.until = time + TAP_LINGER
@@ -258,6 +289,10 @@ export function createRenderer({ canvas, container, cards }) {
       pointer = null
       drop.placed = false
     })
+
+    // Wake from rest when the page scrolls or resizes.
+    listen(window, 'scroll', start, { passive: true })
+    listen(window, 'resize', start)
 
     // Only draw while the cards are on screen.
     const seen = new IntersectionObserver(

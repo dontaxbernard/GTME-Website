@@ -165,6 +165,7 @@ export function createPipeline(gpu: Gpu, size: Size, dpr: number, initialLook: L
           panelLift: 0,
           fill: [...DEFAULT_PALETTE.fill, 0],
           edge: [...DEFAULT_PALETTE.edge],
+          base: [...DEFAULT_PALETTE.base, 1],
         },
       },
     }),
@@ -218,7 +219,7 @@ export function createPipeline(gpu: Gpu, size: Size, dpr: number, initialLook: L
     },
     setPalette(palette) {
       effects.backdrop.set({ backdrop: { base: [...palette.base, 1], ink: [...palette.ink] } });
-      effects.shade.set({ shade: { fill: [...palette.fill, 0], edge: [...palette.edge] } });
+      effects.shade.set({ shade: { fill: [...palette.fill, 0], edge: [...palette.edge], base: [...palette.base, 1] } });
     },
     update(input) {
       const { liquid } = input;

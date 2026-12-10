@@ -706,12 +706,10 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
   .fold__panel { padding: 6px 12px 18px; }
 }
 
-/* Liquid glass under the summary cards (WebGPU only; plain cards elsewhere) */
-.liquid { position: relative; }
-.liquid { --bleed-x: min(28px, var(--gutter)); }
-.liquid__canvas { position: absolute; z-index: -1; top: -28px; left: calc(-1 * var(--bleed-x)); width: calc(100% + 2 * var(--bleed-x)); height: calc(100% + 56px); max-width: none; display: block; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
-.liquid.is-on .liquid__canvas { opacity: 1; }
-.liquid.is-on [data-liquid] { background: transparent; border-color: transparent; }
-.liquid.is-on [data-liquid]:hover { border-color: transparent; }
-.liquid.is-on [data-liquid]:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .liquid__canvas { transition: none; } }
+/* Liquid glass under every top-level text box (WebGPU only; plain boxes elsewhere) */
+.liquid-layer { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100vh; max-width: none; display: block; pointer-events: none; opacity: 0; transition: opacity .5s ease; will-change: transform; }
+.liquid-on .liquid-layer { opacity: 1; }
+.liquid-on main.content .card:not(.card .card) { background: transparent !important; border-color: transparent; }
+.liquid-on main.content .card:not(.card .card):hover { border-color: transparent; }
+.liquid-on main.content a.card:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .liquid-layer { transition: none; } }

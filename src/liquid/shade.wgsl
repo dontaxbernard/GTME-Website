@@ -39,6 +39,8 @@ struct Shade {
   // surface; edge = the rim hairline colour, a = its strength.
   fill: vec4f,
   edge: vec4f,
+  // The plain page colour: the grid only shows where the glass bends it.
+  base: vec4f,
 }
 
 @group(0) @binding(0) var fieldTex: texture_2d<f32>;
@@ -234,11 +236,11 @@ fn gridShade(uv: vec2f, centre: vec4f) -> vec3f {
   let d = centre.r;
   let fade = gridFade();
   if (deep(d)) {
-    return clearGlass(backdropAt(uv) * (1.0 - shadowAt(uv)), centre.b, centre.a, uv) * fade;
+    return clearGlass(shade.base.rgb * (1.0 - shadowAt(uv)), centre.b, centre.a, uv) * fade;
   }
   // A fine dark hairline just outside the edge keeps the silhouette crisp.
   let hairline = 0.1 * exp(-max(d, 0.0) / 0.7);
-  let outside = backdropAt(uv) * (1.0 - shadowAt(uv)) * (1.0 - hairline);
+  let outside = shade.base.rgb * (1.0 - shadowAt(uv)) * (1.0 - hairline);
   if (d > 2.0) {
     return outside * fade;
   }
