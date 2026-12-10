@@ -709,7 +709,7 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 /* Liquid glass under the summary cards (WebGPU only; plain cards elsewhere) */
 .liquid { position: relative; }
 .liquid { --bleed-x: min(28px, var(--gutter)); }
-.liquid__canvas { position: absolute; z-index: -1; top: -28px; left: calc(-1 * var(--bleed-x)); width: calc(100% + 2 * var(--bleed-x)); height: calc(100% + 56px); display: block; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.liquid__canvas { position: absolute; z-index: -1; top: -28px; left: calc(-1 * var(--bleed-x)); width: calc(100% + 2 * var(--bleed-x)); height: calc(100% + 56px); max-width: none; display: block; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
 .liquid.is-on .liquid__canvas { opacity: 1; }
 .liquid.is-on [data-liquid] { background: transparent; border-color: transparent; }
 .liquid.is-on [data-liquid]:hover { border-color: transparent; }

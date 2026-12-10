@@ -52,7 +52,7 @@ export function readPalette(root = document.documentElement) {
   const dark = base[0] + base[1] + base[2] < 1
   return {
     base,
-    ink: [...line, dark ? 0.35 : 0.45],
+    ink: [...line, dark ? 0.22 : 0.3],
     // What the glass adds on top of the page so its middle reads as the card surface.
     fill: surfaceColor.map((c, i) => Math.max(0, c - base[i] * 0.98)),
     edge: [...line, dark ? 0.55 : 0.75],

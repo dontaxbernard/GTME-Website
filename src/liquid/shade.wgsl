@@ -70,7 +70,7 @@ const VGPU_TINT = vec3f(1.0, 0.42, 0.12);
 const MOTION_TINT = vec3f(0.92, 0.84, 0.7);
 // Drop shadow: offset (CSS px), falloff and strength.
 const SHADOW_OFFSET = vec2f(4.0, 14.0);
-const SHADOW_FALLOFF = 26.0;
+const SHADOW_FALLOFF = 14.0;
 const SHADOW = 0.1;
 // How far (CSS px) inside the shape the shadow fades out.
 const SHADOW_INNER = 18.0;
@@ -141,7 +141,11 @@ fn rimBand(s: f32, width: f32) -> f32 {
 fn shadowAt(uv: vec2f) -> f32 {
   let d = fieldAt(uv - SHADOW_OFFSET / shade.viewport).r;
   let inside = smoothstep(-SHADOW_INNER, 0.0, d);
-  return select(inside, exp(-d / SHADOW_FALLOFF), d > 0.0) * SHADOW;
+  // Site change: the shadow fades out before the canvas edge, so no seam shows
+  // where the canvas meets the page.
+  let p = uv * shade.viewport;
+  let edge = min(min(p.x, shade.viewport.x - p.x), min(p.y, shade.viewport.y - p.y));
+  return select(inside, exp(-d / SHADOW_FALLOFF), d > 0.0) * SHADOW * smoothstep(0.0, 22.0, edge);
 }
 
 fn gridFade() -> f32 {
