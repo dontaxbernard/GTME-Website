@@ -310,7 +310,7 @@ p.small { max-width: 56ch; }
 .field { display: grid; grid-template-columns: 110px 1fr 84px; gap: 10px; align-items: center; font-size: 14px; }
 .field + .field { margin-top: 8px; }
 .field label { color: var(--text-2); }
-.field input[type='number'] { width: 100%; padding: 6px 8px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); font-family: var(--mono); font-size: 14px; }
+.field input[type='number'], .field input[type='text'] { width: 100%; padding: 6px 8px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--surface); font-family: var(--mono); font-size: 14px; }
 input[type='range'] { width: 100%; accent-color: var(--accent); }
 details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--text-2); margin-top: 10px; }
 .toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14.5px; }
@@ -322,6 +322,11 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .verdict__word.loss { color: var(--bad); }
 .verdict__word.inconclusive { color: var(--warn); }
 .verdict p { margin: 8px 0 0; }
+.verdict__conf { margin-top: 10px; font-size: 14px; color: var(--text-2); }
+.verdict__conf b { color: var(--text); font-weight: 500; }
+.field input[aria-invalid='true'] { border-color: var(--bad); }
+.field__err { margin: 4px 0 0; font-size: 13px; color: var(--bad); text-align: right; }
+.field--short { grid-template-columns: 1fr 140px; }
 .warnings { display: grid; gap: 8px; }
 .warn { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-sm); background: var(--warn-soft); color: var(--text); font-size: 14px; }
 .warn b { color: var(--warn); font-weight: 500; }
