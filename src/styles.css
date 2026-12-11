@@ -720,3 +720,10 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .liquid-on main.content .card:not(.card .card):hover { border-color: transparent; }
 .liquid-on main.content a.card:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .liquid-layer { transition: none; } }
+
+/* Clay University badge in the hero. The logo keeps its own colors on the white plate it ships on. */
+.training { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; text-decoration: none; color: rgba(244,243,240,0.72); font-size: 13px; }
+.training__logo { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: var(--r-sm); background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.2); transition: transform .2s; }
+.training__logo img { display: block; height: 22px; width: auto; }
+.training:hover .training__logo, .training:focus-visible .training__logo { transform: translateY(-1px); }
+.training:hover .training__status { color: rgba(244,243,240,0.92); }

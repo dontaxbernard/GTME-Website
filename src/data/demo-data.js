@@ -393,6 +393,10 @@ export const VIDEO = {
 export const EXPERIENCE = {
   // Donta's resume (latest version 2026-12-04, 04:30 UTC). The Experience card is a dropdown that links to it.
   resume: '/donta-wade-resume.pdf',
+  // Clay University: Donta is in a cohort, certification in progress, not certified yet (Donta's wording, 2026-12-11). Logo from university.clay.com.
+  training: [
+    { logo: '/badges/clay-university.webp', name: 'Clay University', status: 'Clay University cohort · certification in progress', href: 'https://university.clay.com/' },
+  ],
   roles: [
     {
       title: 'Growth Security & Compliance Specialist (GTM)',

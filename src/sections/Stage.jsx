@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
+import { EXPERIENCE, HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
 
 const PARTS = ALL_PARTS.filter((p) => TOUR_IDS.includes(p.id))
 import { INTRO_STOPS, STOPS } from '../three/stops.js'
@@ -127,6 +127,12 @@ export default function Stage() {
             <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
             <h1>Outbound, run like an experiment.</h1>
+            {EXPERIENCE.training?.map((t) => (
+              <a key={t.name} className="training" href={t.href} target="_blank" rel="noopener" aria-label={t.status}>
+                <span className="training__logo"><img src={t.logo} alt="" width="129" height="20" decoding="async" /></span>
+                <span className="training__status">{t.status}</span>
+              </a>
+            ))}
           </div>
           <div className="hero-copy__right">
             <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
