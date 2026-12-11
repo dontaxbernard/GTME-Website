@@ -9,6 +9,14 @@ import { useEffect, useRef, useState } from 'react'
 // Top-level boxes only: a box nested inside another keeps its own fill.
 const isTopCard = (el) => !el.parentElement?.closest('.card')
 
+// Skip boxes the visitor can't see, such as the content of a closed
+// <details>: browsers still give it a size, so it would get glass where no box
+// shows (the 2026-12-10 compliance-section bug).
+const isShown = (el) =>
+  typeof el.checkVisibility === 'function'
+    ? el.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true })
+    : !(el.closest('details:not([open])') && !el.closest('summary'))
+
 export function LiquidLayer() {
   const canvasRef = useRef(null)
   const [failed, setFailed] = useState(false)
@@ -35,7 +43,7 @@ export function LiquidLayer() {
         renderer = createRenderer({
           canvas,
           container: main,
-          cards: () => Array.from(main.querySelectorAll('.card')).filter(isTopCard),
+          cards: () => Array.from(main.querySelectorAll('.card')).filter((el) => isTopCard(el) && isShown(el)),
         })
         renderer.onFail = fail
         return Promise.resolve(renderer.ready).then(() => {
