@@ -359,6 +359,7 @@ export function About() {
         <div>
           <Eyebrow>About</Eyebrow>
           <h2>Donta Wade</h2>
+          <p className="about__where">Remote (US) · Los Angeles · San Francisco</p>
           <p className="lead" style={{ marginBottom: 0 }}>{BIO}</p>
         </div>
         <div className="btns" style={{ justifyContent: 'flex-start' }}>

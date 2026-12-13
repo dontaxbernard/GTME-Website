@@ -743,3 +743,6 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 /* Optional engine tour button in the hero. */
 .tour-btn { pointer-events: auto; cursor: pointer; background: none; border: 1px solid rgba(244,243,240,0.22); border-radius: 999px; padding: 7px 14px; color: rgba(244,243,240,0.8); font: inherit; font-size: 13px; }
 .tour-btn:hover { color: var(--stage-text); border-color: rgba(244,243,240,0.4); }
+
+/* Markets line under the About name (Donta, 13 Dec 2026: remote US, LA, SF). */
+.about__where { margin: -4px 0 14px; font-family: var(--mono); font-size: 13px; color: var(--text-2); }
