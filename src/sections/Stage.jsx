@@ -4,6 +4,18 @@ import { EXPERIENCE, HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS
 const PARTS = ALL_PARTS.filter((p) => TOUR_IDS.includes(p.id))
 import { INTRO_STOPS, STOPS } from '../three/stops.js'
 import StillCar from './StillCar.jsx'
+import { decalButtons, openRole } from '../lib/roles.js'
+
+// Logos on the near side of the car that open a role (keys match the decals in Car.jsx).
+const CAR_LOGOS = [
+  ['vanta', 'Vanta', 'vanta'],
+  ['twitch', 'Twitch', 'creator'],
+  ['emmys', 'International Emmy Awards', 'emmys'],
+  ['tiktok', 'TikTok', 'creator'],
+  ['standardaero', 'StandardAero', 'standardaero'],
+  ['allied', 'Allied Nationwide Security', 'allied'],
+]
+const roleTitle = (id) => EXPERIENCE.roles.find((r) => r.id === id)?.title
 
 const Scene = lazy(() => import('../three/Scene.jsx'))
 
@@ -38,6 +50,7 @@ export default function Stage() {
   const [still, setStill] = useState(false)
   // The car tour is optional: the hero is one screen until the visitor asks for the tour.
   const [tour, setTour] = useState(false)
+  const [touch, setTouch] = useState(false)
   const pendingStop = useRef(null)
 
   useEffect(() => {
@@ -45,6 +58,7 @@ export default function Stage() {
     const small = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
     const saveData = navigator.connection && navigator.connection.saveData
     setStill(reduced)
+    setTouch(window.matchMedia('(pointer: coarse)').matches)
     setLowPower(small)
     setMode(hasWebGL() && !saveData ? '3d' : 'still')
   }, [])
@@ -130,6 +144,29 @@ export default function Stage() {
           ) : null}
         </div>
         <div className="stage__vignette" />
+
+        {mode === '3d' && (
+          <p className="logo-hint" aria-hidden="true" style={{ opacity: stop === 0 ? 1 : 0 }}>{touch ? 'Tap' : 'Click'} a logo on the car to see that role</p>
+        )}
+
+        {/* Keyboard and screen-reader way into the logo decals; the scene keeps each one over its logo. */}
+        {mode === '3d' && (
+          <div className="decal-keys" style={{ visibility: stop === 0 ? 'visible' : 'hidden' }}>
+            {CAR_LOGOS.map(([key, name, role]) => (
+              <button
+                key={key}
+                type="button"
+                className="decal-key"
+                style={{ display: 'none' }}
+                ref={(el) => (el ? decalButtons.set(key, el) : decalButtons.delete(key))}
+                onClick={() => openRole(role)}
+                aria-label={`${name} logo: open my ${roleTitle(role)} role`}
+              >
+                <span aria-hidden="true">{name}</span>
+              </button>
+            ))}
+          </div>
+        )}
 
         <a className="btn btn--ghost btn--sm stage__skip" href="#summary" style={{ opacity: stop === 0 ? 0 : 1, pointerEvents: stop === 0 ? 'none' : 'auto' }}>Skip the tour ↓</a>
 

@@ -12,6 +12,19 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(150);
     folded.push(await p.evaluate(() => [...document.querySelectorAll('.fold__panel')].map((e) => e.innerText).join('\n')));
   }
+  // Role dialog (opened from the car logos and the Experience list): read every role.
+  const roles = await p.$$eval('.xp-open', (b) => b.length);
+  if (roles) {
+    await p.click('.xp-open');
+    await p.waitForTimeout(150);
+    const n = await p.evaluate(() => document.querySelectorAll('.role-dialog__n').length && +document.querySelector('.role-dialog__n').textContent.match(/of (\d+)/)[1]);
+    for (let i = 0; i < n; i++) {
+      folded.push(await p.$eval('.role-dialog', (d) => d.innerText));
+      await p.click('.role-dialog__nav button:last-child');
+      await p.waitForTimeout(100);
+    }
+    await p.evaluate(() => document.querySelector('.role-dialog').close());
+  }
   let text = await p.evaluate(() => {
     document.querySelectorAll('.reveal').forEach((e) => e.classList.add('is-in'));
     const titles = [...document.querySelectorAll('[title],[aria-label]')].map((e) => (e.getAttribute('title') || '') + ' ' + (e.getAttribute('aria-label') || ''));

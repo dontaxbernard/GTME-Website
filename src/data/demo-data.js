@@ -401,6 +401,8 @@ export const EXPERIENCE = {
     {
       title: 'Growth Security & Compliance Specialist (GTM)',
       org: 'Vanta',
+      id: 'vanta',
+      cases: ['research-agent'],
       when: 'Jan 2026 – present',
       what: 'San Francisco, hybrid. Prospecting founders, CTOs and security leads at 51 to 400 person SaaS, HealthTech, HR Tech and FinTech companies.',
       points: [
@@ -412,6 +414,8 @@ export const EXPERIENCE = {
     {
       title: 'Account Executive (GTME)',
       org: 'Allied Nationwide Security',
+      id: 'allied',
+      cases: [],
       when: 'Jun 2025 – Dec 2025',
       what: 'Los Angeles, CA.',
       points: [
@@ -422,6 +426,8 @@ export const EXPERIENCE = {
     {
       title: 'GTM Engineer Intern',
       org: 'StandardAero',
+      id: 'standardaero',
+      cases: ['enrichment'],
       when: 'Apr 2024 – Apr 2025 · part-time',
       what: 'California.',
       points: [
@@ -431,6 +437,8 @@ export const EXPERIENCE = {
     {
       title: 'Growth Operations Intern',
       org: 'International Emmy Awards',
+      id: 'emmys',
+      cases: [],
       when: 'May 2024 – Nov 2024 · part-time',
       what: 'Los Angeles, hybrid.',
       points: [
@@ -441,6 +449,8 @@ export const EXPERIENCE = {
       resume: false,
       title: 'Independent creator',
       org: 'TikTok, Twitch, Instagram',
+      id: 'creator',
+      cases: [],
       when: 'Sep 2020 – present',
       what: 'Testing hooks every day, the same skill as an opening line that earns the next 30 seconds of a cold call.',
       points: [

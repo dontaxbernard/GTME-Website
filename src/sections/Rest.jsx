@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { openRole } from '../lib/roles.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -271,7 +272,7 @@ export function Experience() {
       <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
       <ul className="xp-list">
         {E.roles.filter((r) => r.resume !== false).map((r) => (
-          <li key={r.title}><b>{r.title}</b><span>{r.org}</span><span className="muted">{r.when}</span></li>
+          <li key={r.title}><b><button type="button" className="xp-open" onClick={() => openRole(r.id)}>{r.title}</button></b><span>{r.org}</span><span className="muted">{r.when}</span></li>
         ))}
         {E.education && <li className="xp-list__edu"><span className="muted">{E.education}</span></li>}
       </ul>
@@ -316,6 +317,66 @@ export function Experience() {
         {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
       </div>
     </Section>
+  )
+}
+
+// One Experience role in a dialog, opened from the car's logo decals or the Experience list.
+export function RoleDialog() {
+  const ref = useRef(null)
+  const [id, setId] = useState(null)
+  const roles = EXPERIENCE.roles
+  const i = roles.findIndex((r) => r.id === id)
+  const r = roles[i]
+  useEffect(() => {
+    const open = (e) => {
+      if (!roles.some((x) => x.id === e.detail)) return
+      setId(e.detail)
+      if (!ref.current.open) ref.current.showModal()
+    }
+    window.addEventListener('open-role', open)
+    return () => window.removeEventListener('open-role', open)
+  }, [roles])
+  const go = (step) => setId(roles[(i + step + roles.length) % roles.length].id)
+  const close = () => ref.current.close()
+  const cases = r ? CASES.filter((c) => r.cases?.includes(c.id)) : []
+  return (
+    <dialog
+      ref={ref}
+      className="role-dialog"
+      aria-labelledby="role-dialog-title"
+      onClick={(e) => e.target === ref.current && close()}
+      onClose={() => setId(null)}
+    >
+      {r && (
+        <div className="role-dialog__body">
+          <div className="role-dialog__top">
+            <span className="role-dialog__n">Experience · {i + 1} of {roles.length}</span>
+            <button type="button" className="role-dialog__close" onClick={close} aria-label="Close">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            </button>
+          </div>
+          <h2 id="role-dialog-title">{r.title}</h2>
+          <p className="role-dialog__meta">{r.org} <span className="muted">· {r.when}</span></p>
+          <p className="role-dialog__what">{r.what}</p>
+          <ul className="role-dialog__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          {cases.length > 0 && (
+            <div className="role-dialog__cases">
+              {cases.map((c) => (
+                <a key={c.id} className="role-dialog__case" href={`#case-${c.id}`} onClick={close}>
+                  <b>{c.name}</b>
+                  <span className="muted">In my portfolio: the problem, the build and the result</span>
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="role-dialog__nav">
+            <button type="button" className="btn btn--line btn--sm" onClick={() => go(-1)} aria-label={`Previous role: ${roles[(i - 1 + roles.length) % roles.length].org}`}>← Previous</button>
+            {r.resume !== false && <a className="btn btn--line btn--sm" href={EXPERIENCE.resume} target="_blank" rel="noopener">Resume (PDF)</a>}
+            <button type="button" className="btn btn--line btn--sm" onClick={() => go(1)} aria-label={`Next role: ${roles[(i + 1) % roles.length].org}`}>Next →</button>
+          </div>
+        </div>
+      )}
+    </dialog>
   )
 }
 
