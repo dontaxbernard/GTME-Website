@@ -139,9 +139,11 @@ export default function Stage() {
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
           <div>
-            <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
-            <h1>Outbound, run like an experiment.</h1>
+            <h1>
+              <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
+              Outbound, run like an experiment.
+            </h1>
             {EXPERIENCE.training?.map((t) => (
               <a key={t.name} className="training" href={t.href} target="_blank" rel="noopener" aria-label={t.status}>
                 <span className="training__logo"><img src={t.logo} alt="" width="129" height="20" decoding="async" /></span>

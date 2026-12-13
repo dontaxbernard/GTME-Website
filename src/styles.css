@@ -524,7 +524,8 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
   .attest td:nth-child(2) { white-space: normal; }
   .attest td:last-child { padding-top: 8px; }
 }
-.hero-name { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; color: rgba(244,243,240,0.86); margin-bottom: 12px; }
+.hero-name { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; line-height: 1.4; color: rgba(244,243,240,0.86); margin-bottom: 12px; }
+.hero-copy h1 .hero-name { margin-bottom: 14px; max-width: none; }
 .project { display: flex; flex-direction: column; gap: 12px; }
 .project__kind { font-size: 12.5px; color: var(--text-2); font-family: var(--mono); }
 .project h3 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
