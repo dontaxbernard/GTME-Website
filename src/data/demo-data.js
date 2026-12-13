@@ -613,3 +613,13 @@ export const CASES = [
     links: [['See it', '#projects']],
   },
 ]
+
+// Failed-project post-mortem, from Donta's write-up (2026-12-13). Simulated and real numbers kept apart.
+export const POSTMORTEM = {
+  title: 'The GTM Engine pilot that didn\u2019t launch',
+  goal: 'By Friday 4 December 2026, have the GTM Engine ready to use at a real company: a seed run matching the sending platform exactly, a live pilot to about 230 contacts, and one real setup and offboarding on a company laptop.',
+  happened: 'I built the engineering side hard: 100% line and branch coverage, a 14-rule send guard, ~350 stress and send-path scenarios and security scans in CI. But on 4 December the pilot hadn\u2019t launched. An audit on 6 December scored it at 32% of launch gates. It had made 0 real sends and run 0 real A/B tests. The pilot had 20 verified leads instead of 230, and the campaign sat in Draft.',
+  why: 'I treated \u201cready\u201d as more tests and safeguards, when the real blocker was leads and a first send. Finding leads ate the time: free government-contractor data, then Apollo, then a Clay test I dropped because of cost. Meanwhile I kept hardening code nobody had used yet.',
+  differently: 'Send to a small verified list in the first week, even 20 contacts, and let real replies decide what to harden. Lock the lead source before writing the send path.',
+  kept: 'I now treat the first real send as a launch, with a go/no-go call, a rollback plan and monitoring, not as a test. And I keep simulated and real numbers strictly separate.',
+}

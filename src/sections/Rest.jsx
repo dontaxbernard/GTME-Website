@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { POSTMORTEM, CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
 import { openRole } from '../lib/roles.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
@@ -228,7 +228,18 @@ export function Debugging() {
   return (
     <Section id="debugging">
       <Eyebrow>What broke</Eyebrow>
-      <h2>Two things that broke, and how I fixed them.</h2>
+      <h2>A project that missed its goal, and two things that broke.</h2>
+      <article className="card postmortem">
+        <span className="case__tag">Post-mortem</span>
+        <h3>{POSTMORTEM.title}</h3>
+        <dl className="story">
+          <dt>The goal</dt><dd>{POSTMORTEM.goal}</dd>
+          <dt>What happened</dt><dd>{POSTMORTEM.happened}</dd>
+          <dt>Why it failed</dt><dd>{POSTMORTEM.why}</dd>
+          <dt>What I would do differently</dt><dd>{POSTMORTEM.differently}</dd>
+          <dt>What I kept</dt><dd>{POSTMORTEM.kept}</dd>
+        </dl>
+      </article>
       <div className="grid g2">
         {DEBUG_STORIES.map((s) => (
           <div className="card" key={s.title}>
@@ -408,7 +419,7 @@ export function Portfolio() {
           </article>
         ))}
       </div>
-      <p className="small muted" style={{ marginTop: 16 }}>What went wrong and what I changed: <a href="#debugging">two post-mortems</a>. A short <a href="#walkthrough">video walkthrough</a> of three tools.</p>
+      <p className="small muted" style={{ marginTop: 16 }}>What went wrong and what I changed: <a href="#debugging">a post-mortem and two fixes</a>. A short <a href="#walkthrough">video walkthrough</a> of three tools.</p>
     </Section>
   )
 }
