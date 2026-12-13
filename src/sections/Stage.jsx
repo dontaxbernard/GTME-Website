@@ -51,6 +51,7 @@ export default function Stage() {
   // The car tour is optional: the hero is one screen until the visitor asks for the tour.
   const [tour, setTour] = useState(false)
   const [touch, setTouch] = useState(false)
+  const [can3d, setCan3d] = useState(false)
   const pendingStop = useRef(null)
 
   useEffect(() => {
@@ -60,7 +61,9 @@ export default function Stage() {
     setStill(reduced)
     setTouch(window.matchMedia('(pointer: coarse)').matches)
     setLowPower(small)
-    setMode(hasWebGL() && !saveData ? '3d' : 'still')
+    // Phones show the flat car first and download the 3D car (about 2.5 MB) only when the visitor asks for it.
+    setMode(hasWebGL() && !saveData && !small ? '3d' : 'still')
+    setCan3d(hasWebGL() && !saveData)
   }, [])
 
   // Stop rendering the 3D scene while it is scrolled out of view.
@@ -112,6 +115,7 @@ export default function Stage() {
     requestAnimationFrame(() => goToStop(i))
   }, [tour]) // eslint-disable-line
   const startTour = () => {
+    if (can3d) setMode('3d')
     pendingStop.current = 1
     setTour(true)
   }
@@ -140,11 +144,18 @@ export default function Stage() {
               </Suspense>
             </SceneGuard>
           ) : mode === 'still' ? (
-            <StillCar />
+            can3d ? (
+              <button type="button" className="still-load" tabIndex={-1} onClick={() => setMode('3d')}>
+                <StillCar />
+              </button>
+            ) : <StillCar />
           ) : null}
         </div>
         <div className="stage__vignette" />
 
+        {mode === 'still' && can3d && (
+          <button type="button" className="logo-hint load-3d" style={{ opacity: stop === 0 ? 1 : 0 }} onClick={() => setMode('3d')}>Load the car in 3D</button>
+        )}
         {mode === '3d' && (
           <p className="logo-hint" aria-hidden="true" style={{ opacity: stop === 0 ? 1 : 0 }}>{touch ? 'Tap' : 'Click'} a logo on the car to see that role</p>
         )}
