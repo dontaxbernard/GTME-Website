@@ -163,10 +163,11 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef, carRe
     const heroW = 1 - Math.min(1, Math.max(0, p / 0.8))
     let liftPx = 0
     if (fr.box && heroW > 0 && fr.heroTop > 0) {
-      const top = 76
+      // Phones keep a line under the nav for the "Tap a logo" hint (.logo-hint).
+      const top = size.width <= 760 ? 98 : 76
       const bottom = fr.heroTop - 18
       const room = bottom - top
-      if (room > 160) {
+      if (room > (size.width <= 760 ? 90 : 160)) {
         const project = () => {
           const c = fr.cam
           c.fov = camera.fov; c.aspect = size.width / size.height; c.near = camera.near; c.far = camera.far

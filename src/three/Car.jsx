@@ -63,7 +63,7 @@ function useDecals() {
       roundel,
       hv,
       // Companies Donta has worked with, as single-tone marks (files in public/decals)
-      logo: Object.fromEntries(['vanta-mono', 'standardaero', 'twitch', 'tiktok', 'amp', 'emmys'].map((n) => {
+      logo: Object.fromEntries(['vanta-mono', 'standardaero', 'twitch', 'tiktok', 'amp', 'emmys', 'allied'].map((n) => {
         const t = new THREE.TextureLoader().load(`/decals/${n}.png`)
         t.colorSpace = THREE.SRGBColorSpace
         t.anisotropy = 8
@@ -77,21 +77,28 @@ function useDecals() {
 const MODEL = true
 // Decals for the model, in car space. Each is projected along dir onto the
 // first surface it hits from the from point. Vanta stays on the rear wing endplates.
-const side = (x, y, w, h, map, color) => [1, -1].map((s) => ({ from: [x, y, s * 3], dir: [0, 0, -s], w, h, map, color }))
+// role: the Experience role the logo opens when clicked or tapped (RoleDialog).
+// key names the decal for its keyboard button; only the near side (z > 0) gets one.
+const side = (x, y, w, h, map, color, role, key) => [1, -1].map((s) => ({ from: [x, y, s * 3], dir: [0, 0, -s], w, h, map, color, role, key: role && s > 0 ? key : undefined }))
 const DECALS = {
   rest: (D) => [
-    ...side(-2.42, 0.8, 0.46, 0.122, D.logo['vanta-mono'], '#e6e1d8'),
+    ...side(-2.42, 0.8, 0.46, 0.122, D.logo['vanta-mono'], '#e6e1d8', 'vanta', 'vanta'),
     ...side(2.2, 0.36, 0.26, 0.08, D.logo.amp, '#e6e1d8'),
     ...side(1.35, 0.5, 0.17, 0.17, D.roundel),
+    ...side(0.66, 0.5, 0.32, 0.172, D.logo.emmys, '#e6e1d8', 'emmys', 'emmys'),
+    ...side(0.22, 0.56, 0.15, 0.175, D.logo.allied, '#f4f1ea', 'allied', 'allied'),
   ],
   shell: (D) => [
     { from: [-0.95, 0.6, 3], dir: [0, 0, -1], w: 0.62, h: 0.1, map: D.engine },
     { from: [-0.95, 0.6, -3], dir: [0, 0, 1], w: 0.62, h: 0.1, map: D.stack },
-    ...side(-0.25, 0.56, 0.5, 0.182, D.logo.standardaero, '#2b8cff'),
-    ...side(-0.75, 0.8, 0.17, 0.196, D.logo.tiktok, LOGO_TONE),
-    ...side(-1.4, 0.66, 0.17, 0.192, D.logo.twitch, '#9146ff'),
+    ...side(-0.25, 0.56, 0.5, 0.182, D.logo.standardaero, '#2b8cff', 'standardaero', 'standardaero'),
+    ...side(-0.75, 0.8, 0.17, 0.196, D.logo.tiktok, LOGO_TONE, 'creator', 'tiktok'),
+    ...side(-1.4, 0.66, 0.17, 0.192, D.logo.twitch, '#9146ff', 'creator', 'twitch'),
   ],
 }
+// Built once per texture set, so the projected decals aren't rebuilt on every render.
+let decalCache = null
+const decalsFor = (D) => (decalCache?.D === D ? decalCache : (decalCache = { D, rest: DECALS.rest(D), shell: DECALS.shell(D) }))
 
 // Livery in warm, Clay-like tones: a warm near-black paint with a thin oat
 // pinstripe on top and a fruit-gradient stripe along each side. No marks.
@@ -514,10 +521,10 @@ export default function Car({ active, coverRef, lowPower, still }) {
       {/* Engine cover and sidepods: fade and lift on scroll */}
       {MODEL && (
         <group ref={coverRef}>
-          <Suspense fallback={null}><ModelCar part="shell" M={M} decals={DECALS.shell(D)} /></Suspense>
+          <Suspense fallback={null}><ModelCar part="shell" M={M} decals={decalsFor(D).shell} /></Suspense>
         </group>
       )}
-      {MODEL && <Suspense fallback={null}><ModelCar part="rest" M={M} decals={DECALS.rest(D)} /></Suspense>}
+      {MODEL && <Suspense fallback={null}><ModelCar part="rest" M={M} decals={decalsFor(D).rest} /></Suspense>}
       {MODEL && <Suspense fallback={null}><NearTires /></Suspense>}
       {MODEL && <Suspense fallback={null}><Helmet /></Suspense>}
       {!MODEL && (<>

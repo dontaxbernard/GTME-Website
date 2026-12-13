@@ -16,7 +16,7 @@ export const HERO_STATS = [
 
 // The 11 engine parts, in page order. `section` is the anchor each part opens.
 export const PARTS = [
-  { id: 'ecu', plain: 'the experiment planner', name: 'ECU', system: 'GTM Engine', job: 'Plans, seals and concludes every test with the same statistics', section: 'lifecycle', fact: 'Confidence tiers at 80%, 90% and 95%' },
+  { id: 'ecu', plain: 'the experiment planner', name: 'ECU', system: 'GTM Engine', job: 'Plans, seals and concludes every test with the same statistics', section: 'engine', fact: 'Confidence tiers at 80%, 90% and 95%' },
   { id: 'rev', plain: 'a safety check before any action runs', name: 'Rev limiter', system: 'GTM Engine', job: 'Checks every action against 14 rules before it runs', section: 'guard', fact: 'Fails closed: anything unclear is blocked' },
   { id: 'ers', plain: 'lessons shared across companies', name: 'Energy recovery', system: 'GTM Engine', job: 'Turns results into lessons that carry across companies', section: 'learning', fact: 'Only anonymized codes and aggregate numbers travel' },
   { id: 'fuel', plain: 'CRM data quality', name: 'Fuel system', system: 'GTM Stack', job: 'Grades CRM data and finds duplicate accounts', section: 'stack-data', fact: '80 of 80 planted duplicates found, 0 false hits' },
@@ -24,9 +24,9 @@ export const PARTS = [
   { id: 'cooling', plain: 'reliable data from outside tools', name: 'Cooling', system: 'GTM Stack', job: 'Keeps outside data from being lost, doubled or forged', section: 'stack-reliability', fact: '200 / 6 / 3 down to 0 / 0 / 0' },
   { id: 'turbo', plain: 'account research with citations', name: 'Turbocharger', system: 'GTM Stack', job: 'Writes cited account research, or refuses', section: 'stack-copilot', fact: '34 of 36 golden cases pass' },
   { id: 'gearbox', plain: 'inbound lead routing', name: 'Gearbox', system: 'GTM Stack', job: 'Routes an inbound lead to a rep inside 6 seconds', section: 'stack-inbound', fact: 'Rep and slot in 4.4 s under planted outages' },
-  { id: 'ignition', plain: 'connecting your own accounts', name: 'Ignition', system: 'GTM Stack', job: 'Connects your own accounts: connect, test, turn on', section: 'accounts', fact: 'Nothing turns on until its test passes' },
+  { id: 'ignition', plain: 'connecting a company\'s own accounts', name: 'Ignition', system: 'GTM Stack', job: 'Connects a company\'s own accounts: connect, test, turn on', section: 'accounts', fact: 'Nothing turns on until its test passes' },
   { id: 'tub', plain: 'each company\'s data sealed off from the others', name: 'Monocoque', system: 'Both', job: 'Keeps each company in its own sealed cell', section: 'data', fact: 'Engineering controls, not a legal certification' },
-  { id: 'wheel', plain: 'a clean exit that keeps none of your data', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
+  { id: 'wheel', plain: 'a clean exit that keeps none of a company\'s data', name: 'Quick-release wheel', system: 'GTM Engine', job: 'A clean exit: the tool keeps none of a company’s data', section: 'exit', fact: 'Ends with a removal receipt' },
 ]
 
 // Plain-language walk-through of the six steps. One made-up test is followed
@@ -282,13 +282,13 @@ export const LIMITS = [
   'The engine hasn’t yet read the seed run back to confirm its numbers match the sending platform’s.',
   'GTM Stack’s outbound and inbound run on the synced CRM; the copilot still runs on sample data.',
   'Nothing is written to a CRM yet. Merges, assignments and enrollments are proposed, and a person applies them.',
-  'Only HubSpot has run live; Salesforce sign-in and sync are built. Of the bring-your-own connections, only a Gmail draft has run live. Enrichment, calendars, Outlook, SendGrid and Mailgun are tested against each provider’s published API.',
+  'Only HubSpot has run live; Salesforce sign-in and sync are built. Of the outside connections, only a Gmail draft has run live. Enrichment, calendars, Outlook, SendGrid and Mailgun are tested against each provider’s published API.',
   'Clay reaches GTM Stack through CRM fields; its direct webhook waits on the hosted app. Neither path has run live.',
-  'Inbound topic detection is 79% on an independent held-out set, below the 85% target; a business’s own model is the planned fix.',
+  'Inbound topic detection is 79% on an independent held-out set, below my 85% target.',
   'Only the first email of a sequence is sent; follow-ups need the scheduler.',
-  'Copilot results come from a stand-in model; a business’s own model is measured by the same 36-question test before it is turned on.',
+  'Copilot results come from a stand-in model; any other model has to pass the same 36-question test first.',
   'Inbound latencies are simulated from fixed timings, and billing data is still a mock.',
-  'The hosted, multi-user web app is planned, not built: today it runs from the command line where the business runs it.',
+  'Both projects run from the command line today; there is no hosted web app.',
 ]
 
 export const GLOSSARY = [
@@ -393,10 +393,16 @@ export const VIDEO = {
 export const EXPERIENCE = {
   // Donta's resume (latest version 2026-12-04, 04:30 UTC). The Experience card is a dropdown that links to it.
   resume: '/donta-wade-resume.pdf',
+  // Clay University: Donta is in a cohort, certification in progress, not certified yet (Donta's wording, 2026-12-11). Logo from university.clay.com.
+  training: [
+    { logo: '/badges/clay-university.webp', name: 'Clay University', status: 'Clay University cohort · certification in progress', href: 'https://university.clay.com/' },
+  ],
   roles: [
     {
       title: 'Growth Security & Compliance Specialist (GTM)',
       org: 'Vanta',
+      id: 'vanta',
+      cases: ['research-agent'],
       when: 'Jan 2026 – present',
       what: 'San Francisco, hybrid. Prospecting founders, CTOs and security leads at 51 to 400 person SaaS, HealthTech, HR Tech and FinTech companies.',
       points: [
@@ -408,6 +414,8 @@ export const EXPERIENCE = {
     {
       title: 'Account Executive (GTME)',
       org: 'Allied Nationwide Security',
+      id: 'allied',
+      cases: [],
       when: 'Jun 2025 – Dec 2025',
       what: 'Los Angeles, CA.',
       points: [
@@ -418,6 +426,8 @@ export const EXPERIENCE = {
     {
       title: 'GTM Engineer Intern',
       org: 'StandardAero',
+      id: 'standardaero',
+      cases: ['enrichment'],
       when: 'Apr 2024 – Apr 2025 · part-time',
       what: 'California.',
       points: [
@@ -427,6 +437,8 @@ export const EXPERIENCE = {
     {
       title: 'Growth Operations Intern',
       org: 'International Emmy Awards',
+      id: 'emmys',
+      cases: [],
       when: 'May 2024 – Nov 2024 · part-time',
       what: 'Los Angeles, hybrid.',
       points: [
@@ -437,6 +449,8 @@ export const EXPERIENCE = {
       resume: false,
       title: 'Independent creator',
       org: 'TikTok, Twitch, Instagram',
+      id: 'creator',
+      cases: [],
       when: 'Sep 2020 – present',
       what: 'Testing hooks every day, the same skill as an opening line that earns the next 30 seconds of a cold call.',
       points: [
@@ -445,14 +459,16 @@ export const EXPERIENCE = {
     },
   ],
   education: 'B.A., Cinema and Television Arts · California State University, Northridge · GPA 3.9, Dean\u2019s List · Dec 2024',
-  sellingStack: ['LinkedIn Sales Navigator', 'Gong', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
+  // Donta, 2026-12-13: Apollo and Gong at the highest proficiency; Python is the main language; APIs and webhooks are strong.
+  strongest: ['Apollo', 'Gong', 'Python', 'REST APIs', 'Webhooks'],
+  sellingStack: ['Apollo', 'Gong', 'LinkedIn Sales Navigator', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
   // Each item is backed by code in Donta's public repositories.
-  buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
+  buildStack: ['Python (main language)', 'SQL', 'REST APIs', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
   coreSkills: ['Outbound automation', 'Signal-based prospecting', 'Lead scoring and routing', 'Inbound qualification', 'CRM data quality and dedupe', 'Data enrichment', 'A/B testing and experiment design', 'API integrations', 'Workflow automation', 'AI agents and LLM evals', 'Deliverability guardrails', 'Sequencing'],
   paidAccounts: ['A sending platform', 'Apollo', 'HubSpot', 'Claude'],
   work: [
-    { name: 'GTM Engine', note: 'Outbound changes planned and measured as experiments', href: '#lifecycle', code: 'https://github.com/dontaxbernard/gtm-platform' },
-    { name: 'GTM Stack', note: 'Syncs your CRM read-only, plans outbound and routes inbound on your real data', href: '#stack', code: 'https://github.com/dontaxbernard/GTM-Stack' },
+    { name: 'GTM Engine', note: 'Outbound changes planned and measured as experiments', href: '#engine', code: 'https://github.com/dontaxbernard/gtm-platform' },
+    { name: 'GTM Stack', note: 'Syncs a CRM read-only, plans outbound and routes inbound on real data', href: '#stack', code: 'https://github.com/dontaxbernard/GTM-Stack' },
     { name: 'Research agent at Vanta', note: 'Account research and talk tracks, with evals', href: '#walkthrough', code: '' },
   ],
 }
@@ -489,11 +505,11 @@ export const SKILLS = [
 // Parts shown in the scroll tour. All 11 parts still have their own section on the page.
 export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 
-export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. It\u2019s ready to run the same way on your data.'
+export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. The same method runs unchanged once there\u2019s a real list behind it.'
 
 export const SUMMARY = [
   { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
-  { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack syncs a company’s HubSpot or Salesforce read-only, grades the data, plans outbound from real buying signals, routes inbound sign-ups, and protects the sending domain.', href: '#lifecycle', link: 'How it works' },
+  { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack syncs a company’s HubSpot or Salesforce read-only, grades the data, plans outbound from real buying signals, routes inbound sign-ups, and protects the sending domain.', href: '#engine', link: 'See the projects' },
   { k: 'Proof', t: 'Tested, guarded, measured', d: '1,500+ automated tests in the Engine and 1,318 in GTM Stack, both at 100% line and branch coverage, plus 14 guard rules that block anything unclear and one fail-closed guard on every outside call.', href: '#results', link: 'Results' },
   { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },
   { k: 'Real vs. simulated', t: '0 sends to prospects so far', d: '3 seed emails to my own inboxes, a live read-only HubSpot import and scheduled sync, one Gmail test draft (not sent), and read-only runs against a real sending platform. Everything else is labeled Simulated data.', href: '#limits', link: 'Known limits' },
@@ -531,3 +547,69 @@ export const DELIVERABILITY = {
 
 // What CI really runs, read from .github/workflows in gtm-platform and GTM-Stack (2026-12-10).
 export const CI_LINE = 'In the Engine, every pull request gets lint, type checks, the full test suite at 100% coverage and security scans (Bandit, Semgrep, pip-audit), plus a check that no unattended GitHub run can send. Main is re-tested daily and re-scanned weekly. In GTM Stack, every pull request gets lint, strict types, Bandit, pip-audit, the full test suite at 100% coverage, CodeQL, a secret scan, an 8-criterion standards suite (each check proven by a planted violation) and a CodeRabbit review, and a passing main build becomes a tagged GitHub release. Nothing deploys to a hosted app, because there isn’t one yet.'
+
+
+// Portfolio in the format hiring managers ask for: problem, what I built, stack, measured result,
+// plus the assumption and fallback behind it. Results are real only where marked; the rest say how they were measured.
+export const CASES = [
+  {
+    id: 'research-agent',
+    name: 'Account research agent',
+    where: 'Vanta · in daily use',
+    problem: 'Reps spent about 10 minutes researching each account before reaching out.',
+    built: 'An agent that takes a domain, finds the compliance frameworks the company needs, maps them to buyer personas and drafts a talk track and email for each.',
+    stack: ['Dust', 'Claude', 'Braintrust evals'],
+    result: 'Research down from 10 minutes to 3 per account. Six reps use it daily.',
+    real: true,
+    fallback: 'Every output is scored by evals, so made-up facts and regressions are caught before a rep sees them.',
+    links: [['Watch it', '#walkthrough']],
+  },
+  {
+    id: 'enrichment',
+    name: 'Enrichment and segmentation pipeline',
+    where: 'StandardAero · shipped',
+    problem: 'A multichannel campaign to 55 Tier 1 accounts needed clean, segmented data and a way to see which plays worked.',
+    built: 'A pipeline that enriched and segmented the accounts, then reported results by channel, segment and message.',
+    stack: ['Clay', 'Apollo'],
+    result: 'Engagement up 37%, and effort moved to the winning plays.',
+    real: true,
+    fallback: 'Results were split by channel, segment and message, so one lucky channel couldn\u2019t hide a weak message.',
+    links: [],
+  },
+  {
+    id: 'engine',
+    name: 'GTM Engine',
+    where: 'Personal build · validated in simulation',
+    problem: 'Outbound teams call winners on too little data and lose what they learned when people leave.',
+    built: 'An engine that plans every outbound change as an experiment, seals it, measures it with the same statistics every time and keeps the lesson.',
+    stack: ['Python', 'GitHub Actions', 'Claude Code'],
+    result: '1,500+ automated tests at 100% line and branch coverage, and 14 guard rules. 0 sends to prospects so far.',
+    real: false,
+    fallback: 'Assumes nothing is safe until checked: the guard blocks any action it can\u2019t clearly allow, and a test can\u2019t be called a win before its planned end.',
+    links: [['See it', '#engine'], ['Read the code', 'https://github.com/dontaxbernard/gtm-platform']],
+  },
+  {
+    id: 'stack',
+    name: 'GTM Stack',
+    where: 'Personal build · live read-only on a real CRM',
+    problem: 'Bad CRM data and slow inbound handling quietly waste pipeline.',
+    built: 'Syncs HubSpot or Salesforce read-only, grades the data, plans outbound from buying signals and routes inbound leads to a rep.',
+    stack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks'],
+    result: '1,318 automated tests at 100% coverage. A live read-only HubSpot import and scheduled sync run on real data.',
+    real: false,
+    fallback: 'Webhooks are signature-checked and de-duplicated, failed calls retry, and every write to an outside system waits for a person\u2019s yes.',
+    links: [['See it', '#stack'], ['Read the code', 'https://github.com/dontaxbernard/GTM-Stack']],
+  },
+  {
+    id: 's2',
+    name: 'S2 cold-call cockpit',
+    where: 'Personal build · working prototype',
+    problem: 'Reps go into cold calls without knowing what the person cares about or what to say next.',
+    built: 'A one-page app that builds each call around a persona and industry, reads the prospect\u2019s site for buying signals and drafts the follow-up.',
+    stack: ['HTML and JavaScript', 'Claude API'],
+    result: 'Covers 10 personas, 19 industries and 44 buying signals. Not yet used on live calls.',
+    real: false,
+    fallback: 'Each buying signal has a freshness window, so a rep knows when a trigger is too old to call about.',
+    links: [['See it', '#projects']],
+  },
+]

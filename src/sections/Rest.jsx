@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { openRole } from '../lib/roles.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -142,32 +143,35 @@ export function Results() {
           <div key={r.v}><div className="k">{r.k}</div><div className="l">{r.v}</div></div>
         ))}
       </div>
-      <h3 style={{ marginTop: 40 }}>Live runs</h3>
-      <div className="table-scroll">
-        <table className="tbl">
-          <thead><tr><th>What ran on a real account</th><th>Result</th></tr></thead>
-          <tbody>{LIVE_RUNS.map((r) => <tr key={r.what}><td>{r.what}</td><td className="num">{r.result}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <h3 style={{ marginTop: 40 }}>GTM Stack modules</h3>
-      <div className="table-scroll">
-        <table className="tbl">
-          <thead><tr><th>Module</th><th>Result (fictional 2,000-account sample)</th></tr></thead>
-          <tbody>
-            {STACK_MODULES.map((m) => (
-              <tr key={m.n}><td>{m.n}. {m.name}</td><td className="num">{m.result}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <h3 style={{ marginTop: 40 }}>Benchmark against Clay-class tools</h3>
-      <p className="small muted">December 2026, independent answer keys, never tuned on.</p>
-      <div className="table-scroll">
-        <table className="tbl">
-          <thead><tr><th>Test</th><th>Result</th></tr></thead>
-          <tbody>{BENCHMARK.map((b) => <tr key={b.test}><td>{b.test}</td><td className="num">{b.result}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <details className="note" style={{ marginTop: 28 }}>
+        <summary>Live runs, module results and the benchmark<svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></summary>
+        <h3 style={{ marginTop: 24 }}>Live runs</h3>
+        <div className="table-scroll">
+          <table className="tbl">
+            <thead><tr><th>What ran on a real account</th><th>Result</th></tr></thead>
+            <tbody>{LIVE_RUNS.map((r) => <tr key={r.what}><td>{r.what}</td><td className="num">{r.result}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <h3 style={{ marginTop: 24 }}>GTM Stack modules</h3>
+        <div className="table-scroll">
+          <table className="tbl">
+            <thead><tr><th>Module</th><th>Result (fictional 2,000-account sample)</th></tr></thead>
+            <tbody>
+              {STACK_MODULES.map((m) => (
+                <tr key={m.n}><td>{m.n}. {m.name}</td><td className="num">{m.result}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 style={{ marginTop: 24 }}>Benchmark against Clay-class tools</h3>
+        <p className="small muted">December 2026, independent answer keys, never tuned on.</p>
+        <div className="table-scroll">
+          <table className="tbl">
+            <thead><tr><th>Test</th><th>Result</th></tr></thead>
+            <tbody>{BENCHMARK.map((b) => <tr key={b.test}><td>{b.test}</td><td className="num">{b.result}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
     </Section>
   )
 }
@@ -178,7 +182,7 @@ export function Status() {
       <Eyebrow>Status</Eyebrow>
       <h2>Exactly what has and hasn’t been proven yet.</h2>
       <p className="honest-line">{HONEST_LINE.split(' · ').map((t) => <span key={t}>{t}</span>)}</p>
-      <p className="lead">Beta. The build is complete; the launch checks are not. Nothing has been sent to real prospects as of 10 December 2026.</p>
+      <p className="lead">Both projects are built and tested. Nothing has been sent to real prospects as of 10 December 2026.</p>
       <div className="cols2">
         <div className="card">
           <h3>Proven, in simulation and read-only</h3>
@@ -266,6 +270,13 @@ export function Experience() {
     <Section id="experience">
       <Eyebrow>At a glance</Eyebrow>
       <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
+      <ul className="xp-list">
+        {E.roles.filter((r) => r.resume !== false).map((r) => (
+          <li key={r.title}><b><button type="button" className="xp-open" onClick={() => openRole(r.id)}>{r.title}</button></b><span>{r.org}</span><span className="muted">{r.when}</span></li>
+        ))}
+        {E.education && <li className="xp-list__edu"><span className="muted">{E.education}</span></li>}
+      </ul>
+      <div className="strongest"><span className="small muted">Strongest</span><ul className="tags">{E.strongest.map((t) => <li key={t}>{t}</li>)}</ul></div>
       <div className="grid g2">
         <details className="card resume-drop">
           <summary>
@@ -300,23 +311,104 @@ export function Experience() {
           </div>
         </details>
       </div>
-      <div className="grid g3" style={{ marginTop: 16 }}>
-        {E.work.map((w) => (
-          <div className="card" key={w.name}>
-            <h3 style={{ marginTop: 0 }}>{w.name}</h3>
-            <p className="small muted">{w.note}</p>
-            <div className="btns">
-              <a className="btn btn--line btn--sm" href={w.href}>See it</a>
-              {w.code && <a className="btn btn--line btn--sm" href={w.code} rel="noopener">Read the code</a>}
-            </div>
-          </div>
-        ))}
-      </div>
       <div className="btns" style={{ marginTop: 20 }}>
         {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
         {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
         {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
       </div>
+    </Section>
+  )
+}
+
+// One Experience role in a dialog, opened from the car's logo decals or the Experience list.
+export function RoleDialog() {
+  const ref = useRef(null)
+  const [id, setId] = useState(null)
+  const roles = EXPERIENCE.roles
+  const i = roles.findIndex((r) => r.id === id)
+  const r = roles[i]
+  useEffect(() => {
+    const open = (e) => {
+      if (!roles.some((x) => x.id === e.detail)) return
+      setId(e.detail)
+      if (!ref.current.open) ref.current.showModal()
+    }
+    window.addEventListener('open-role', open)
+    return () => window.removeEventListener('open-role', open)
+  }, [roles])
+  const go = (step) => setId(roles[(i + step + roles.length) % roles.length].id)
+  const close = () => ref.current.close()
+  const cases = r ? CASES.filter((c) => r.cases?.includes(c.id)) : []
+  return (
+    <dialog
+      ref={ref}
+      className="role-dialog"
+      aria-labelledby="role-dialog-title"
+      onClick={(e) => e.target === ref.current && close()}
+      onClose={() => setId(null)}
+    >
+      {r && (
+        <div className="role-dialog__body">
+          <div className="role-dialog__top">
+            <span className="role-dialog__n">Experience · {i + 1} of {roles.length}</span>
+            <button type="button" className="role-dialog__close" onClick={close} aria-label="Close">
+              <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+            </button>
+          </div>
+          <h2 id="role-dialog-title">{r.title}</h2>
+          <p className="role-dialog__meta">{r.org} <span className="muted">· {r.when}</span></p>
+          <p className="role-dialog__what">{r.what}</p>
+          <ul className="role-dialog__points">{r.points.map((p) => <li key={p}>{p}</li>)}</ul>
+          {cases.length > 0 && (
+            <div className="role-dialog__cases">
+              {cases.map((c) => (
+                <a key={c.id} className="role-dialog__case" href={`#case-${c.id}`} onClick={close}>
+                  <b>{c.name}</b>
+                  <span className="muted">In my portfolio: the problem, the build and the result</span>
+                </a>
+              ))}
+            </div>
+          )}
+          <div className="role-dialog__nav">
+            <button type="button" className="btn btn--line btn--sm" onClick={() => go(-1)} aria-label={`Previous role: ${roles[(i - 1 + roles.length) % roles.length].org}`}>← Previous</button>
+            {r.resume !== false && <a className="btn btn--line btn--sm" href={EXPERIENCE.resume} target="_blank" rel="noopener">Resume (PDF)</a>}
+            <button type="button" className="btn btn--line btn--sm" onClick={() => go(1)} aria-label={`Next role: ${roles[(i + 1) % roles.length].org}`}>Next →</button>
+          </div>
+        </div>
+      )}
+    </dialog>
+  )
+}
+
+// Portfolio: each project as problem, build, stack, result, and the assumption or fallback behind it.
+export function Portfolio() {
+  return (
+    <Section id="portfolio">
+      <Eyebrow>Portfolio</Eyebrow>
+      <h2>Five things I built: the problem, the build, the stack and the result.</h2>
+      <p className="lead">Results from real work are marked Real result. My personal builds say exactly how they were measured.</p>
+      <div className="cases">
+        {CASES.map((c) => (
+          <article className="card case" key={c.id} id={`case-${c.id}`}>
+            <div className="case__head">
+              <h3>{c.name}</h3>
+              <span className={`case__tag ${c.real ? 'is-real' : ''}`}>{c.real ? 'Real result' : c.where.split(' · ')[1]}</span>
+            </div>
+            <span className="small muted">{c.where.split(' · ')[0]}</span>
+            <dl className="story">
+              <dt>Problem</dt><dd>{c.problem}</dd>
+              <dt>What I built</dt><dd>{c.built}</dd>
+              <dt>Result</dt><dd>{c.result}</dd>
+              <dt>Assumptions and fallbacks</dt><dd>{c.fallback}</dd>
+            </dl>
+            <ul className="tags">{c.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+            {c.links.length > 0 && (
+              <div className="btns">{c.links.map(([l, h]) => <a key={l} className="btn btn--line btn--sm" href={h} rel={h.startsWith('http') ? 'noopener' : undefined}>{l}</a>)}</div>
+            )}
+          </article>
+        ))}
+      </div>
+      <p className="small muted" style={{ marginTop: 16 }}>What went wrong and what I changed: <a href="#debugging">two post-mortems</a>. A short <a href="#walkthrough">video walkthrough</a> of three tools.</p>
     </Section>
   )
 }
@@ -346,6 +438,9 @@ export function Skills() {
   )
 }
 
+// Two-line bio from Donta's resume (2026-12-04) and verified site facts.
+const BIO = 'I sell security and compliance software to CISOs, CTOs and CIOs at fast-growing companies as a Growth Security & Compliance Specialist (GTM) at Vanta, and before that I closed $1.7M as an Account Executive. On my own time I build the systems behind outbound: the GTM Engine, GTM Stack and S2, each tested and labeled honestly, with 0 sends to prospects so far.'
+
 export function About() {
   return (
     <Section id="about" style={{ borderTop: '1px solid var(--line)' }}>
@@ -353,10 +448,8 @@ export function About() {
         <div>
           <Eyebrow>About</Eyebrow>
           <h2>Donta Wade</h2>
-          <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a Growth Security & Compliance Specialist (GTM) at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I build GTM Stack, which companies run on their own CRM: read-only by default, with every write and send waiting for a person’s yes. The GTM Engine underneath plans outbound as experiments, validated in simulation before it touches a real prospect.
-            {CONTACT.bio && <><br />{CONTACT.bio}</>}
-          </p>
+          <p className="about__where">GTM Engineer in sales · Remote (US) · Los Angeles · San Francisco</p>
+          <p className="lead" style={{ marginBottom: 0 }}>{BIO}</p>
         </div>
         <div className="btns" style={{ justifyContent: 'flex-start' }}>
           {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email</a>}
@@ -378,7 +471,7 @@ export function Footer() {
           ))}
         </dl>
         <div className="footer__bottom">
-          <span>Copyright (c) 2026 Wade Compliance Solutions LLC. All rights reserved.</span>
+          <span>© 2026 Donta Wade</span>
           <span>{CONTACT.email && <>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · </>}All demos use simulated data.</span>
         </div>
         <p className="footer__credit">3D car: <a href="https://sketchfab.com/3d-models/new-f1-car-2026-new-car-a5bd945a823e43ea958edb930548bd3b" rel="noopener">NEW F1 CAR 2026 NEW CAR</a> by Abu Saif. Tires: <a href="https://sketchfab.com/3d-models/f1-rims-p-zero-adfea511f2fd4b6dbac91b92c97f0282" rel="noopener">F1 Rims P Zero</a> by st.Angelo. Helmet: <a href="https://sketchfab.com/3d-models/michael-schumacher-2002-helmet-516fd8f9a9e14aa8aeb675c6f2d9bdd4" rel="noopener">F1 helmet model</a> by Flamestroke, repainted. All licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Livery, decals and engine by me.</p>
@@ -429,9 +522,9 @@ export function Compliance() {
 export function Projects() {
   return (
     <Section id="projects" style={{ borderTop: '1px solid var(--line)' }}>
-      <Eyebrow>Other projects</Eyebrow>
-      <h2>Other tools I’ve built.</h2>
-      <p className="lead">Tools I made for the people doing the selling, separate from the GTM Engine and GTM Stack.</p>
+      <Eyebrow>Project 3 · Tools for reps</Eyebrow>
+      <h2>Built for the people doing the selling.</h2>
+      <p className="lead">Smaller tools I made for reps, separate from the GTM Engine and GTM Stack.</p>
       <div className="projects">
         {PROJECTS.map((p) => (
           <article className="card project" key={p.id} id={`project-${p.id}`}>

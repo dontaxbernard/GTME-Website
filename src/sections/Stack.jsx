@@ -69,18 +69,18 @@ export function StackIntro() {
     return () => document.removeEventListener('click', onClick)
   }, []) // eslint-disable-line
   const nodes = [
-    { x: 20, y: 70, w: 150, label: 'Your CRM', sub: 'HubSpot or Salesforce' },
+    { x: 20, y: 70, w: 150, label: 'CRM', sub: 'HubSpot or Salesforce' },
     { x: 205, y: 70, w: 150, label: 'Read-only connector', sub: 'scheduled sync, no writes' },
     { x: 390, y: 70, w: 150, label: '9-table warehouse', sub: 'joined on account_id' },
   ]
   const mods = STACK_MODULES.map((m, i) => ({ ...m, x: 590, y: 14 + i * 46 }))
   return (
     <Section id="stack" style={{ borderTop: '1px solid var(--line)' }}>
-      <Eyebrow>GTM Stack</Eyebrow>
-      <h2>Reads your CRM without changing it.</h2>
+      <Eyebrow>Project 2 · GTM Stack</Eyebrow>
+      <h2>The data layer: reads a CRM without changing it.</h2>
       <p className="lead">
-        GTM Stack grades and fixes your go-to-market data, and turns signals and inbound requests into routed, ready-to-work leads, using your own enrichment,
-        calendar and AI accounts. Every outside call goes through one guarded gateway: reads on an allow-list pass, every write waits for a person’s yes,
+        I built GTM Stack to sit around the engine. It grades and cleans go-to-market data, and turns buying signals and inbound requests into routed,
+        ready-to-work leads. Every outside call goes through one guarded gateway: reads on an allow-list pass, every write waits for a person’s yes,
         and anything unknown is refused.
       </p>
       <div className="card" style={{ padding: 0, overflow: 'hidden' }}>

@@ -1,7 +1,9 @@
-import { useLayoutEffect, useMemo } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import { DecalGeometry, mergeBufferGeometries as mergeGeometries } from 'three-stdlib'
 import * as THREE from 'three'
+import { decalButtons, openRole } from '../lib/roles.js'
 
 // "NEW F1 CAR 2026 NEW CAR" by Abu Saif, CC BY 4.0 (public/models/CREDITS.md).
 // The file is meshopt-compressed; drei's useGLTF decodes it.
@@ -134,11 +136,73 @@ function DecalSet({ meshes, decals, shell }) {
     if (!meshes.length) return []
     return decals.map((d) => ({ d, geo: project(meshes, d) })).filter((b) => b.geo)
   }, [meshes, decals])
-  return built.map(({ d, geo }, i) => (
-    <mesh key={i} geometry={geo} renderOrder={2} userData={{ shell, noHighlight: true }}>
-      <meshStandardMaterial map={d.map} color={d.color ?? '#ffffff'} transparent roughness={0.45} polygonOffset polygonOffsetFactor={-6} depthWrite={false} />
+  return built.map(({ d, geo }, i) => d.role
+    ? <RoleDecal key={i} d={d} geo={geo} shell={shell} />
+    : (
+      <mesh key={i} geometry={geo} renderOrder={2} userData={{ shell, noHighlight: true }}>
+        <meshStandardMaterial map={d.map} color={d.color ?? '#ffffff'} transparent roughness={0.45} polygonOffset polygonOffsetFactor={-6} depthWrite={false} />
+      </mesh>
+    ))
+}
+
+// A company logo that opens its Experience role: glows on hover, opens on click or
+// tap, and keeps its keyboard button (Stage.jsx) over it on screen.
+// Only the logo nearest the camera counts, so the far-side copy can't be hit through the car.
+const inFront = (e) => {
+  const first = e.intersections.find((i) => i.object.isMesh && i.object.visible)
+  return !first || e.distance - first.distance < 0.03
+}
+const corners = [0, 1, 2, 3, 4, 5, 6, 7].map(() => new THREE.Vector3())
+function RoleDecal({ d, geo, shell }) {
+  const ref = useRef()
+  const mat = useRef()
+  const hover = useRef(false)
+  const { camera, size } = useThree()
+  const box = useMemo(() => (geo.computeBoundingBox(), geo.boundingBox.clone()), [geo])
+  useEffect(() => () => {
+    if (hover.current) document.body.style.cursor = ''
+  }, [])
+  const setHover = (on) => {
+    hover.current = on
+    document.body.style.cursor = on ? 'pointer' : ''
+    decalButtons.get(d.key)?.classList.toggle('is-hover', on)
+  }
+  useFrame((_, dt) => {
+    const m = mat.current
+    if (m) m.emissiveIntensity = THREE.MathUtils.damp(m.emissiveIntensity, hover.current ? 0.55 : 0, 10, dt)
+    const el = d.key && decalButtons.get(d.key)
+    if (!el || !ref.current) return
+    // Screen rectangle of the decal, from its projected bounding box.
+    const { min, max } = box
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, behind = false
+    corners.forEach((v, i) => {
+      v.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z)
+      ref.current.localToWorld(v).project(camera)
+      if (v.z > 1) behind = true
+      const x = (v.x + 1) / 2 * size.width
+      const y = (1 - v.y) / 2 * size.height
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y)
+    })
+    const off = behind || x1 < 0 || y1 < 0 || x0 > size.width || y0 > size.height
+    el.style.display = off ? 'none' : ''
+    if (off) return
+    el.style.transform = `translate(${x0 - 6}px, ${y0 - 6}px)`
+    el.style.width = `${x1 - x0 + 12}px`
+    el.style.height = `${y1 - y0 + 12}px`
+  })
+  return (
+    <mesh
+      ref={ref}
+      geometry={geo}
+      renderOrder={2}
+      userData={{ shell, noHighlight: true }}
+      onClick={(e) => { if (inFront(e)) { e.stopPropagation(); openRole(d.role) } }}
+      onPointerMove={(e) => { if (inFront(e) !== hover.current) setHover(!hover.current) }}
+      onPointerOut={() => hover.current && setHover(false)}
+    >
+      <meshStandardMaterial ref={mat} map={d.map} color={d.color ?? '#ffffff'} emissive={d.color ?? '#ffffff'} emissiveMap={d.map} emissiveIntensity={0} transparent roughness={0.45} polygonOffset polygonOffsetFactor={-6} depthWrite={false} />
     </mesh>
-  ))
+  )
 }
 
 function useMeshes(list, mats, shell) {

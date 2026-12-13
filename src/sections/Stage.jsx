@@ -1,9 +1,21 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
+import { EXPERIENCE, HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
 
 const PARTS = ALL_PARTS.filter((p) => TOUR_IDS.includes(p.id))
 import { INTRO_STOPS, STOPS } from '../three/stops.js'
 import StillCar from './StillCar.jsx'
+import { decalButtons, openRole } from '../lib/roles.js'
+
+// Logos on the near side of the car that open a role (keys match the decals in Car.jsx).
+const CAR_LOGOS = [
+  ['vanta', 'Vanta', 'vanta'],
+  ['twitch', 'Twitch', 'creator'],
+  ['emmys', 'International Emmy Awards', 'emmys'],
+  ['tiktok', 'TikTok', 'creator'],
+  ['standardaero', 'StandardAero', 'standardaero'],
+  ['allied', 'Allied Nationwide Security', 'allied'],
+]
+const roleTitle = (id) => EXPERIENCE.roles.find((r) => r.id === id)?.title
 
 const Scene = lazy(() => import('../three/Scene.jsx'))
 
@@ -36,12 +48,17 @@ export default function Stage() {
   const [mode, setMode] = useState('pending') // pending | 3d | still
   const [lowPower, setLowPower] = useState(false)
   const [still, setStill] = useState(false)
+  // The car tour is optional: the hero is one screen until the visitor asks for the tour.
+  const [tour, setTour] = useState(false)
+  const [touch, setTouch] = useState(false)
+  const pendingStop = useRef(null)
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const small = window.matchMedia('(max-width: 760px), (pointer: coarse)').matches
     const saveData = navigator.connection && navigator.connection.saveData
     setStill(reduced)
+    setTouch(window.matchMedia('(pointer: coarse)').matches)
     setLowPower(small)
     setMode(hasWebGL() && !saveData ? '3d' : 'still')
   }, [])
@@ -65,7 +82,7 @@ export default function Stage() {
         if (!el) return
         const r = el.getBoundingClientRect()
         const total = el.offsetHeight - window.innerHeight
-        const t = Math.min(1, Math.max(0, -r.top / Math.max(1, total)))
+        const t = total < 8 ? 0 : Math.min(1, Math.max(0, -r.top / total))
         const p = t * (STOPS.length - 1)
         progressRef.current = p
         const s = Math.round(p)
@@ -87,6 +104,18 @@ export default function Stage() {
   const part = partIndex >= 0 && partIndex < PARTS.length ? PARTS[partIndex] : null
   const active = part && near ? part.id : null
 
+  useEffect(() => {
+    window.dispatchEvent(new Event('resize'))
+    if (!tour || pendingStop.current == null) return
+    const i = pendingStop.current
+    pendingStop.current = null
+    requestAnimationFrame(() => goToStop(i))
+  }, [tour]) // eslint-disable-line
+  const startTour = () => {
+    pendingStop.current = 1
+    setTour(true)
+  }
+
   const goToStop = (i) => {
     const el = ref.current
     const total = el.offsetHeight - window.innerHeight
@@ -99,7 +128,7 @@ export default function Stage() {
       ref={ref}
       id="top"
       className="stage"
-      style={{ height: `calc(100svh + ${(STOPS.length - 1) * SEG_VH}svh)` }}
+      style={{ height: tour ? `calc(100svh + ${(STOPS.length - 1) * SEG_VH}svh)` : '100svh' }}
       aria-label="The engine: scroll to move through each part"
     >
       <div className="stage__sticky">
@@ -116,17 +145,48 @@ export default function Stage() {
         </div>
         <div className="stage__vignette" />
 
+        {mode === '3d' && (
+          <p className="logo-hint" aria-hidden="true" style={{ opacity: stop === 0 ? 1 : 0 }}>{touch ? 'Tap' : 'Click'} a logo on the car to see that role</p>
+        )}
+
+        {/* Keyboard and screen-reader way into the logo decals; the scene keeps each one over its logo. */}
+        {mode === '3d' && (
+          <div className="decal-keys" style={{ visibility: stop === 0 ? 'visible' : 'hidden' }}>
+            {CAR_LOGOS.map(([key, name, role]) => (
+              <button
+                key={key}
+                type="button"
+                className="decal-key"
+                style={{ display: 'none' }}
+                ref={(el) => (el ? decalButtons.set(key, el) : decalButtons.delete(key))}
+                onClick={() => openRole(role)}
+                aria-label={`${name} logo: open my ${roleTitle(role)} role`}
+              >
+                <span aria-hidden="true">{name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
         <a className="btn btn--ghost btn--sm stage__skip" href="#summary" style={{ opacity: stop === 0 ? 0 : 1, pointerEvents: stop === 0 ? 'none' : 'auto' }}>Skip the tour ↓</a>
 
-        <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0 }} aria-hidden="true">
-          Scroll to open the engine
+        <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0, pointerEvents: stop === 0 ? 'auto' : 'none' }}>
+          {tour ? <span aria-hidden="true">Scroll to open the engine</span> : <button type="button" className="tour-btn" onClick={startTour}>Take the engine tour</button>}
         </div>
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
           <div>
-            <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
             <span className="badge">{STATUS.badge}</span>
-            <h1>Outbound, run like an experiment.</h1>
+            <h1>
+              <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
+              Outbound, run like an experiment.
+            </h1>
+            {EXPERIENCE.training?.map((t) => (
+              <a key={t.name} className="training" href={t.href} target="_blank" rel="noopener" aria-label={t.status}>
+                <span className="training__logo"><img src={t.logo} alt="" width="129" height="20" decoding="async" /></span>
+                <span className="training__status">{t.status}</span>
+              </a>
+            ))}
           </div>
           <div className="hero-copy__right">
             <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>

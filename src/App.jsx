@@ -2,9 +2,9 @@ import { useEffect } from 'react'
 import Nav from './sections/Nav.jsx'
 import Stage from './sections/Stage.jsx'
 import { LiquidLayer } from './liquid/LiquidLayer.jsx'
-import { Guard, Learning, Lifecycle, Problem, Simulator } from './sections/Engine.jsx'
-import { Accounts, StackIntro } from './sections/Stack.jsx'
-import { About, Boundaries, Debugging, Deliverability, Experience, Summary, Compliance, Exit, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
+import { EngineIntro, Guard, Simulator } from './sections/Engine.jsx'
+import { StackIntro } from './sections/Stack.jsx'
+import { RoleDialog, Portfolio, About, Debugging, Experience, Summary, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -26,26 +26,21 @@ export default function App() {
         <LiquidLayer />
         <Summary />
         <Experience />
+        <Portfolio />
         <Skills />
         <Walkthrough />
-        <Debugging />
-        <Problem />
-        <Lifecycle />
+        <EngineIntro />
         <Simulator />
         <Guard />
-        <Learning />
         <StackIntro />
-        <Accounts />
-        <Boundaries />
-        <Compliance />
-        <Exit />
-        <Deliverability />
+        <Projects />
+        <Debugging />
         <Results />
         <Status />
-        <Projects />
         <About />
       </main>
       <Footer />
+      <RoleDialog />
     </>
   )
 }
