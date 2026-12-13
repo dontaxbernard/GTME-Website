@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
 export function Boundaries() {
@@ -269,6 +269,13 @@ export function Experience() {
     <Section id="experience">
       <Eyebrow>At a glance</Eyebrow>
       <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
+      <ul className="xp-list">
+        {E.roles.filter((r) => r.resume !== false).map((r) => (
+          <li key={r.title}><b>{r.title}</b><span>{r.org}</span><span className="muted">{r.when}</span></li>
+        ))}
+        {E.education && <li className="xp-list__edu"><span className="muted">{E.education}</span></li>}
+      </ul>
+      <div className="strongest"><span className="small muted">Strongest</span><ul className="tags">{E.strongest.map((t) => <li key={t}>{t}</li>)}</ul></div>
       <div className="grid g2">
         <details className="card resume-drop">
           <summary>
@@ -303,23 +310,44 @@ export function Experience() {
           </div>
         </details>
       </div>
-      <div className="grid g3" style={{ marginTop: 16 }}>
-        {E.work.map((w) => (
-          <div className="card" key={w.name}>
-            <h3 style={{ marginTop: 0 }}>{w.name}</h3>
-            <p className="small muted">{w.note}</p>
-            <div className="btns">
-              <a className="btn btn--line btn--sm" href={w.href}>See it</a>
-              {w.code && <a className="btn btn--line btn--sm" href={w.code} rel="noopener">Read the code</a>}
-            </div>
-          </div>
-        ))}
-      </div>
       <div className="btns" style={{ marginTop: 20 }}>
         {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
         {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
         {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
       </div>
+    </Section>
+  )
+}
+
+// Portfolio: each project as problem, build, stack, result, and the assumption or fallback behind it.
+export function Portfolio() {
+  return (
+    <Section id="portfolio">
+      <Eyebrow>Portfolio</Eyebrow>
+      <h2>Five things I built: the problem, the build, the stack and the result.</h2>
+      <p className="lead">Results from real work are marked Real result. My personal builds say exactly how they were measured.</p>
+      <div className="cases">
+        {CASES.map((c) => (
+          <article className="card case" key={c.id} id={`case-${c.id}`}>
+            <div className="case__head">
+              <h3>{c.name}</h3>
+              <span className={`case__tag ${c.real ? 'is-real' : ''}`}>{c.real ? 'Real result' : c.where.split(' · ')[1]}</span>
+            </div>
+            <span className="small muted">{c.where.split(' · ')[0]}</span>
+            <dl className="story">
+              <dt>Problem</dt><dd>{c.problem}</dd>
+              <dt>What I built</dt><dd>{c.built}</dd>
+              <dt>Result</dt><dd>{c.result}</dd>
+              <dt>Assumptions and fallbacks</dt><dd>{c.fallback}</dd>
+            </dl>
+            <ul className="tags">{c.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+            {c.links.length > 0 && (
+              <div className="btns">{c.links.map(([l, h]) => <a key={l} className="btn btn--line btn--sm" href={h} rel={h.startsWith('http') ? 'noopener' : undefined}>{l}</a>)}</div>
+            )}
+          </article>
+        ))}
+      </div>
+      <p className="small muted" style={{ marginTop: 16 }}>What went wrong and what I changed: <a href="#debugging">two post-mortems</a>. A short <a href="#walkthrough">video walkthrough</a> of three tools.</p>
     </Section>
   )
 }

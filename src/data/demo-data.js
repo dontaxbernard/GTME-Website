@@ -449,9 +449,11 @@ export const EXPERIENCE = {
     },
   ],
   education: 'B.A., Cinema and Television Arts · California State University, Northridge · GPA 3.9, Dean\u2019s List · Dec 2024',
-  sellingStack: ['LinkedIn Sales Navigator', 'Gong', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
+  // Donta, 2026-12-13: Apollo and Gong at the highest proficiency; Python is the main language; APIs and webhooks are strong.
+  strongest: ['Apollo', 'Gong', 'Python', 'REST APIs', 'Webhooks'],
+  sellingStack: ['Apollo', 'Gong', 'LinkedIn Sales Navigator', 'Clay', 'HubSpot', 'Salesforce', '6sense', 'Nooks', 'Dust', 'Chili Piper', 'Claude', 'ChatGPT', 'Gemini', 'GitHub'],
   // Each item is backed by code in Donta's public repositories.
-  buildStack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
+  buildStack: ['Python (main language)', 'SQL', 'REST APIs', 'HubSpot and Salesforce APIs', 'Webhooks', 'GitHub Actions CI', 'LLM evals', 'Claude Code', 'React'],
   coreSkills: ['Outbound automation', 'Signal-based prospecting', 'Lead scoring and routing', 'Inbound qualification', 'CRM data quality and dedupe', 'Data enrichment', 'A/B testing and experiment design', 'API integrations', 'Workflow automation', 'AI agents and LLM evals', 'Deliverability guardrails', 'Sequencing'],
   paidAccounts: ['A sending platform', 'Apollo', 'HubSpot', 'Claude'],
   work: [
@@ -535,3 +537,69 @@ export const DELIVERABILITY = {
 
 // What CI really runs, read from .github/workflows in gtm-platform and GTM-Stack (2026-12-10).
 export const CI_LINE = 'In the Engine, every pull request gets lint, type checks, the full test suite at 100% coverage and security scans (Bandit, Semgrep, pip-audit), plus a check that no unattended GitHub run can send. Main is re-tested daily and re-scanned weekly. In GTM Stack, every pull request gets lint, strict types, Bandit, pip-audit, the full test suite at 100% coverage, CodeQL, a secret scan, an 8-criterion standards suite (each check proven by a planted violation) and a CodeRabbit review, and a passing main build becomes a tagged GitHub release. Nothing deploys to a hosted app, because there isn’t one yet.'
+
+
+// Portfolio in the format hiring managers ask for: problem, what I built, stack, measured result,
+// plus the assumption and fallback behind it. Results are real only where marked; the rest say how they were measured.
+export const CASES = [
+  {
+    id: 'research-agent',
+    name: 'Account research agent',
+    where: 'Vanta · in daily use',
+    problem: 'Reps spent about 10 minutes researching each account before reaching out.',
+    built: 'An agent that takes a domain, finds the compliance frameworks the company needs, maps them to buyer personas and drafts a talk track and email for each.',
+    stack: ['Dust', 'Claude', 'Braintrust evals'],
+    result: 'Research down from 10 minutes to 3 per account. Six reps use it daily.',
+    real: true,
+    fallback: 'Every output is scored by evals, so made-up facts and regressions are caught before a rep sees them.',
+    links: [['Watch it', '#walkthrough']],
+  },
+  {
+    id: 'enrichment',
+    name: 'Enrichment and segmentation pipeline',
+    where: 'StandardAero · shipped',
+    problem: 'A multichannel campaign to 55 Tier 1 accounts needed clean, segmented data and a way to see which plays worked.',
+    built: 'A pipeline that enriched and segmented the accounts, then reported results by channel, segment and message.',
+    stack: ['Clay', 'Apollo'],
+    result: 'Engagement up 37%, and effort moved to the winning plays.',
+    real: true,
+    fallback: 'Results were split by channel, segment and message, so one lucky channel couldn\u2019t hide a weak message.',
+    links: [],
+  },
+  {
+    id: 'engine',
+    name: 'GTM Engine',
+    where: 'Personal build · validated in simulation',
+    problem: 'Outbound teams call winners on too little data and lose what they learned when people leave.',
+    built: 'An engine that plans every outbound change as an experiment, seals it, measures it with the same statistics every time and keeps the lesson.',
+    stack: ['Python', 'GitHub Actions', 'Claude Code'],
+    result: '1,500+ automated tests at 100% line and branch coverage, and 14 guard rules. 0 sends to prospects so far.',
+    real: false,
+    fallback: 'Assumes nothing is safe until checked: the guard blocks any action it can\u2019t clearly allow, and a test can\u2019t be called a win before its planned end.',
+    links: [['See it', '#engine'], ['Read the code', 'https://github.com/dontaxbernard/gtm-platform']],
+  },
+  {
+    id: 'stack',
+    name: 'GTM Stack',
+    where: 'Personal build · live read-only on a real CRM',
+    problem: 'Bad CRM data and slow inbound handling quietly waste pipeline.',
+    built: 'Syncs HubSpot or Salesforce read-only, grades the data, plans outbound from buying signals and routes inbound leads to a rep.',
+    stack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks'],
+    result: '1,318 automated tests at 100% coverage. A live read-only HubSpot import and scheduled sync run on real data.',
+    real: false,
+    fallback: 'Webhooks are signature-checked and de-duplicated, failed calls retry, and every write to an outside system waits for a person\u2019s yes.',
+    links: [['See it', '#stack'], ['Read the code', 'https://github.com/dontaxbernard/GTM-Stack']],
+  },
+  {
+    id: 's2',
+    name: 'S2 cold-call cockpit',
+    where: 'Personal build · working prototype',
+    problem: 'Reps go into cold calls without knowing what the person cares about or what to say next.',
+    built: 'A one-page app that builds each call around a persona and industry, reads the prospect\u2019s site for buying signals and drafts the follow-up.',
+    stack: ['HTML and JavaScript', 'Claude API'],
+    result: 'Covers 10 personas, 19 industries and 44 buying signals. Not yet used on live calls.',
+    real: false,
+    fallback: 'Each buying signal has a freshness window, so a rep knows when a trigger is too old to call about.',
+    links: [['See it', '#projects']],
+  },
+]
