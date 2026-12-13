@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CONTACT, PROJECTS, SKILLS } from '../data/demo-data.js'
 
 const MAIN_PROJECTS = [
-  { href: '#lifecycle', name: 'GTM Engine', note: 'Outbound run as experiments' },
+  { href: '#engine', name: 'GTM Engine', note: 'Outbound run as experiments' },
   { href: '#stack', name: 'GTM Stack', note: 'The data layer around it' },
 ]
 const OTHER_PROJECTS = PROJECTS.map((p) => ({ href: `#project-${p.id}`, name: p.name, note: p.kind }))

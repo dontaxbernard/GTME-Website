@@ -728,3 +728,17 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .training__logo img { display: block; height: 22px; width: auto; }
 .training:hover .training__logo, .training:focus-visible .training__logo { transform: translateY(-1px); }
 .training:hover .training__status { color: rgba(244,243,240,0.92); }
+
+/* Project build notes: short folds under each project's intro. */
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.note { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); padding: 14px 16px; }
+.note > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; list-style: none; font-weight: 500; }
+.note > summary::-webkit-details-marker { display: none; }
+.note > summary svg { flex: none; transition: transform .2s; }
+.note[open] > summary svg { transform: rotate(180deg); }
+.note p { margin: 10px 0 0; }
+@media (max-width: 760px) { .notes { grid-template-columns: 1fr; } }
+
+/* Optional engine tour button in the hero. */
+.tour-btn { pointer-events: auto; cursor: pointer; background: none; border: 1px solid rgba(244,243,240,0.22); border-radius: 999px; padding: 7px 14px; color: rgba(244,243,240,0.8); font: inherit; font-size: 13px; }
+.tour-btn:hover { color: var(--stage-text); border-color: rgba(244,243,240,0.4); }

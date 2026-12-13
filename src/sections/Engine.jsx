@@ -4,6 +4,32 @@ import { GUARDRAIL_NAMES, RULES as STATS_RULES, analyze, betaPdf, readArms } fro
 import { StepArt } from './StepArt.jsx'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
+// Project 1 header: what I built, in first person, with the build notes that
+// used to be their own sections (method, lessons, isolation, exit) folded in.
+const ENGINE_NOTES = [
+  ['A fixed test routine', 'Every outbound change is planned, sealed before it starts, measured with the same statistics every time, and kept as a lesson. Nobody can change the rules after the results come in.'],
+  ['Lessons that carry across companies', 'A lesson has to hold up before it is kept. Only anonymized codes and aggregate numbers travel between companies; company names never do.'],
+  ['Each company in its own cell', 'No prospect-level data sits in the engine, and real email addresses and phone numbers are blocked.'],
+  ['A clean exit', 'One offboarding command deletes a company’s key and local data, withdraws its lessons and prints a removal receipt.'],
+]
+export function EngineIntro() {
+  return (
+    <Section id="engine" style={{ borderTop: '1px solid var(--line)' }}>
+      <Eyebrow>Project 1 · GTM Engine</Eyebrow>
+      <h2>Outbound, planned and measured like an experiment.</h2>
+      <p className="lead">Most outbound teams change a subject line, see a good week and call it a win. I built the GTM Engine so every change runs as a real test instead: planned, sealed, measured the same way every time, and checked by a guard before anything runs. It’s built and validated in simulation. The two demos below run its real rules.</p>
+      <div className="notes">
+        {ENGINE_NOTES.map(([t, d]) => (
+          <details className="note" key={t}>
+            <summary>{t}<svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></summary>
+            <p className="small muted">{d}</p>
+          </details>
+        ))}
+      </div>
+    </Section>
+  )
+}
+
 export function Problem() {
   const items = [
     ['Spend on losers', 'Budget and send volume go to campaigns that were never actually winning.'],
@@ -288,10 +314,10 @@ export function Simulator() {
 
   return (
     <Section id="simulator">
-      <Eyebrow part="ECU">Demo 1 · A/B test simulator</Eyebrow>
+      <Eyebrow part="ECU">GTM Engine · Demo 1 · A/B test simulator</Eyebrow>
       <h2>Play the operator. Call a winner, or don’t.</h2>
       <SoWhat id="simulator" />
-      <p className="lead">Enter your own counts. It uses the engine’s model and rules: a Beta(1,1) prior per arm, a win only at 90% probability of beating the control, and confidence tiers that also need enough sends and replies. Every probability is computed exactly, with no random draws, so the same inputs always give the same answer.</p>
+      <p className="lead">Enter any counts. It uses the engine’s model and rules: a Beta(1,1) prior per arm, a win only at 90% probability of beating the control, and confidence tiers that also need enough sends and replies. Every probability is computed exactly, with no random draws, so the same inputs always give the same answer.</p>
       <div className="demo">
         <div className="demo__bar">
           <span className="demo__title">Subject-line test · campaign 1042</span>
@@ -375,7 +401,7 @@ export function Guard() {
   const label = { allow: 'Allow', ask: 'Ask', deny: 'Deny' }
   return (
     <Section id="guard">
-      <Eyebrow part="Rev limiter">Demo 2 · Guard explorer</Eyebrow>
+      <Eyebrow part="Rev limiter">GTM Engine · Demo 2 · Guard explorer</Eyebrow>
       <h2>Try to get an unsafe action past the guard.</h2>
       <SoWhat id="guard" />
       <p className="lead">Every action is checked against 14 rules before it runs, plus a catch-all that blocks the action if the guard itself errors or the input is malformed. Rules run in order and the first deny wins. The guard fails closed: if anything looks wrong, the action is blocked.</p>

@@ -142,32 +142,35 @@ export function Results() {
           <div key={r.v}><div className="k">{r.k}</div><div className="l">{r.v}</div></div>
         ))}
       </div>
-      <h3 style={{ marginTop: 40 }}>Live runs</h3>
-      <div className="table-scroll">
-        <table className="tbl">
-          <thead><tr><th>What ran on a real account</th><th>Result</th></tr></thead>
-          <tbody>{LIVE_RUNS.map((r) => <tr key={r.what}><td>{r.what}</td><td className="num">{r.result}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <h3 style={{ marginTop: 40 }}>GTM Stack modules</h3>
-      <div className="table-scroll">
-        <table className="tbl">
-          <thead><tr><th>Module</th><th>Result (fictional 2,000-account sample)</th></tr></thead>
-          <tbody>
-            {STACK_MODULES.map((m) => (
-              <tr key={m.n}><td>{m.n}. {m.name}</td><td className="num">{m.result}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <h3 style={{ marginTop: 40 }}>Benchmark against Clay-class tools</h3>
-      <p className="small muted">December 2026, independent answer keys, never tuned on.</p>
-      <div className="table-scroll">
-        <table className="tbl">
-          <thead><tr><th>Test</th><th>Result</th></tr></thead>
-          <tbody>{BENCHMARK.map((b) => <tr key={b.test}><td>{b.test}</td><td className="num">{b.result}</td></tr>)}</tbody>
-        </table>
-      </div>
+      <details className="note" style={{ marginTop: 28 }}>
+        <summary>Live runs, module results and the benchmark<svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg></summary>
+        <h3 style={{ marginTop: 24 }}>Live runs</h3>
+        <div className="table-scroll">
+          <table className="tbl">
+            <thead><tr><th>What ran on a real account</th><th>Result</th></tr></thead>
+            <tbody>{LIVE_RUNS.map((r) => <tr key={r.what}><td>{r.what}</td><td className="num">{r.result}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <h3 style={{ marginTop: 24 }}>GTM Stack modules</h3>
+        <div className="table-scroll">
+          <table className="tbl">
+            <thead><tr><th>Module</th><th>Result (fictional 2,000-account sample)</th></tr></thead>
+            <tbody>
+              {STACK_MODULES.map((m) => (
+                <tr key={m.n}><td>{m.n}. {m.name}</td><td className="num">{m.result}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 style={{ marginTop: 24 }}>Benchmark against Clay-class tools</h3>
+        <p className="small muted">December 2026, independent answer keys, never tuned on.</p>
+        <div className="table-scroll">
+          <table className="tbl">
+            <thead><tr><th>Test</th><th>Result</th></tr></thead>
+            <tbody>{BENCHMARK.map((b) => <tr key={b.test}><td>{b.test}</td><td className="num">{b.result}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </details>
     </Section>
   )
 }
@@ -178,7 +181,7 @@ export function Status() {
       <Eyebrow>Status</Eyebrow>
       <h2>Exactly what has and hasn’t been proven yet.</h2>
       <p className="honest-line">{HONEST_LINE.split(' · ').map((t) => <span key={t}>{t}</span>)}</p>
-      <p className="lead">Beta. The build is complete; the launch checks are not. Nothing has been sent to real prospects as of 10 December 2026.</p>
+      <p className="lead">Both projects are built and tested. Nothing has been sent to real prospects as of 10 December 2026.</p>
       <div className="cols2">
         <div className="card">
           <h3>Proven, in simulation and read-only</h3>
@@ -346,6 +349,9 @@ export function Skills() {
   )
 }
 
+// Two-line bio from Donta's resume (2026-12-04) and verified site facts.
+const BIO = 'I sell security and compliance software to CISOs, CTOs and CIOs at fast-growing companies as a Growth Security & Compliance Specialist (GTM) at Vanta, and before that I closed $1.7M as an Account Executive. On my own time I build the systems behind outbound: the GTM Engine, GTM Stack and S2, each tested and labeled honestly, with 0 sends to prospects so far.'
+
 export function About() {
   return (
     <Section id="about" style={{ borderTop: '1px solid var(--line)' }}>
@@ -353,10 +359,7 @@ export function About() {
         <div>
           <Eyebrow>About</Eyebrow>
           <h2>Donta Wade</h2>
-          <p className="lead" style={{ marginBottom: 0 }}>
-            I’m a Growth Security & Compliance Specialist (GTM) at Vanta and a GTM engineer. I build the systems behind outbound: how it gets tested, how its data stays clean, and how leads reach the right rep. I build GTM Stack, which companies run on their own CRM: read-only by default, with every write and send waiting for a person’s yes. The GTM Engine underneath plans outbound as experiments, validated in simulation before it touches a real prospect.
-            {CONTACT.bio && <><br />{CONTACT.bio}</>}
-          </p>
+          <p className="lead" style={{ marginBottom: 0 }}>{BIO}</p>
         </div>
         <div className="btns" style={{ justifyContent: 'flex-start' }}>
           {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email</a>}
@@ -378,7 +381,7 @@ export function Footer() {
           ))}
         </dl>
         <div className="footer__bottom">
-          <span>Copyright (c) 2026 Wade Compliance Solutions LLC. All rights reserved.</span>
+          <span>© 2026 Donta Wade</span>
           <span>{CONTACT.email && <>Contact: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · </>}All demos use simulated data.</span>
         </div>
         <p className="footer__credit">3D car: <a href="https://sketchfab.com/3d-models/new-f1-car-2026-new-car-a5bd945a823e43ea958edb930548bd3b" rel="noopener">NEW F1 CAR 2026 NEW CAR</a> by Abu Saif. Tires: <a href="https://sketchfab.com/3d-models/f1-rims-p-zero-adfea511f2fd4b6dbac91b92c97f0282" rel="noopener">F1 Rims P Zero</a> by st.Angelo. Helmet: <a href="https://sketchfab.com/3d-models/michael-schumacher-2002-helmet-516fd8f9a9e14aa8aeb675c6f2d9bdd4" rel="noopener">F1 helmet model</a> by Flamestroke, repainted. All licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Livery, decals and engine by me.</p>
@@ -429,9 +432,9 @@ export function Compliance() {
 export function Projects() {
   return (
     <Section id="projects" style={{ borderTop: '1px solid var(--line)' }}>
-      <Eyebrow>Other projects</Eyebrow>
-      <h2>Other tools I’ve built.</h2>
-      <p className="lead">Tools I made for the people doing the selling, separate from the GTM Engine and GTM Stack.</p>
+      <Eyebrow>Project 3 · Tools for reps</Eyebrow>
+      <h2>Built for the people doing the selling.</h2>
+      <p className="lead">Smaller tools I made for reps, separate from the GTM Engine and GTM Stack.</p>
       <div className="projects">
         {PROJECTS.map((p) => (
           <article className="card project" key={p.id} id={`project-${p.id}`}>

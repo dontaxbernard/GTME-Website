@@ -36,6 +36,9 @@ export default function Stage() {
   const [mode, setMode] = useState('pending') // pending | 3d | still
   const [lowPower, setLowPower] = useState(false)
   const [still, setStill] = useState(false)
+  // The car tour is optional: the hero is one screen until the visitor asks for the tour.
+  const [tour, setTour] = useState(false)
+  const pendingStop = useRef(null)
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -65,7 +68,7 @@ export default function Stage() {
         if (!el) return
         const r = el.getBoundingClientRect()
         const total = el.offsetHeight - window.innerHeight
-        const t = Math.min(1, Math.max(0, -r.top / Math.max(1, total)))
+        const t = total < 8 ? 0 : Math.min(1, Math.max(0, -r.top / total))
         const p = t * (STOPS.length - 1)
         progressRef.current = p
         const s = Math.round(p)
@@ -87,6 +90,18 @@ export default function Stage() {
   const part = partIndex >= 0 && partIndex < PARTS.length ? PARTS[partIndex] : null
   const active = part && near ? part.id : null
 
+  useEffect(() => {
+    window.dispatchEvent(new Event('resize'))
+    if (!tour || pendingStop.current == null) return
+    const i = pendingStop.current
+    pendingStop.current = null
+    requestAnimationFrame(() => goToStop(i))
+  }, [tour]) // eslint-disable-line
+  const startTour = () => {
+    pendingStop.current = 1
+    setTour(true)
+  }
+
   const goToStop = (i) => {
     const el = ref.current
     const total = el.offsetHeight - window.innerHeight
@@ -99,7 +114,7 @@ export default function Stage() {
       ref={ref}
       id="top"
       className="stage"
-      style={{ height: `calc(100svh + ${(STOPS.length - 1) * SEG_VH}svh)` }}
+      style={{ height: tour ? `calc(100svh + ${(STOPS.length - 1) * SEG_VH}svh)` : '100svh' }}
       aria-label="The engine: scroll to move through each part"
     >
       <div className="stage__sticky">
@@ -118,8 +133,8 @@ export default function Stage() {
 
         <a className="btn btn--ghost btn--sm stage__skip" href="#summary" style={{ opacity: stop === 0 ? 0 : 1, pointerEvents: stop === 0 ? 'none' : 'auto' }}>Skip the tour ↓</a>
 
-        <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0 }} aria-hidden="true">
-          Scroll to open the engine
+        <div className="scroll-hint" style={{ opacity: stop === 0 ? 1 : 0, pointerEvents: stop === 0 ? 'auto' : 'none' }}>
+          {tour ? <span aria-hidden="true">Scroll to open the engine</span> : <button type="button" className="tour-btn" onClick={startTour}>Take the engine tour</button>}
         </div>
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
