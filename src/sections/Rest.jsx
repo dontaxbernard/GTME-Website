@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PLAN, POSTMORTEM, CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { POSTMORTEM, CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
 import { openRole } from '../lib/roles.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
@@ -219,44 +219,6 @@ export function Summary() {
         {CONTACT.email && <a className="btn btn--ink" href={`mailto:${CONTACT.email}`}>Email me</a>}
         {CONTACT.linkedin && <a className="btn btn--line" href={CONTACT.linkedin} rel="me noopener">LinkedIn</a>}
         {CONTACT.github && <a className="btn btn--line" href={CONTACT.github} rel="me noopener">GitHub</a>}
-      </div>
-    </Section>
-  )
-}
-
-export function Plan() {
-  return (
-    <Section id="plan">
-      <Eyebrow>For Chainalysis</Eyebrow>
-      <h2>My first 90 days on the Demand Gen team.</h2>
-      <p className="lead">Promises I can keep in 90 days, with outbound run alongside Sales at the center.</p>
-      <div className="grid g3">
-        {PLAN.phases.map((p) => (
-          <div className="card" key={p.when}>
-            <span className="muted small">{p.when}</span>
-            <h3 style={{ marginTop: 6 }}>{p.title}</h3>
-            <ul className="plan__list">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
-            {p.checkpoint && <p className="small" style={{ margin: '10px 0 0' }}><b>Checkpoint:</b> {p.checkpoint}</p>}
-          </div>
-        ))}
-      </div>
-      <div className="grid g2" style={{ marginTop: 16 }}>
-        <div className="card">
-          <h3>Who, and what to lead with</h3>
-          <dl className="story">
-            {PLAN.icp.map((i) => (
-              <div key={i.who}><dt>{i.who}</dt><dd>Lead with {i.lead}.{i.note ? ` ${i.note}` : ''}</dd></div>
-            ))}
-          </dl>
-        </div>
-        <div className="card">
-          <h3>How I’d measure it</h3>
-          <dl className="story">
-            {PLAN.rows.map((r) => (
-              <div key={r.k}><dt>{r.k}</dt><dd>{r.v}</dd></div>
-            ))}
-          </dl>
-        </div>
       </div>
     </Section>
   )

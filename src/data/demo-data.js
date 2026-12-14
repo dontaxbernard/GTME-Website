@@ -505,30 +505,10 @@ export const SKILLS = [
 // Parts shown in the scroll tour. All 11 parts still have their own section on the page.
 export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 
-// Hero line for demand-gen readers: how automation is kept on-brand. Facts from the Engine guard and Stack README.
+// Hero line: how automation is kept on-brand. Facts from the Engine guard and Stack README.
 export const GUARD_LINE = 'Automation with brakes: every action passes a 14-rule guard, nothing reaches a prospect without a person\u2019s yes, and sending pauses itself when bounces or complaints spike. 0 sends to prospects so far.'
 
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. The same method runs unchanged once there\u2019s a real list behind it.'
-
-// Donta's 90-day plan for the Chainalysis GTM Engineer role (Demand Gen team), with the five fixes he made on 2026-12-14.
-export const PLAN = {
-  phases: [
-    { when: 'Days 1\u201330', title: 'Learn the funnel', points: ['Signals behind recent wins mapped', 'Funnel walked from first touch to opportunity, with Marketing Ops and Revenue Systems', 'Where leads stall today, measured'] },
-    { when: 'Days 31\u201360', title: 'Run plays with Sales', points: ['2\u20133 outbound plays live with Sales', 'Buying committees engaged at target accounts', 'ICP scoring live by day 45'] },
-    { when: 'Days 61\u201390', title: 'Grow pipeline efficiently', points: ['Every campaign touch tagged in Salesforce', 'What works scaled, what doesn\u2019t cut'], checkpoint: 'Opportunities up, cost per opp down' },
-  ],
-  icp: [
-    { who: 'Financial institutions', lead: 'KYT' },
-    { who: 'Crypto businesses', lead: 'KYT, Hexagate and Alterya' },
-    { who: 'Public sector', lead: 'Reactor and the agents', note: 'Event- and training-led, no paid.' },
-  ],
-  rows: [
-    { k: 'Pipeline', v: 'Signal-based outbound plays run with Sales on target accounts in each ICP.' },
-    { k: 'Conversion', v: 'More of each target account\u2019s buying committee engaged and booked; AI follow-up on what they engaged with, privacy-compliant by region.' },
-    { k: 'Velocity', v: 'Faster from first touch to meeting across webinars, Links and other events, demo requests.' },
-    { k: 'CAC', v: 'Cost per opportunity by channel, with every campaign touch tagged in Salesforce.' },
-  ],
-}
 
 export const SUMMARY = [
   { k: 'Pipeline', t: '$805K+ pipeline built at Vanta', d: 'Growth Security & Compliance Specialist (GTM) since January 2026. Before that, an AE who closed $1.7M. I know what a good lead looks like from the receiving end.', href: '#experience', link: 'Experience' },
