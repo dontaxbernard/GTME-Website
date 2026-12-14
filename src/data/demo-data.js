@@ -8,10 +8,10 @@ export const STATUS = {
 }
 
 export const HERO_STATS = [
-  { prefix: '$', value: 280, suffix: 'K+', label: 'pipeline at Vanta', title: 'Vanta, first 6 months: $280K+ qualified pipeline and $200K+ closed-won (resume, Dec 2026)' },
+  { prefix: '$', value: 805, suffix: 'K+', label: 'pipeline at Vanta', title: 'Vanta, January to December 2026: $805K+ pipeline built' },
+  { prefix: '+', value: 37, suffix: '%', label: 'campaign engagement', title: 'StandardAero: multichannel campaign to 55 Tier 1 ICP accounts, enriched and segmented in Clay and Apollo' },
+  { value: '190K', label: 'audience, $0 paid', title: 'Grew a 190K-follower TikTok audience with $0 paid spend' },
   { value: '10 → 3', label: 'min research', title: 'Vanta research agent: account research cut from 10 minutes to 3; six reps use it daily' },
-  { prefix: '+', value: 37, suffix: '%', label: 'Tier 1 engagement', title: 'StandardAero: Clay and Apollo enrichment and segmentation for 55 Tier 1 ICP accounts' },
-  { value: 1500, suffix: '+', label: 'tests, 100% coverage', title: 'GTM Engine: 1,569 automated tests on 10 December 2026, 100% line and branch coverage, Python 3.11 to 3.13' },
 ]
 
 // The 11 engine parts, in page order. `section` is the anchor each part opens.
@@ -407,7 +407,7 @@ export const EXPERIENCE = {
       what: 'San Francisco, hybrid. Prospecting founders, CTOs and security leads at 51 to 400 person SaaS, HealthTech, HR Tech and FinTech companies.',
       points: [
         'Built a research agent (Dust and Claude) with Braintrust evals on every output. It maps buyer personas and drafts personalized outreach, cutting account research from 10 minutes to 3. Six reps use it daily.',
-        'Sourced $280K+ qualified pipeline and $200K+ closed-won in my first 6 months.',
+        'Built $805K+ in pipeline since January 2026.',
         'Increased outbound to high-ACV accounts 42% with signal-based targeting in 6sense and Sales Navigator, using compliance, funding and hiring triggers. Shipped script generators, persona playbooks and cold-call frameworks adopted by 6 reps.',
       ],
     },
@@ -510,13 +510,33 @@ export const GUARD_LINE = 'Automation with brakes: every action passes a 14-rule
 
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. The same method runs unchanged once there\u2019s a real list behind it.'
 
+// Donta's 90-day plan for the Chainalysis GTM Engineer role (Demand Gen team), with the five fixes he made on 2026-12-14.
+export const PLAN = {
+  phases: [
+    { when: 'Days 1\u201330', title: 'Learn the funnel', points: ['Signals behind recent wins mapped', 'Funnel walked from first touch to opportunity, with Marketing Ops and Revenue Systems', 'Where leads stall today, measured'] },
+    { when: 'Days 31\u201360', title: 'Run plays with Sales', points: ['2\u20133 outbound plays live with Sales', 'Buying committees engaged at target accounts', 'ICP scoring live by day 45'] },
+    { when: 'Days 61\u201390', title: 'Grow pipeline efficiently', points: ['Every campaign touch tagged in Salesforce', 'What works scaled, what doesn\u2019t cut'], checkpoint: 'Opportunities up, cost per opp down' },
+  ],
+  icp: [
+    { who: 'Financial institutions', lead: 'KYT' },
+    { who: 'Crypto businesses', lead: 'KYT, Hexagate and Alterya' },
+    { who: 'Public sector', lead: 'Reactor and the agents', note: 'Event- and training-led, no paid.' },
+  ],
+  rows: [
+    { k: 'Pipeline', v: 'Signal-based outbound plays run with Sales on target accounts in each ICP.' },
+    { k: 'Conversion', v: 'More of each target account\u2019s buying committee engaged and booked; AI follow-up on what they engaged with, privacy-compliant by region.' },
+    { k: 'Velocity', v: 'Faster from first touch to meeting across webinars, Links and other events, demo requests.' },
+    { k: 'CAC', v: 'Cost per opportunity by channel, with every campaign touch tagged in Salesforce.' },
+  ],
+}
+
 export const SUMMARY = [
-  { k: 'Pipeline', t: '$280K+ pipeline, $200K+ closed-won', d: 'Growth Security & Compliance Specialist (GTM) at Vanta, at 105% of quota in my first 6 months. Before that, an AE who closed $1.7M. I know what a good lead looks like from the receiving end.', href: '#experience', link: 'Experience' },
-  { k: 'Speed-to-lead', t: 'Account research from 10 minutes to 3', d: 'My Vanta research agent maps buyer personas and drafts outreach for each account. Six reps use it daily. In GTM Stack tests, an inbound demo request gets a rep and a held slot in 4.4 s, inside a 6-second budget, even with a data provider down.', href: '#portfolio', link: 'See the builds' },
-  { k: 'Signal-based targeting', t: '37% more engagement on 55 Tier 1 accounts', d: 'At StandardAero I enriched and segmented Tier 1 accounts in Clay and Apollo, reported by channel, segment and message, and moved effort to the plays that won. At Vanta, compliance, funding and hiring triggers lifted outbound to high-ACV accounts 42%.', href: '#case-enrichment', link: 'The pipeline' },
-  { k: 'Brand guardrails', t: 'Automation that can\u2019t go off-script', d: 'The GTM Engine checks every action against 14 rules and blocks anything unclear. Nothing sends without a person\u2019s yes, positive replies (not opens) pick winners, and GTM Stack pauses all sending when hard bounces pass 2% or complaints pass 0.1%.', href: '#guard', link: 'Try to get past the guard' },
-  { k: 'What I built', t: 'GTM Stack and GTM Engine', d: 'The Stack syncs HubSpot or Salesforce read-only, grades the data, enriches and routes inbound sign-ups, and plans outbound from buying signals. The Engine runs every outbound change as an A/B test with the same statistics, so you know what to scale and what to cut. 1,500+ and 1,318 automated tests, both at 100% coverage.', href: '#stack', link: 'See the projects' },
-  { k: 'Real vs. simulated', t: '0 sends to prospects so far', d: '3 seed emails to my own inboxes, a live read-only HubSpot import and scheduled sync, one Gmail test draft (not sent), and read-only runs against a real sending platform. Everything else is labeled Simulated data.', href: '#limits', link: 'Known limits' },
+  { k: 'Pipeline', t: '$805K+ pipeline built at Vanta', d: 'Growth Security & Compliance Specialist (GTM) since January 2026. Before that, an AE who closed $1.7M. I know what a good lead looks like from the receiving end.', href: '#experience', link: 'Experience' },
+  { k: 'Campaigns and audiences', t: '37% more engagement on a Tier 1 campaign', d: 'At StandardAero I built the ICP audience for a multichannel campaign to 55 Tier 1 accounts in Clay and Apollo, then reported by channel, segment and message and moved budget and effort to the plays that won. At the International Emmys I turned audience data into campaign performance reports. On my own, I grew a 190K TikTok audience with $0 paid spend.', href: '#case-enrichment', link: 'The campaign' },
+  { k: 'Inbound and speed-to-lead', t: 'No lead waits in a queue', d: 'GTM Stack takes website form sign-ups, enriches them, matches each to its account and hands a rep a held slot and a brief: 4.4 s in tests, inside a 6-second budget, even with a data provider down. At Vanta, my research agent cut account research from 10 minutes to 3 for six reps.', href: '#stack-inbound', link: 'Try the routing demo' },
+  { k: 'Testing and measurement', t: 'Know what to scale and what to cut', d: 'The GTM Engine runs every campaign change as an A/B test with the same statistics every time, judges winners on positive replies (not opens), and won\u2019t call a winner early. Signal-based targeting at Vanta (compliance, funding and hiring triggers) lifted outbound to high-ACV accounts 42%.', href: '#simulator', link: 'Run a test' },
+  { k: 'Brand guardrails', t: 'Automation that can\u2019t go off-script', d: 'Every action passes a 14-rule guard that blocks anything unclear, nothing reaches a prospect without a person\u2019s yes, and sending pauses itself when hard bounces pass 2% or complaints pass 0.1%. 1,500+ and 1,318 automated tests, both at 100% coverage.', href: '#guard', link: 'Try to get past the guard' },
+  { k: 'Real vs. simulated', t: '0 sends to prospects so far', d: 'My own builds have sent 3 seed emails to my own inboxes and run a live read-only HubSpot import and sync. Everything else in them is labeled Simulated data. The pipeline, campaign and audience numbers above are from real jobs.', href: '#limits', link: 'Known limits' },
 ]
 
 // Real failures, from Donta's own build history (2026-12-01).
@@ -556,20 +576,8 @@ export const CI_LINE = 'In the Engine, every pull request gets lint, type checks
 // plus the assumption and fallback behind it. Results are real only where marked; the rest say how they were measured.
 export const CASES = [
   {
-    id: 'research-agent',
-    name: 'Account research agent',
-    where: 'Vanta · in daily use',
-    problem: 'Reps spent about 10 minutes researching each account before reaching out.',
-    built: 'An agent that takes a domain, finds the compliance frameworks the company needs, maps them to buyer personas and drafts a talk track and email for each.',
-    stack: ['Dust', 'Claude', 'Braintrust evals'],
-    result: 'Research down from 10 minutes to 3 per account. Six reps use it daily.',
-    real: true,
-    fallback: 'Every output is scored by evals, so made-up facts and regressions are caught before a rep sees them.',
-    links: [['Watch it', '#walkthrough']],
-  },
-  {
     id: 'enrichment',
-    name: 'Enrichment and segmentation pipeline',
+    name: 'Tier 1 campaign audience and reporting',
     where: 'StandardAero · shipped',
     problem: 'A multichannel campaign to 55 Tier 1 accounts needed clean, segmented data and a way to see which plays worked.',
     built: 'A pipeline that enriched and segmented the accounts, then reported results by channel, segment and message.',
@@ -590,6 +598,18 @@ export const CASES = [
     real: false,
     fallback: 'Webhooks are signature-checked and de-duplicated, failed calls retry, and every write to an outside system waits for a person\u2019s yes.',
     links: [['See it', '#stack'], ['Read the code', 'https://github.com/dontaxbernard/GTM-Stack']],
+  },
+  {
+    id: 'research-agent',
+    name: 'Account research agent',
+    where: 'Vanta · in daily use',
+    problem: 'Reps spent about 10 minutes researching each account before reaching out.',
+    built: 'An agent that takes a domain, finds the compliance frameworks the company needs, maps them to buyer personas and drafts a talk track and email for each.',
+    stack: ['Dust', 'Claude', 'Braintrust evals'],
+    result: 'Research down from 10 minutes to 3 per account. Six reps use it daily.',
+    real: true,
+    fallback: 'Every output is scored by evals, so made-up facts and regressions are caught before a rep sees them.',
+    links: [['Watch it', '#walkthrough']],
   },
   {
     id: 'engine',

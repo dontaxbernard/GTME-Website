@@ -200,7 +200,7 @@ export default function Stage() {
             ))}
           </div>
           <div className="hero-copy__right">
-            <p className="hero-sub">I build the systems behind pipeline: inbound enrichment and routing, signal-based targeting, lead scoring, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
+            <p className="hero-sub">I build the marketing systems behind pipeline: ICP audiences and segmentation, signal-based outbound with Sales, lead enrichment and routing, lead scoring, A/B testing and reporting by channel, in Python, SQL, Clay, HubSpot and Salesforce.</p>
             <p>Growth Security & Compliance Specialist (GTM) at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.</p>
             <div className="chips">
               {HERO_STATS.map((s) => (
@@ -212,7 +212,7 @@ export default function Stage() {
             <p className="hero-why">{GUARD_LINE}</p>
             <div className="btns">
               <a className="btn btn--light" href="#summary">2-minute summary</a>
-              <a className="btn btn--ghost" href="#experience">Experience</a>
+              <a className="btn btn--ghost" href="#plan">90-day plan</a>
               <a className="btn btn--ghost" href="#stack-inbound">Inbound routing demo</a>
               <a className="btn btn--ghost" href="#limits">Known limits</a>
             </div>

@@ -4,7 +4,7 @@ import Stage from './sections/Stage.jsx'
 import { LiquidLayer } from './liquid/LiquidLayer.jsx'
 import { EngineIntro, Guard, Simulator } from './sections/Engine.jsx'
 import { StackIntro } from './sections/Stack.jsx'
-import { RoleDialog, Portfolio, About, Debugging, Experience, Summary, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
+import { Plan, RoleDialog, Portfolio, About, Debugging, Experience, Summary, Footer, Projects, Results, Skills, Status, Walkthrough } from './sections/Rest.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -25,6 +25,7 @@ export default function App() {
       <main className="content">
         <LiquidLayer />
         <Summary />
+        <Plan />
         <Experience />
         <Portfolio />
         <Skills />

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { POSTMORTEM, CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
+import { PLAN, POSTMORTEM, CASES, ATTESTATION, BENCHMARK, CONTACT, EXPERIENCE, GLOSSARY, HONEST_LINE, PROJECTS, VIDEO, LIMITS, NEXT, OFFBOARD_LINES, PROVEN, RESULTS_ENGINE, RESULTS_STACK, LIVE_RUNS, STACK_MODULES, SKILLS, SUMMARY, DEBUG_STORIES, DELIVERABILITY, CI_LINE } from '../data/demo-data.js'
 import { openRole } from '../lib/roles.js'
 import { AtCompany, Eyebrow, Section, SimBadge, SoWhat } from './ui.jsx'
 
@@ -224,6 +224,44 @@ export function Summary() {
   )
 }
 
+export function Plan() {
+  return (
+    <Section id="plan">
+      <Eyebrow>For Chainalysis</Eyebrow>
+      <h2>My first 90 days on the Demand Gen team.</h2>
+      <p className="lead">Promises I can keep in 90 days, with outbound run alongside Sales at the center.</p>
+      <div className="grid g3">
+        {PLAN.phases.map((p) => (
+          <div className="card" key={p.when}>
+            <span className="muted small">{p.when}</span>
+            <h3 style={{ marginTop: 6 }}>{p.title}</h3>
+            <ul className="plan__list">{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+            {p.checkpoint && <p className="small" style={{ margin: '10px 0 0' }}><b>Checkpoint:</b> {p.checkpoint}</p>}
+          </div>
+        ))}
+      </div>
+      <div className="grid g2" style={{ marginTop: 16 }}>
+        <div className="card">
+          <h3>Who, and what to lead with</h3>
+          <dl className="story">
+            {PLAN.icp.map((i) => (
+              <div key={i.who}><dt>{i.who}</dt><dd>Lead with {i.lead}.{i.note ? ` ${i.note}` : ''}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div className="card">
+          <h3>How I’d measure it</h3>
+          <dl className="story">
+            {PLAN.rows.map((r) => (
+              <div key={r.k}><dt>{r.k}</dt><dd>{r.v}</dd></div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </Section>
+  )
+}
+
 export function Debugging() {
   return (
     <Section id="debugging">
@@ -280,7 +318,7 @@ export function Experience() {
   return (
     <Section id="experience">
       <Eyebrow>At a glance</Eyebrow>
-      <h2>Donta Wade. I sell in a growth segment and build the systems behind outbound.</h2>
+      <h2>Donta Wade. I sell in a growth segment and build the systems behind pipeline.</h2>
       <ul className="xp-list">
         {E.roles.filter((r) => r.resume !== false).map((r) => (
           <li key={r.title}><b><button type="button" className="xp-open" onClick={() => openRole(r.id)}>{r.title}</button></b><span>{r.org}</span><span className="muted">{r.when}</span></li>
@@ -396,7 +434,7 @@ export function Portfolio() {
   return (
     <Section id="portfolio">
       <Eyebrow>Portfolio</Eyebrow>
-      <h2>Five things I built: the problem, the build, the stack and the result.</h2>
+      <h2>Five things I built for pipeline: the problem, the build, the stack and the result.</h2>
       <p className="lead">Results from real work are marked Real result. My personal builds say exactly how they were measured.</p>
       <div className="cases">
         {CASES.map((c) => (
@@ -450,7 +488,7 @@ export function Skills() {
 }
 
 // Two-line bio from Donta's resume (2026-12-04) and verified site facts.
-const BIO = 'I sell security and compliance software to CISOs, CTOs and CIOs at fast-growing companies as a Growth Security & Compliance Specialist (GTM) at Vanta, where I\u2019ve sourced $280K+ in pipeline, and before that I closed $1.7M as an Account Executive. So I know what a good lead looks like from the receiving end. On my own time I build the systems that turn demand into pipeline: inbound enrichment and routing, signal-based targeting, and guardrails that keep automation on-script. Each is tested and labeled honestly, with 0 sends to prospects so far.'
+const BIO = 'I sell security and compliance software to CISOs, CTOs and CIOs as a Growth Security & Compliance Specialist (GTM) at Vanta, where I\u2019ve built $805K+ in pipeline this year, so I know what a good lead looks like from the receiving end. My marketing work runs from building ICP audiences and reporting campaigns by channel at StandardAero, to campaign reports at the International Emmys, to growing a 190K audience with $0 paid spend. On my own time I build the systems that turn demand into pipeline: lead enrichment and routing, A/B testing and guardrails that keep automation on-script, each labeled honestly, with 0 sends to prospects so far.'
 
 export function About() {
   return (

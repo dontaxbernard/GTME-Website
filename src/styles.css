@@ -810,3 +810,7 @@ details.guardrails summary { cursor: pointer; font-size: 13.5px; color: var(--te
 .postmortem h3 { margin: 10px 0 0; }
 .postmortem .story { columns: 2 320px; column-gap: 32px; }
 .postmortem .story dd { break-inside: avoid; }
+
+/* 90-day plan */
+.plan__list { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.55; }
+.plan__list li + li { margin-top: 4px; }
