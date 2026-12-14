@@ -574,7 +574,7 @@ export const CASES = [
     problem: 'A new small business selling to government contractors needed one page that explains the offer fast, earns trust and turns a visit into a request.',
     built: 'I wrote and built wadecompliance.com: a single outcome-led headline, a four-step how-it-works, services grouped by what the buyer needs, certifications as trust proof, and one call to action carried down the page to a short lead form.',
     stack: ['Positioning and copy', 'Lead-capture form', 'Cloudflare', 'Cloudflare Web Analytics'],
-    result: 'Live at wadecompliance.com, with a four-field lead form and analytics on every visit.',
+    result: '1.7K+ unique visitors in the last 30 days (Cloudflare\u2019s count, which includes some bots), landing on a four-field lead form.',
     real: false,
     fallback: 'The form asks for four things only (name, organization, work email, goal), so the ask stays small and each request arrives ready to route.',
     links: [['Visit the page', 'https://wadecompliance.com']],
