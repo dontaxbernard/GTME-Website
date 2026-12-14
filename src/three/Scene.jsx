@@ -123,7 +123,7 @@ function StudioDome({ level = 0.22 }) {
 const ease = (t) => t * t * (3 - 2 * t)
 
 function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef, carRef }) {
-  const { camera, size, scene } = useThree()
+  const { camera, size, scene, gl } = useThree()
   const pos = useRef(new THREE.Vector3(...STOPS[0].pos))
   const tgt = useRef(new THREE.Vector3(...STOPS[0].target))
   const tmpP = new THREE.Vector3()
@@ -157,14 +157,17 @@ function Rig({ progressRef, coverRef, airRef, snap, focus, keyRef, dofRef, carRe
         const b = new THREE.Box3().setFromObject(carRef.current)
         if (!b.isEmpty() && b.max.x - b.min.x > 1) fr.box = b
       }
+      // Measured in the canvas's own coordinates, so scrolling the hero moves car and copy together.
       const hc = document.querySelector('.hero-copy')
-      fr.heroTop = hc ? hc.getBoundingClientRect().top : 0
+      const ct = gl.domElement.getBoundingClientRect().top
+      fr.heroTop = hc ? hc.getBoundingClientRect().top - ct : 0
     }
     const heroW = 1 - Math.min(1, Math.max(0, p / 0.8))
     let liftPx = 0
     if (fr.box && heroW > 0 && fr.heroTop > 0) {
       // Phones keep a line under the nav for the "Tap a logo" hint (.logo-hint).
-      const top = size.width <= 760 ? 98 : 76
+      // Desktop keeps clear of the tour button and the logo hint under the nav.
+      const top = size.width <= 760 ? 98 : (window.innerHeight > 700 ? 158 : 112)
       const bottom = fr.heroTop - 18
       const room = bottom - top
       if (room > (size.width <= 760 ? 90 : 160)) {

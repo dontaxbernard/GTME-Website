@@ -186,8 +186,7 @@ export default function Stage() {
         </div>
 
         <div className="hero-copy" style={{ opacity: stop === 0 ? 1 : 0, transition: 'opacity .4s', pointerEvents: stop === 0 ? 'auto' : 'none' }}>
-          <div>
-            <span className="badge">{STATUS.badge}</span>
+          <div className="hero-copy__left">
             <h1>
               <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
               Systems that turn demand into pipeline.
@@ -200,7 +199,8 @@ export default function Stage() {
             ))}
           </div>
           <div className="hero-copy__right">
-            <p className="hero-sub">I build the marketing systems behind pipeline: ICP audiences and segmentation, signal-based outbound with Sales, lead enrichment and routing, lead scoring, A/B testing and reporting by channel, in Python, SQL, Clay, HubSpot and Salesforce.</p>
+            <a className="badge" href="#limits" title="What is real and what is simulated">{STATUS.badge}</a>
+            <p className="hero-sub">I build the marketing systems behind pipeline: ICP audiences, signal-based outbound with Sales, lead enrichment and routing, scoring and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
             <p>Growth Security & Compliance Specialist (GTM) at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.</p>
             <div className="chips">
               {HERO_STATS.map((s) => (
@@ -214,7 +214,6 @@ export default function Stage() {
               <a className="btn btn--light" href="#summary">2-minute summary</a>
               <a className="btn btn--ghost" href="#experience">Experience</a>
               <a className="btn btn--ghost" href="#stack-inbound">Inbound routing demo</a>
-              <a className="btn btn--ghost" href="#limits">Known limits</a>
             </div>
           </div>
         </div>
