@@ -396,7 +396,7 @@ export function Portfolio() {
   return (
     <Section id="portfolio">
       <Eyebrow>Portfolio</Eyebrow>
-      <h2>Five things I built for pipeline: the problem, the build, the stack and the result.</h2>
+      <h2>Six things I built for pipeline.</h2>
       <p className="lead">Results from real work are marked Real result. My personal builds say exactly how they were measured.</p>
       <div className="cases">
         {CASES.map((c) => (

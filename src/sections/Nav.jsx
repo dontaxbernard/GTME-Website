@@ -10,8 +10,6 @@ const OTHER_PROJECTS = PROJECTS.map((p) => ({ href: `#project-${p.id}`, name: p.
 const SECTIONS = [
   ['#summary', 'Summary'],
   ['#portfolio', 'Portfolio'],
-  ['#walkthrough', 'Walkthrough'],
-  ['#results', 'Results'],
   ['#about', 'About'],
 ]
 

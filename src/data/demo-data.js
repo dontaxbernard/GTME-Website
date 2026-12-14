@@ -512,7 +512,7 @@ export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u201
 
 export const SUMMARY = [
   { k: 'Pipeline', t: '$805K+ pipeline built at Vanta', d: 'Growth Security & Compliance Specialist (GTM) since January 2026. Before that, an AE who closed $1.7M. I know what a good lead looks like from the receiving end.', href: '#experience', link: 'Experience' },
-  { k: 'Campaigns and audiences', t: '37% more engagement on a Tier 1 campaign', d: 'At StandardAero I built the ICP audience for a multichannel campaign to 55 Tier 1 accounts in Clay and Apollo, then reported by channel, segment and message and moved budget and effort to the plays that won. At the International Emmys I turned audience data into campaign performance reports. On my own, I grew a 190K TikTok audience with $0 paid spend.', href: '#case-enrichment', link: 'The campaign' },
+  { k: 'Campaigns and audiences', t: '37% more engagement on a Tier 1 campaign', d: 'At StandardAero I built the ICP audience for a multichannel campaign to 55 Tier 1 accounts in Clay and Apollo, then reported by channel, segment and message and moved budget and effort to the plays that won. At the International Emmys I turned audience data into campaign performance reports. I also wrote and built a B2B landing page with a lead form, wadecompliance.com, and grew a 190K TikTok audience with $0 paid spend.', href: '#case-enrichment', link: 'The campaign' },
   { k: 'Inbound and speed-to-lead', t: 'No lead waits in a queue', d: 'GTM Stack takes website form sign-ups, enriches them, matches each to its account and hands a rep a held slot and a brief: 4.4 s in tests, inside a 6-second budget, even with a data provider down. At Vanta, my research agent cut account research from 10 minutes to 3 for six reps.', href: '#stack-inbound', link: 'Try the routing demo' },
   { k: 'Testing and measurement', t: 'Know what to scale and what to cut', d: 'The GTM Engine runs every campaign change as an A/B test with the same statistics every time, judges winners on positive replies (not opens), and won\u2019t call a winner early. Signal-based targeting at Vanta (compliance, funding and hiring triggers) lifted outbound to high-ACV accounts 42%.', href: '#simulator', link: 'Run a test' },
   { k: 'Brand guardrails', t: 'Automation that can\u2019t go off-script', d: 'Every action passes a 14-rule guard that blocks anything unclear, nothing reaches a prospect without a person\u2019s yes, and sending pauses itself when hard bounces pass 2% or complaints pass 0.1%. 1,500+ and 1,318 automated tests, both at 100% coverage.', href: '#guard', link: 'Try to get past the guard' },
@@ -566,6 +566,18 @@ export const CASES = [
     real: true,
     fallback: 'Results were split by channel, segment and message, so one lucky channel couldn\u2019t hide a weak message.',
     links: [],
+  },
+  {
+    id: 'landing',
+    name: 'B2B landing page for my own small business',
+    where: 'Wade Compliance Solutions LLC · Live',
+    problem: 'A new small business selling to government contractors needed one page that explains the offer fast, earns trust and turns a visit into a request.',
+    built: 'I wrote and built wadecompliance.com: a single outcome-led headline, a four-step how-it-works, services grouped by what the buyer needs, certifications as trust proof, and one call to action carried down the page to a short lead form.',
+    stack: ['Positioning and copy', 'Lead-capture form', 'Cloudflare', 'Cloudflare Web Analytics'],
+    result: 'Live at wadecompliance.com, with a four-field lead form and analytics on every visit.',
+    real: false,
+    fallback: 'The form asks for four things only (name, organization, work email, goal), so the ask stays small and each request arrives ready to route.',
+    links: [['Visit the page', 'https://wadecompliance.com']],
   },
   {
     id: 'stack',
