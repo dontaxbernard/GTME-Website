@@ -32,7 +32,7 @@
     "15": "Stack brief module 2 score rule; clay-s2 DATA.globalObjections: 15 common objections; Engine plans/step4/PILOT-LAUNCH.md: 15-point go/no-go (P1–P15)",
     "60": "Stack brief module 2 threshold",
     "1,000": "Stack brief module 2 headcount band",
-    "200": "Stack brief module 3: 200 / 6 / 3; enrichment daily cap default 200",
+    "200": "Stack brief module 3: 200 / 6 / 3; enrichment daily cap default 200; Donta's revised resume 2026-12-04: $200K+ closed-won at Vanta",
     "6": "Stack brief module 3; 6 s budget; clay-s2 DATA.pillars: 6 problem areas; Donta's failed-project write-up, project thread 2026-12-13",
     "3": "Stack brief module 3; 3-email sequence; webhook_events (3); Clay-Email-Check- prompt.md: three modes; Donta's 10 Dec report: seed run sent 3 emails to own inboxes, 0 bounced; Stack README: 3 messages per company per day",
     "34": "Stack brief module 4",
@@ -114,7 +114,9 @@
     "32%": "Donta's failed-project write-up, project thread 2026-12-13",
     "~350": "Donta's failed-project write-up, project thread 2026-12-13",
     "350": "Donta's failed-project write-up, project thread 2026-12-13",
-    "230,": "Donta's failed-project write-up, project thread 2026-12-13: pilot of about 230 contacts"
+    "230,": "Donta's failed-project write-up, project thread 2026-12-13: pilot of about 230 contacts",
+    "105%": "Donta's revised resume (Donta Wade GTME.pdf), shared in the site thread 2026-12-04: 105% of quota at Vanta",
+    "+37%": "Donta's resume, shared in the site thread 2026-12-01"
   },
   "demo": {
     "_why": "Fictional demo inputs, outputs, step numbers and axis ticks. Each sits beside a Simulated data badge.",

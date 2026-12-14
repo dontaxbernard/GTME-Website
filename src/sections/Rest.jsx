@@ -450,7 +450,7 @@ export function Skills() {
 }
 
 // Two-line bio from Donta's resume (2026-12-04) and verified site facts.
-const BIO = 'I sell security and compliance software to CISOs, CTOs and CIOs at fast-growing companies as a Growth Security & Compliance Specialist (GTM) at Vanta, and before that I closed $1.7M as an Account Executive. On my own time I build the systems behind outbound: the GTM Engine, GTM Stack and S2, each tested and labeled honestly, with 0 sends to prospects so far.'
+const BIO = 'I sell security and compliance software to CISOs, CTOs and CIOs at fast-growing companies as a Growth Security & Compliance Specialist (GTM) at Vanta, where I\u2019ve sourced $280K+ in pipeline, and before that I closed $1.7M as an Account Executive. So I know what a good lead looks like from the receiving end. On my own time I build the systems that turn demand into pipeline: inbound enrichment and routing, signal-based targeting, and guardrails that keep automation on-script. Each is tested and labeled honestly, with 0 sends to prospects so far.'
 
 export function About() {
   return (

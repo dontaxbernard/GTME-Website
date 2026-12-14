@@ -8,10 +8,10 @@ export const STATUS = {
 }
 
 export const HERO_STATS = [
-  { value: 1500, suffix: '+', label: 'Engine tests', format: 'int', title: 'GTM Engine: 1,569 automated tests on 10 December 2026, all passing on Python 3.11, 3.12 and 3.13' },
-  { value: 1318, label: 'GTM Stack tests', format: 'int', title: 'GTM Stack: 1,318 automated tests on Python 3.11 to 3.13' },
-  { value: 100, label: 'line and branch coverage', suffix: '%', title: 'Measured on both the GTM Engine and GTM Stack code' },
-  { value: 14, label: 'guard rules' },
+  { prefix: '$', value: 280, suffix: 'K+', label: 'pipeline at Vanta', title: 'Vanta, first 6 months: $280K+ qualified pipeline and $200K+ closed-won (resume, Dec 2026)' },
+  { value: '10 → 3', label: 'min research', title: 'Vanta research agent: account research cut from 10 minutes to 3; six reps use it daily' },
+  { prefix: '+', value: 37, suffix: '%', label: 'Tier 1 engagement', title: 'StandardAero: Clay and Apollo enrichment and segmentation for 55 Tier 1 ICP accounts' },
+  { value: 1500, suffix: '+', label: 'tests, 100% coverage', title: 'GTM Engine: 1,569 automated tests on 10 December 2026, 100% line and branch coverage, Python 3.11 to 3.13' },
 ]
 
 // The 11 engine parts, in page order. `section` is the anchor each part opens.
@@ -505,15 +505,18 @@ export const SKILLS = [
 // Parts shown in the scroll tour. All 11 parts still have their own section on the page.
 export const TOUR_IDS = ['ecu', 'rev', 'fuel', 'gearbox']
 
+// Hero line for demand-gen readers: how automation is kept on-brand. Facts from the Engine guard and Stack README.
+export const GUARD_LINE = 'Automation with brakes: every action passes a 14-rule guard, nothing reaches a prospect without a person\u2019s yes, and sending pauses itself when bounces or complaints spike. 0 sends to prospects so far.'
+
 export const SIM_FIRST = 'Why simulation first: I don\u2019t have a company\u2019s sending reputation to burn, so I built the method where failure is free first. The same method runs unchanged once there\u2019s a real list behind it.'
 
 export const SUMMARY = [
-  { k: 'Who', t: 'Donta Wade', d: 'Growth Security & Compliance Specialist (GTM) at Vanta: $280K+ pipeline in my first 6 months. Before that, an AE who closed $1.7M.', href: '#experience', link: 'Experience' },
-  { k: 'What I built', t: 'GTM Engine and GTM Stack', d: 'The Engine plans every outbound change as an experiment and measures it the same way every time. The Stack syncs a company’s HubSpot or Salesforce read-only, grades the data, plans outbound from real buying signals, routes inbound sign-ups, and protects the sending domain.', href: '#engine', link: 'See the projects' },
-  { k: 'Proof', t: 'Tested, guarded, measured', d: '1,500+ automated tests in the Engine and 1,318 in GTM Stack, both at 100% line and branch coverage, plus 14 guard rules that block anything unclear and one fail-closed guard on every outside call.', href: '#results', link: 'Results' },
-  { k: 'Stack', t: 'What I build with', d: 'Python, SQL, Clay, the HubSpot and Salesforce APIs, Claude, webhooks and GitHub Actions.', href: '#skills', link: 'Skills' },
+  { k: 'Pipeline', t: '$280K+ pipeline, $200K+ closed-won', d: 'Growth Security & Compliance Specialist (GTM) at Vanta, at 105% of quota in my first 6 months. Before that, an AE who closed $1.7M. I know what a good lead looks like from the receiving end.', href: '#experience', link: 'Experience' },
+  { k: 'Speed-to-lead', t: 'Account research from 10 minutes to 3', d: 'My Vanta research agent maps buyer personas and drafts outreach for each account. Six reps use it daily. In GTM Stack tests, an inbound demo request gets a rep and a held slot in 4.4 s, inside a 6-second budget, even with a data provider down.', href: '#portfolio', link: 'See the builds' },
+  { k: 'Signal-based targeting', t: '37% more engagement on 55 Tier 1 accounts', d: 'At StandardAero I enriched and segmented Tier 1 accounts in Clay and Apollo, reported by channel, segment and message, and moved effort to the plays that won. At Vanta, compliance, funding and hiring triggers lifted outbound to high-ACV accounts 42%.', href: '#case-enrichment', link: 'The pipeline' },
+  { k: 'Brand guardrails', t: 'Automation that can\u2019t go off-script', d: 'The GTM Engine checks every action against 14 rules and blocks anything unclear. Nothing sends without a person\u2019s yes, positive replies (not opens) pick winners, and GTM Stack pauses all sending when hard bounces pass 2% or complaints pass 0.1%.', href: '#guard', link: 'Try to get past the guard' },
+  { k: 'What I built', t: 'GTM Stack and GTM Engine', d: 'The Stack syncs HubSpot or Salesforce read-only, grades the data, enriches and routes inbound sign-ups, and plans outbound from buying signals. The Engine runs every outbound change as an A/B test with the same statistics, so you know what to scale and what to cut. 1,500+ and 1,318 automated tests, both at 100% coverage.', href: '#stack', link: 'See the projects' },
   { k: 'Real vs. simulated', t: '0 sends to prospects so far', d: '3 seed emails to my own inboxes, a live read-only HubSpot import and scheduled sync, one Gmail test draft (not sent), and read-only runs against a real sending platform. Everything else is labeled Simulated data.', href: '#limits', link: 'Known limits' },
-  { k: 'Try it', t: 'Run a demo', d: 'Play the operator in the A/B simulator, or try to get an unsafe action past the guard.', href: '#simulator', link: 'Open the simulator' },
 ]
 
 // Real failures, from Donta's own build history (2026-12-01).
@@ -577,28 +580,28 @@ export const CASES = [
     links: [],
   },
   {
+    id: 'stack',
+    name: 'GTM Stack',
+    where: 'Personal build · live read-only on a real CRM',
+    problem: 'Marketing-sourced leads stall in a queue, and bad CRM data breaks routing and scoring.',
+    built: 'Syncs HubSpot or Salesforce read-only and grades the data. Each inbound sign-up is enriched, matched to its account and routed to a rep with a held slot and a brief. Outbound is planned from fresh buying signals.',
+    stack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks'],
+    result: 'In tests, the slowest inbound lead gets a rep and slot in 4.4 s, inside a 6-second budget, with a provider down. 1,318 automated tests at 100% coverage, and a live read-only HubSpot import and scheduled sync on real data.',
+    real: false,
+    fallback: 'Webhooks are signature-checked and de-duplicated, failed calls retry, and every write to an outside system waits for a person\u2019s yes.',
+    links: [['See it', '#stack'], ['Read the code', 'https://github.com/dontaxbernard/GTM-Stack']],
+  },
+  {
     id: 'engine',
     name: 'GTM Engine',
     where: 'Personal build · validated in simulation',
-    problem: 'Outbound teams call winners on too little data and lose what they learned when people leave.',
+    problem: 'Teams call campaign winners on too little data, so budget goes to plays that never really won, and the lesson leaves when people do.',
     built: 'An engine that plans every outbound change as an experiment, seals it, measures it with the same statistics every time and keeps the lesson.',
     stack: ['Python', 'GitHub Actions', 'Claude Code'],
     result: '1,500+ automated tests at 100% line and branch coverage, and 14 guard rules. 0 sends to prospects so far.',
     real: false,
     fallback: 'Assumes nothing is safe until checked: the guard blocks any action it can\u2019t clearly allow, and a test can\u2019t be called a win before its planned end.',
     links: [['See it', '#engine'], ['Read the code', 'https://github.com/dontaxbernard/gtm-platform']],
-  },
-  {
-    id: 'stack',
-    name: 'GTM Stack',
-    where: 'Personal build · live read-only on a real CRM',
-    problem: 'Bad CRM data and slow inbound handling quietly waste pipeline.',
-    built: 'Syncs HubSpot or Salesforce read-only, grades the data, plans outbound from buying signals and routes inbound leads to a rep.',
-    stack: ['Python', 'SQL', 'HubSpot and Salesforce APIs', 'Webhooks'],
-    result: '1,318 automated tests at 100% coverage. A live read-only HubSpot import and scheduled sync run on real data.',
-    real: false,
-    fallback: 'Webhooks are signature-checked and de-duplicated, failed calls retry, and every write to an outside system waits for a person\u2019s yes.',
-    links: [['See it', '#stack'], ['Read the code', 'https://github.com/dontaxbernard/GTM-Stack']],
   },
   {
     id: 's2',

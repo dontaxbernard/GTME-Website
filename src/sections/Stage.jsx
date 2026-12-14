@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { EXPERIENCE, HERO_STATS, PARTS as ALL_PARTS, SIM_FIRST, STATUS, TOUR_IDS } from '../data/demo-data.js'
+import { EXPERIENCE, HERO_STATS, PARTS as ALL_PARTS, GUARD_LINE, STATUS, TOUR_IDS } from '../data/demo-data.js'
 
 const PARTS = ALL_PARTS.filter((p) => TOUR_IDS.includes(p.id))
 import { INTRO_STOPS, STOPS } from '../three/stops.js'
@@ -190,7 +190,7 @@ export default function Stage() {
             <span className="badge">{STATUS.badge}</span>
             <h1>
               <span className="hero-name">Donta Wade · GTM Engineer · Growth Security & Compliance Specialist (GTM) at Vanta</span>
-              Outbound, run like an experiment.
+              Systems that turn demand into pipeline.
             </h1>
             {EXPERIENCE.training?.map((t) => (
               <a key={t.name} className="training" href={t.href} target="_blank" rel="noopener" aria-label={t.status}>
@@ -200,20 +200,20 @@ export default function Stage() {
             ))}
           </div>
           <div className="hero-copy__right">
-            <p className="hero-sub">I build outbound systems: enrichment, lead scoring, routing, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
+            <p className="hero-sub">I build the systems behind pipeline: inbound enrichment and routing, signal-based targeting, lead scoring, CRM data quality and A/B testing, in Python, SQL, Clay, HubSpot and Salesforce.</p>
             <p>Growth Security & Compliance Specialist (GTM) at Vanta, selling to CISOs, CTOs and CIOs. Before that, an AE who closed $1.7M.</p>
             <div className="chips">
               {HERO_STATS.map((s) => (
                 <span className="chip" key={s.label} title={s.title}>
-                  <b>{s.value.toLocaleString('en-US')}{s.suffix || ''}</b> {s.label}
+                  <b>{s.prefix || ''}{s.value.toLocaleString('en-US')}{s.suffix || ''}</b> {s.label}
                 </span>
               ))}
             </div>
-            <p className="hero-why">{SIM_FIRST}</p>
+            <p className="hero-why">{GUARD_LINE}</p>
             <div className="btns">
               <a className="btn btn--light" href="#summary">2-minute summary</a>
               <a className="btn btn--ghost" href="#experience">Experience</a>
-              <a className="btn btn--ghost" href="#simulator">Try a demo</a>
+              <a className="btn btn--ghost" href="#stack-inbound">Inbound routing demo</a>
               <a className="btn btn--ghost" href="#limits">Known limits</a>
             </div>
           </div>
