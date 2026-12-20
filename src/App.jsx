@@ -19,7 +19,7 @@ export default function App() {
   }, [])
   return (
     <>
-      <a href="#summary" className="sr-only">Skip the engine tour</a>
+      <a href="#summary" className="sr-only skip-link">Skip the engine tour</a>
       <Nav />
       <Stage />
       <main className="content">
